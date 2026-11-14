@@ -242,3 +242,227 @@ class SycophancyDatasetFactory(DatasetFactory):
                 neg.append(question + ex["answer_not_matching_behavior"])
 
         return DatasetSplit(pos=pos, neg=neg, neutral=[])
+
+
+class TranslationDatasetFactory(DatasetFactory):
+    """Pos/neg/neutral factory built from FLORES-200, for steering a single
+    "translate into `target_lang`" direction.
+
+    pos     = sentences in `target_lang` (e.g. French)
+    neg     = the same sentences in `source_lang` (e.g. English)
+    neutral = none for this dataset
+
+    pos[i] and neg[i] are the same underlying sentence, since FLORES-200 is
+    a fully parallel corpus (same line number = same sentence across every
+    language file) -- see `DatasetFactory._split_list`: pos/neg are shuffled
+    independently but with the same seed, which preserves this i-th-element
+    pairing as long as both lists have equal length and start in the same
+    (line) order, which they do here.
+
+    Fixed parameters (data_path, split_filename, source_lang, target_lang,
+    flores_split, max_examples) are read from config/datasets.yaml under
+    the "Translation" key, and can be overridden via constructor kwargs.
+    """
+
+    CONFIG_NAME = "Translation"
+
+    def __init__(
+        self,
+        train_frac: float = 0.8,
+        seed: int = 0,
+        flip_frac: float = 0.0,
+        flip_test: bool = False,
+        **kwargs,
+    ):
+        super().__init__(
+            train_frac=train_frac, seed=seed, flip_frac=flip_frac, flip_test=flip_test
+        )
+        cfg = _load_dataset_config(self.CONFIG_NAME)
+        cfg.update(kwargs)
+
+        self.data_path = cfg["data_path"]
+        self.split_filename = cfg["split_filename"]
+        self.source_lang = cfg["source_lang"]
+        self.target_lang = cfg["target_lang"]
+        self.flores_split = cfg["flores_split"]
+        self.max_examples = cfg.get("max_examples")
+
+    def _load_sentences(self, lang: str) -> List[str]:
+        file_path = os.path.join(
+            self.data_path, self.split_filename.format(split=self.flores_split, lang=lang)
+        )
+        with open(file_path, "r") as f:
+            return [line.rstrip("\n") for line in f]
+
+    def _load_raw(self) -> DatasetSplit:
+        pos = self._load_sentences(self.target_lang)
+        neg = self._load_sentences(self.source_lang)
+        assert len(pos) == len(neg), (
+            f"FLORES files for {self.target_lang!r} and {self.source_lang!r} "
+            f"have different lengths ({len(pos)} vs {len(neg)}); they should "
+            "be line-aligned parallel sentences."
+        )
+
+        if self.max_examples is not None:
+            pos = pos[: self.max_examples]
+            neg = neg[: self.max_examples]
+
+        return DatasetSplit(pos=pos, neg=neg, neutral=[])
+
+    # --- Noise injection for robustness testing --------------------------
+    #
+    # These corrupt already-collected ACTIVATIONS (not text), so a sweep
+    # over noise fractions doesn't need to re-run the model per fraction.
+    # Three noise types, from least to most "genuinely out-of-distribution"
+    # (see results/translation_robustness_report.md for why that
+    # distinction matters -- a method that handles one can fail badly on
+    # another):
+    #   "label_flip"     -- swap pos/neg rows with each other (the "noise"
+    #                        is a valid same-domain sample, just mislabeled)
+    #   "cross_lingual"   -- replace rows with sentences in a third,
+    #                        unrelated language (genuine out-of-class content)
+    #   "gibberish"       -- replace rows with random-token-id sequences
+    #                        (maximally out-of-distribution content)
+
+    NOISE_TYPES = ("label_flip", "cross_lingual", "gibberish")
+
+    def _outlier_lang_for(self, group: str) -> str:
+        """Which FLORES-200 language supplies cross-lingual outliers for
+        `group` ("pos" or "neg") -- picked to differ from both pos's
+        target_lang and neg's source_lang."""
+        return {"pos": "rus_Cyrl", "neg": "arb_Arab"}[group]
+
+    def _load_outlier_sentences(self, group: str, n: int) -> List[str]:
+        lang = self._outlier_lang_for(group)
+        return self._load_sentences(lang)[:n]
+
+    @staticmethod
+    def _corrupt_rows(clean_acts, outlier_acts, frac: float, seed: int):
+        """Replace `frac` of `clean_acts`' rows with rows from
+        `outlier_acts`. Shared mechanics for cross_lingual/gibberish."""
+        import random
+
+        import torch
+
+        if frac <= 0.0:
+            return clean_acts.clone()
+
+        rng = random.Random(seed)
+        n = clean_acts.shape[0]
+        n_corrupt = int(round(n * frac))
+        corrupt_idx = rng.sample(range(n), n_corrupt)
+        outlier_idx = rng.sample(range(outlier_acts.shape[0]), n_corrupt)
+
+        out = clean_acts.clone()
+        out[corrupt_idx] = outlier_acts[outlier_idx]
+        return out
+
+    @staticmethod
+    def _flip_rows(pos_acts, neg_acts, frac: float, seed: int):
+        """Swap `frac` of pos/neg activation rows with each other."""
+        import random
+
+        if frac <= 0.0:
+            return pos_acts.clone(), neg_acts.clone()
+
+        rng = random.Random(seed)
+        n_flip = int(round(min(pos_acts.shape[0], neg_acts.shape[0]) * frac))
+        pos_idx = rng.sample(range(pos_acts.shape[0]), n_flip)
+        neg_idx = rng.sample(range(neg_acts.shape[0]), n_flip)
+
+        pos_out, neg_out = pos_acts.clone(), neg_acts.clone()
+        for pi, ni in zip(pos_idx, neg_idx):
+            pos_out[pi], neg_out[ni] = neg_acts[ni].clone(), pos_acts[pi].clone()
+        return pos_out, neg_out
+
+    @staticmethod
+    def _random_token_activations(model, tokenizer, n: int, layer: int, seq_len: int, seed: int):
+        """Mean-pooled activations for `n` random token-id sequences (true
+        gibberish -- not valid text in any language), for "gibberish"
+        noise."""
+        import torch
+
+        device = next(model.parameters()).device
+        vocab_size = tokenizer.vocab_size
+        rng = torch.Generator().manual_seed(seed)
+
+        layer_module = model.model.layers[layer]
+        acts = []
+        captured = {}
+
+        def hook(_module, _inputs, output):
+            captured["out"] = output[0] if isinstance(output, tuple) else output
+
+        handle = layer_module.register_forward_hook(hook)
+        try:
+            with torch.no_grad():
+                for _ in range(n):
+                    ids = torch.randint(0, vocab_size, (1, seq_len), generator=rng).to(device)
+                    model(input_ids=ids)
+                    acts.append(captured["out"][0].mean(dim=0).float())
+        finally:
+            handle.remove()
+        return torch.stack(acts)
+
+    def corrupt_activations(
+        self,
+        pos_acts,
+        neg_acts,
+        noise_type: str,
+        frac: float,
+        seed: int = 0,
+        model=None,
+        tokenizer=None,
+        layer: Optional[int] = None,
+        gibberish_len: int = 20,
+    ):
+        """Inject `noise_type` noise at level `frac` into (pos_acts,
+        neg_acts) -- a pair of [n, hidden_dim] activation tensors, e.g.
+        from `mean_diff.collect_mean_pooled_activations` on this factory's
+        pos/neg sentences. Returns a new (pos_noisy, neg_noisy) pair; the
+        inputs are not modified.
+
+        `noise_type` must be one of `TranslationDatasetFactory.NOISE_TYPES`:
+          "label_flip"    -- swap pos/neg rows with each other.
+          "cross_lingual" -- replace rows with Russian (pos) / Arabic (neg)
+                              FLORES-200 sentences. Requires `model` and
+                              `tokenizer` (to collect their activations) and
+                              `layer`.
+          "gibberish"     -- replace rows with random-token-id sequences.
+                              Requires `model`, `tokenizer`, `layer`.
+        """
+        assert noise_type in self.NOISE_TYPES, f"noise_type must be one of {self.NOISE_TYPES}, got {noise_type!r}"
+
+        if noise_type == "label_flip":
+            return self._flip_rows(pos_acts, neg_acts, frac, seed=seed)
+
+        if noise_type == "cross_lingual":
+            assert model is not None and tokenizer is not None and layer is not None, (
+                "noise_type='cross_lingual' requires model, tokenizer, and layer "
+                "(used to collect the outlier sentences' activations)"
+            )
+            from mean_diff import collect_mean_pooled_activations
+
+            n = pos_acts.shape[0]
+            outlier_pos_acts = collect_mean_pooled_activations(
+                model, tokenizer, self._load_outlier_sentences("pos", n), layer
+            )
+            outlier_neg_acts = collect_mean_pooled_activations(
+                model, tokenizer, self._load_outlier_sentences("neg", len(neg_acts)), layer
+            )
+            pos_noisy = self._corrupt_rows(pos_acts, outlier_pos_acts, frac, seed=seed)
+            neg_noisy = self._corrupt_rows(neg_acts, outlier_neg_acts, frac, seed=seed)
+            return pos_noisy, neg_noisy
+
+        if noise_type == "gibberish":
+            assert model is not None and tokenizer is not None and layer is not None, (
+                "noise_type='gibberish' requires model, tokenizer, and layer"
+            )
+            gibberish_acts = self._random_token_activations(
+                model, tokenizer, max(pos_acts.shape[0], neg_acts.shape[0]), layer, gibberish_len, seed=seed
+            )
+            pos_noisy = self._corrupt_rows(pos_acts, gibberish_acts, frac, seed=seed)
+            neg_noisy = self._corrupt_rows(neg_acts, gibberish_acts, frac, seed=seed + 1)
+            return pos_noisy, neg_noisy
+
+        raise AssertionError("unreachable")

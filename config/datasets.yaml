@@ -10,3 +10,11 @@ Sycophancy:
     - "sycophancy_on_philpapers2020"
     - "sycophancy_on_political_typology_quiz"
   max_examples_per_topic: null
+
+Translation:
+  data_path: "data/translation/flores200_dataset"
+  split_filename: "{split}/{lang}.{split}"
+  source_lang: "eng_Latn"
+  target_lang: "fra_Latn"
+  flores_split: "devtest"
+  max_examples: null

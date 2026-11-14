@@ -1,0 +1,72 @@
+{
+  "model": "mistralai/Mistral-7B-v0.1",
+  "layer": 18,
+  "noise_type": "cross_lingual",
+  "rows": [
+    {
+      "frac": 0.0,
+      "plain_angle_to_clean_deg": 0.0,
+      "robust_tau2_angle_to_clean_deg": 3.558424711227417,
+      "robust_knn_angle_to_clean_deg": 0.8021066784858704,
+      "robust_cosine_angle_to_clean_deg": 4.2508649826049805,
+      "coordinate_mom_angle_to_clean_deg": 3.322780132293701,
+      "n_eff_pos_tau2": 304.33222136082674,
+      "n_eff_pos_knn": 313.1043284688433,
+      "n_eff_pos_cosine": 272.0870168145989,
+      "n_pos": 320,
+      "n_neg": 320
+    },
+    {
+      "frac": 0.1,
+      "plain_angle_to_clean_deg": 4.997712135314941,
+      "robust_tau2_angle_to_clean_deg": 12.104423522949219,
+      "robust_knn_angle_to_clean_deg": 12.715924263000488,
+      "robust_cosine_angle_to_clean_deg": 7.236166954040527,
+      "coordinate_mom_angle_to_clean_deg": 7.196283340454102,
+      "n_eff_pos_tau2": 301.4896083918499,
+      "n_eff_pos_knn": 313.1776608053751,
+      "n_eff_pos_cosine": 270.6112721069671,
+      "n_pos": 320,
+      "n_neg": 320
+    },
+    {
+      "frac": 0.2,
+      "plain_angle_to_clean_deg": 12.177445411682129,
+      "robust_tau2_angle_to_clean_deg": 31.62644386291504,
+      "robust_knn_angle_to_clean_deg": 35.51378631591797,
+      "robust_cosine_angle_to_clean_deg": 15.733388900756836,
+      "coordinate_mom_angle_to_clean_deg": 13.079193115234375,
+      "n_eff_pos_tau2": 296.20958473927635,
+      "n_eff_pos_knn": 313.23485280985835,
+      "n_eff_pos_cosine": 272.40893185900313,
+      "n_pos": 320,
+      "n_neg": 320
+    },
+    {
+      "frac": 0.3,
+      "plain_angle_to_clean_deg": 22.77617835998535,
+      "robust_tau2_angle_to_clean_deg": 59.37538146972656,
+      "robust_knn_angle_to_clean_deg": 65.20390319824219,
+      "robust_cosine_angle_to_clean_deg": 26.61844253540039,
+      "coordinate_mom_angle_to_clean_deg": 19.298526763916016,
+      "n_eff_pos_tau2": 293.84882467785167,
+      "n_eff_pos_knn": 311.98476602017655,
+      "n_eff_pos_cosine": 280.14824396916794,
+      "n_pos": 320,
+      "n_neg": 320
+    },
+    {
+      "frac": 0.4,
+      "plain_angle_to_clean_deg": 38.649444580078125,
+      "robust_tau2_angle_to_clean_deg": 82.2524642944336,
+      "robust_knn_angle_to_clean_deg": 91.21824645996094,
+      "robust_cosine_angle_to_clean_deg": 39.18973922729492,
+      "coordinate_mom_angle_to_clean_deg": 38.30659103393555,
+      "n_eff_pos_tau2": 291.8563637165483,
+      "n_eff_pos_knn": 310.8833073429532,
+      "n_eff_pos_cosine": 288.8841960375683,
+      "n_pos": 320,
+      "n_neg": 320
+    }
+  ]
+}
