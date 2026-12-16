@@ -1,0 +1,45 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+
+hydra:
+  output_subdir: null   # don't write .hydra/ config snapshots into the cwd
+  run:
+    dir: .              # don't chdir into outputs/<date>/<time>/ -- this
+                         # is a research script writing to results/ (an
+                         # absolute path, see robustness/common.py's
+                         # RESULTS_DIR), not a training job that wants a
+                         # fresh run directory per invocation.
+
+# Default hyperparameters for robustness_test.py. Override any field from
+# the command line, e.g.:
+#   python robustness_test.py dataset=translation noise_type=cross_lingual estimator=cosine
+#   python robustness_test.py dataset=translation noise_type=label_flip estimator=whitened_em paired=true
+#   python robustness_test.py dataset=refusal noise_type=gibberish estimator=tau2 extraction=last_token
+#   python robustness_test.py dataset=translation noise_type=cross_lingual 'estimator=[cosine,tau2,coord_mom]'
+#   python robustness_test.py dataset=translation noise_type=cross_lingual estimator=anchored seed_mode=oracle_clean
+# See robustness/estimators.py's ESTIMATOR_REGISTRY for valid `estimator`
+# names and robustness/seed_sets.py's SEED_MODES for valid `seed_mode`
+# values -- not re-validated by hydra/OmegaConf schema, just checked at
+# runtime in robustness_test.py's main(), since the valid --noise-type set
+# also depends on --dataset (can't be expressed as a single enum).
+
+dataset: translation            # translation | refusal | sycophancy
+noise_type: cross_lingual       # label_flip | gibberish | cross_lingual (valid set depends on dataset)
+
+# One name, or a list, from robustness/estimators.py's ESTIMATOR_REGISTRY:
+#   plain, tau2, knn, cosine, coord_mom, gmm_main_mode, anchored,
+#   whitened_em, spherical_mom, huber, tukey, spectral_filter
+estimator: cosine
+
+paired: false            # use paired_label_flip for label_flip noise (required for the paired-difference estimators)
+extraction: mean_pool    # mean_pool | last_token (ignored for dataset=translation, always mean_pool)
+
+# Only used by estimator=anchored:
+seed_mode: random        # random | oracle_clean | nearest_centroid, see robustness/seed_sets.py
+seed_size: 30
+
+max_examples: null       # defaults to 400 (translation) / BEHAVIOR_MAX_EXAMPLES[dataset] (refusal/sycophancy)
+out: null                # defaults to results/robustness_<dataset>_<noise_type>.json
+seed: 0

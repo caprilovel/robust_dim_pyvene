@@ -30,6 +30,12 @@ def collect_activations(
     """Run `texts` through `collector` and return a [N, hidden_dim] tensor of
     the activations collected at `unit_location` (token index into `base`).
 
+    `unit_location` may be negative (Python-style, e.g. -1 for the last
+    token) -- resolved to a non-negative absolute index per text before
+    being passed to pyvene, since pyvene's `gather_neurons` forwards it
+    straight to `torch.gather`, which has no Python-style negative-index
+    support and raises `index -1 is out of bounds` if given one directly.
+
     If `save_path` is given, also save the returned tensor there (as a
     `torch.save`'d `.pt` file, parent directories created as needed) so the
     raw hidden states can be reused without re-running the model, e.g. for
@@ -40,9 +46,11 @@ def collect_activations(
     with torch.no_grad():
         for text in texts:
             inputs = tokenizer(text, return_tensors="pt").to(device)
+            seq_len = inputs["input_ids"].shape[1]
+            resolved_location = unit_location if unit_location >= 0 else seq_len + unit_location
             (_, collected), _ = collector(
                 base=inputs,
-                unit_locations={"base": unit_location},
+                unit_locations={"base": resolved_location},
             )
             acts.append(collected[0].reshape(-1).float())
     acts = torch.stack(acts)
@@ -443,6 +451,7 @@ def robust_dim(
     normalize_scale: bool = False,
     score_mode: str = "tau2",
     k_neighbors: int = 10,
+    init_mu: Optional[torch.Tensor] = None,
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     """Iteratively reweighted DiM direction for unpaired pos/neg activation
     tensors (see module docstring above for the algorithm).
@@ -455,6 +464,15 @@ def robust_dim(
     fails to distinguish them from clean samples -- see
     results/translation_robustness_report.md.
 
+    `init_mu`: unit vector to seed the first round's scoring with, instead
+    of plain DiM on the (possibly corrupted) pool. E.g. a direction fit on
+    a small trusted anchor set, to test whether a cleaner starting point
+    changes where the self-referential iteration ends up -- the first
+    round's weights are computed against `init_mu`, not plain DiM, though
+    `plain_mu` (the no-reweighting baseline for comparison) is still always
+    plain DiM regardless of this argument. Defaults to plain DiM (original
+    behavior) when None.
+
     Returns (mu, w_pos, w_neg, plain_mu):
       mu       -- unit vector, the final reweighted direction
       w_pos    -- per-example weights for `pos` (sum to 1)
@@ -466,7 +484,7 @@ def robust_dim(
     fold_neg = _fold_assignment(neg.shape[0], K, generator)
 
     plain_mu = torch.nn.functional.normalize(pos.mean(dim=0) - neg.mean(dim=0), dim=0)
-    mu = plain_mu.clone()
+    mu = torch.nn.functional.normalize(init_mu, dim=0).clone() if init_mu is not None else plain_mu.clone()
 
     w_pos = torch.full((pos.shape[0],), 1.0 / pos.shape[0], dtype=pos.dtype)
     w_neg = torch.full((neg.shape[0],), 1.0 / neg.shape[0], dtype=neg.dtype)
@@ -651,3 +669,742 @@ def compute_coordinate_median_of_means_dim_pooled(
     pos_acts = collect_mean_pooled_activations(model, tokenizer, pos_texts, layer, component, save_path=pos_save_path)
     neg_acts = collect_mean_pooled_activations(model, tokenizer, neg_texts, layer, component, save_path=neg_save_path)
     return coordinate_median_of_means_dim(pos_acts, neg_acts, n_buckets=n_buckets, seed=seed)
+
+
+# --- GMM main-mode (multimodal GDA, keep only the dominant component) ------
+#
+# Every estimator above (implicitly or explicitly) treats pos and neg as
+# each coming from a single cluster, so a single location estimate (mean,
+# geometric median, coordinate median-of-means) is the right summary.
+# Sometimes that assumption itself is wrong: a group can be a genuine
+# mixture of two sub-populations (e.g. short vs. long sentences, or
+# distinct topics/registers within one FLORES-200 language) rather than
+# one cluster plus outliers. `check_bimodality.py` confirms this for the
+# translation task's per-language pooled activations projected onto any
+# pairwise DiM direction -- GMM-BIC prefers k=2 over k=1 by 40-55 points
+# for every (language, direction) combination checked, with the minor
+# component carrying a non-trivial ~25-30% of the mass, i.e. not an
+# outlier tail. In that regime the question isn't "is this point an
+# outlier" but "which sub-population does the DiM direction even mean to
+# describe" -- this estimator answers that by keeping only each group's
+# majority-weight component and taking the difference of ITS means,
+# discarding the minor mode entirely (as opposed to, say, trying to match
+# minor-to-minor and major-to-major across groups).
+
+
+def gmm_main_mode_dim(
+    pos: torch.Tensor,
+    neg: torch.Tensor,
+    n_components: int = 2,
+    pca_dim: int = 20,
+    seed: int = 0,
+) -> Tuple[torch.Tensor, dict]:
+    """Fit a `n_components`-component GMM to `pos` and `neg` independently,
+    each in a `pca_dim`-dimensional PCA subspace (full-dimensional GMM
+    covariance estimation is not identifiable at this codebase's typical
+    d~4096/n~300 regime -- `pca_dim` keeps the number of covariance
+    parameters well under n), take the mean of the highest-weight component
+    in each group (projected back to the original space), and return their
+    difference.
+
+    This assumes the within-group structure is genuine multimodality (two
+    real sub-populations), not a unimodal group plus a few outliers -- see
+    `check_bimodality.py` and the "GMM main-mode" section comment above for
+    when that assumption holds on this codebase's translation activations.
+    If a group is actually unimodal, the fitted "minor component" is just a
+    noisy split of the single mode and this degrades to a noisier version
+    of the plain mean; check the returned `weights` and consider dropping
+    to `n_components=1` (equivalent to `compute_mean_diff_pooled`) if the
+    minor weight is consistently small (e.g. <10%) across groups.
+
+    Returns:
+      direction: [hidden_dim] tensor, main_mode_mean(pos) - main_mode_mean(neg).
+      info: dict with "pos_weights"/"neg_weights" (component weights, descending)
+            and "pos_main_frac"/"neg_main_frac" (weight of the kept component),
+            for sanity-checking the multimodality assumption above.
+    """
+    from sklearn.decomposition import PCA
+    from sklearn.mixture import GaussianMixture
+
+    def _main_mode_mean(X: torch.Tensor) -> Tuple[torch.Tensor, "np.ndarray"]:
+        X_np = X.float().cpu().numpy()
+        k = min(pca_dim, X_np.shape[0] - 1, X_np.shape[1])
+        pca = PCA(n_components=k, random_state=seed).fit(X_np)
+        X_reduced = pca.transform(X_np)
+
+        gmm = GaussianMixture(n_components=n_components, random_state=seed, n_init=5).fit(X_reduced)
+        order = gmm.weights_.argsort()[::-1]
+        main_idx = order[0]
+
+        main_mean_reduced = gmm.means_[main_idx]
+        main_mean = main_mean_reduced @ pca.components_ + pca.mean_
+        return torch.from_numpy(main_mean).to(dtype=X.dtype, device=X.device), gmm.weights_[order]
+
+    pos_main_mean, pos_weights = _main_mode_mean(pos)
+    neg_main_mean, neg_weights = _main_mode_mean(neg)
+
+    direction = pos_main_mean - neg_main_mean
+    info = {
+        "pos_weights": pos_weights,
+        "neg_weights": neg_weights,
+        "pos_main_frac": float(pos_weights[0]),
+        "neg_main_frac": float(neg_weights[0]),
+    }
+    return direction, info
+
+
+def compute_gmm_main_mode_dim_pooled(
+    model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+    pos_texts: List[str],
+    neg_texts: List[str],
+    layer: int,
+    component: str = "block_output",
+    pos_save_path: Optional[str] = None,
+    neg_save_path: Optional[str] = None,
+    n_components: int = 2,
+    pca_dim: int = 20,
+    seed: int = 0,
+) -> Tuple[torch.Tensor, dict]:
+    """Like `compute_mean_diff_pooled`, but using `gmm_main_mode_dim`
+    instead of the plain sample mean -- see that function's docstring.
+
+    Returns (direction, info) -- see `gmm_main_mode_dim`.
+    """
+    model.eval()
+    pos_acts = collect_mean_pooled_activations(model, tokenizer, pos_texts, layer, component, save_path=pos_save_path)
+    neg_acts = collect_mean_pooled_activations(model, tokenizer, neg_texts, layer, component, save_path=neg_save_path)
+    return gmm_main_mode_dim(pos_acts, neg_acts, n_components=n_components, pca_dim=pca_dim, seed=seed)
+
+
+# --- Anchored shrinkage (semi-supervised, direction-space correction) -------
+#
+# Every estimator above scores or partitions individual EXAMPLES. This one
+# instead exploits a structural property specific to DiM estimation: the
+# deliverable is a single direction, not a cleaned dataset. Given a small
+# set of examples trusted to be uncontaminated (e.g. hand-vetted, ~20-40
+# examples -- a small fraction of the full pool), decompose the full-pool
+# mean-diff vector relative to the trusted seed's direction, and shrink
+# only the component orthogonal to it. Motivated by the finding (see
+# results/translation_robustness_report.md) that no purely unsupervised
+# per-example score reliably separates true outliers from clean examples
+# on this activation geometry -- even an oracle score computed from the
+# TRUE clean mean fails to beat plain DiM by much unless outliers are
+# removed from BOTH groups simultaneously -- but a small amount of
+# supervision recovers most of that oracle gain.
+
+
+def anchored_shrinkage_dim(
+    pos: torch.Tensor,
+    neg: torch.Tensor,
+    trusted_pos_idx: List[int],
+    trusted_neg_idx: List[int],
+    shrink: Optional[float] = None,
+) -> Tuple[torch.Tensor, float]:
+    """Semi-supervised direction-space correction for a possibly-corrupted
+    pos/neg pool, given a small trusted (known-clean) seed subset of each
+    group's indices.
+
+    Let v_full = mean(pos) - mean(neg) (high precision, possibly biased by
+    contamination) and v_seed = mean(pos[trusted_pos_idx]) -
+    mean(neg[trusted_neg_idx]) (unbiased, high variance). Decompose v_full
+    into the component along v_seed's direction and the orthogonal
+    residual:
+        v_parallel = (v_full . seed_dir) * seed_dir
+        v_perp     = v_full - v_parallel
+    Contamination that pulls v_full away from the true direction does not
+    in general do so exactly along seed_dir, so bias concentrates in
+    v_perp while v_parallel retains most of v_full's sample efficiency.
+
+    `shrink`: if None (default), the fraction of v_perp to keep is
+    estimated adaptively as
+        keep = clip(E0 / ||v_perp||^2, 0, 1)
+    where E0 = Var(pos)/n_pos + Var(neg)/n_neg is the expected squared
+    norm v_perp would have from pure sampling noise alone (no
+    contamination) -- i.e. keep -> 1 when the observed orthogonal
+    component is no larger than noise alone would produce, and keep -> 0
+    when it's far larger than noise can explain (likely contamination).
+    Pass a float in [0, 1] to override this and shrink by a fixed amount
+    instead.
+
+    Returns (direction, keep): a unit vector and the shrinkage factor
+    actually used (useful for diagnostics -- `keep` dropping as
+    corruption increases is the expected/healthy behavior).
+    """
+    n_pos, n_neg = pos.shape[0], neg.shape[0]
+
+    v_full = pos.mean(dim=0) - neg.mean(dim=0)
+    v_seed = pos[trusted_pos_idx].mean(dim=0) - neg[trusted_neg_idx].mean(dim=0)
+    seed_dir = torch.nn.functional.normalize(v_seed, dim=0)
+
+    v_parallel = (v_full @ seed_dir) * seed_dir
+    v_perp = v_full - v_parallel
+
+    if shrink is None:
+        e0 = pos.var(dim=0).sum() / n_pos + neg.var(dim=0).sum() / n_neg
+        keep = torch.clamp(e0 / (v_perp ** 2).sum(), 0.0, 1.0).item()
+    else:
+        keep = shrink
+
+    v_corrected = v_parallel + keep * v_perp
+    return torch.nn.functional.normalize(v_corrected, dim=0), keep
+
+
+def compute_anchored_shrinkage_dim_pooled(
+    model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+    pos_texts: List[str],
+    neg_texts: List[str],
+    layer: int,
+    trusted_pos_idx: List[int],
+    trusted_neg_idx: List[int],
+    component: str = "block_output",
+    pos_save_path: Optional[str] = None,
+    neg_save_path: Optional[str] = None,
+    shrink: Optional[float] = None,
+) -> Tuple[torch.Tensor, float]:
+    """Like `compute_mean_diff_pooled`, but using `anchored_shrinkage_dim`
+    instead of the plain sample mean -- see that function's docstring.
+
+    `trusted_pos_idx`/`trusted_neg_idx` index into `pos_texts`/`neg_texts`
+    (i.e. are picked before activation collection, same convention as the
+    rest of this module).
+
+    Returns (direction, keep) -- see `anchored_shrinkage_dim`.
+    """
+    model.eval()
+    pos_acts = collect_mean_pooled_activations(model, tokenizer, pos_texts, layer, component, save_path=pos_save_path)
+    neg_acts = collect_mean_pooled_activations(model, tokenizer, neg_texts, layer, component, save_path=neg_save_path)
+    return anchored_shrinkage_dim(pos_acts, neg_acts, trusted_pos_idx, trusted_neg_idx, shrink=shrink)
+
+
+# --- Paired-difference estimators (translation-specific: pos[i]/neg[i] are
+# the same FLORES-200 sentence, so d_i = x_i^+ - x_i^- is a well-defined
+# per-PAIR quantity, not an artifact of arbitrary pos/neg indexing) --------
+#
+# All four estimators below work on d = pos - neg (paired differences)
+# rather than treating pos/neg as two unrelated unpaired clouds the way
+# robust_dim/coordinate_median_of_means_dim/anchored_shrinkage_dim do.
+# Model (label_flip): d_i = s_i * delta + xi_i, s_i in {+1,-1} i.i.d. with
+# P(s_i=-1)=eps (a flipped pair), xi_i ~ N(0, Sigma) nuisance noise. Model
+# (off-topic/incoherent, e.g. cross_lingual): a corrupted d_i is instead a
+# draw from N(0, Sigma) with no delta component at all (no signal, pure
+# nuisance) -- the mixture-of-two-models framing in `whitened_em_dim`
+# below specifically targets the label_flip case; cross_lingual is tested
+# as a stress case where that exact model is violated (the corrupted
+# samples carry no +-delta signal to recover the sign of).
+
+def paired_label_flip(pos: torch.Tensor, neg: torch.Tensor, frac: float, seed: int) -> Tuple[torch.Tensor, torch.Tensor]:
+    """Flip a fraction `frac` of PAIRS (same index i in both pos and neg,
+    unlike `datasets.py`'s `_flip_rows`, which swaps independently-sampled
+    row indices between pos and neg and so does not preserve pairing).
+    Returns (pos_noisy, neg_noisy) with pos_noisy[i], neg_noisy[i] swapped
+    for the selected pairs -- i.e. d_i = pos_noisy[i] - neg_noisy[i] is
+    exactly -d_i_clean for a flipped pair, matching the d_i = s_i*delta +
+    xi_i model with s_i = -1.
+    """
+    n = min(pos.shape[0], neg.shape[0])
+    n_flip = int(round(n * frac))
+    rng = torch.Generator().manual_seed(seed)
+    flip_idx = torch.randperm(n, generator=rng)[:n_flip]
+    pos_out, neg_out = pos.clone(), neg.clone()
+    pos_out[flip_idx], neg_out[flip_idx] = neg[flip_idx].clone(), pos[flip_idx].clone()
+    return pos_out, neg_out
+
+
+def _ledoit_wolf_whitener(
+    D: torch.Tensor,
+    weights: Optional[torch.Tensor] = None,
+    resample_size: Optional[int] = None,
+    resample_seed: int = 0,
+) -> torch.Tensor:
+    """Fits a Ledoit-Wolf shrinkage covariance estimate on the ALREADY-
+    CENTERED rows of `D` [n, d] (e.g. paired differences `d_i` with their
+    sample mean subtracted, so this is covariance around 0, not a mean
+    re-estimate) and returns the whitening matrix Sigma^{-1/2} [d, d].
+    Needed because d (~4096) >> n (~hundreds) makes the raw sample
+    covariance singular; Ledoit-Wolf's data-driven shrinkage toward a
+    scaled identity keeps it invertible without a hand-tuned ridge
+    constant (unlike e.g. `robust_dim`'s `c`/`lam`, which needed per-
+    score_mode recalibration -- see results/translation_robustness_report.md).
+
+    `weights`: optional [n] per-row weight (need not sum to 1). If given,
+    rows are bootstrap-RESAMPLED proportional to `weights` before fitting
+    (sklearn's `LedoitWolf` has no native sample-weight support), i.e.
+    `weights[i]` near 0 means row i is unlikely to be drawn and so barely
+    influences the fitted covariance. This is the fix for the "KNOWN
+    LIMITATION" documented in `whitened_em_dim`/`spectral_filter_dim`:
+    fitting on the raw CONTAMINATED pool lets a coherent corruption
+    cluster's own large deviation get read as "this direction has high
+    variance" and whitened away, erasing the exact signal those two
+    methods need. Pass a contamination-robust weight vector (e.g. from
+    `huber_tukey_reweighted_dim`) to down-weight likely-corrupted rows
+    out of the covariance estimate itself, not just out of the final
+    direction average. `resample_size` defaults to `D.shape[0]` (same
+    size as the original pool); `resample_seed` controls the resampling
+    draw, independent of any other seed in the calling estimator.
+    """
+    from sklearn.covariance import LedoitWolf
+
+    if weights is not None:
+        n = D.shape[0]
+        resample_size = resample_size or n
+        probs = (weights / weights.sum()).detach().cpu().double().numpy()
+        rng = torch.Generator().manual_seed(resample_seed)
+        resample_idx = torch.multinomial(
+            torch.tensor(probs, dtype=torch.float64), resample_size, replacement=True, generator=rng,
+        )
+        D = D[resample_idx]
+
+    D_np = D.detach().cpu().double().numpy()
+    cov = LedoitWolf(assume_centered=True).fit(D_np).covariance_
+    cov_t = torch.tensor(cov, dtype=torch.float64)
+    eigvals, eigvecs = torch.linalg.eigh(cov_t)
+    eigvals = torch.clamp(eigvals, min=1e-10)
+    inv_sqrt = eigvecs @ torch.diag(eigvals.rsqrt()) @ eigvecs.T
+    return inv_sqrt.to(dtype=D.dtype, device=D.device)
+
+
+def whitened_em_dim(
+    pos: torch.Tensor,
+    neg: torch.Tensor,
+    T: int = 10,
+    tol: float = 1e-4,
+    seed: int = 42,
+    verbose: bool = False,
+) -> Tuple[torch.Tensor, torch.Tensor, float]:
+    """Method A: whitened-space mixture-model EM for the label_flip model
+    d_i = s_i*delta + xi_i, xi_i ~ N(0, Sigma), s_i in {+1,-1}. Under this
+    Gaussian model the posterior mean of the latent sign is
+        w_i = E[s_i | d_i] = tanh(a_i * ||delta|| / sigma_v^2)
+    where a_i is d_i's projection onto the CURRENT direction estimate
+    AFTER whitening by Sigma^{-1/2} (so distances/projections are measured
+    in the metric where the noise is isotropic -- skipping this step lets
+    a handful of high-variance ("rogue") raw dimensions dominate any
+    projection, which is exactly the failure mode `_tau2_score` has on
+    this data: see mean_diff.py's robust_dim docstring and
+    results/translation_robustness_report.md), and sigma_v^2 is 1 (the
+    theoretical whitened noise variance -- whitening is specifically
+    designed to make it so in every direction, so it's used directly
+    rather than re-estimated from data; an earlier version here estimated
+    it from the residual energy, but that this makes it attempt to
+    separate signal-driven variance from genuine noise using only a
+    biased, sign-agnostic ||delta|| proxy, which breaks exactly when the
+    whitened init is already far from the true delta -- see the
+    FIXED-ISSUE note below for the actual failure mode this caused).
+
+    FIXED ISSUE (confirmed empirically on synthetic data and on this
+    repo's translation activations under both label_flip and
+    cross_lingual, now fixed): `_ledoit_wolf_whitener` previously fit its
+    covariance estimate on the SAME contaminated `D_centered` this
+    function whitens. Under label_flip, flipped pairs contribute large-
+    magnitude, wrong-sign deviations from the mean EXACTLY along the
+    delta direction, which Ledoit-Wolf read as "this direction has high
+    variance" and whitened down proportionally, flattening out the very
+    delta-vs-noise contrast the tanh posterior needs. Confirmed failure
+    mode before the fix: the whitened init direction could land 70+
+    degrees from the true delta, after which every sample's `a_i` had the
+    SAME sign (whichever side the bad init happened to point), carrying
+    zero information about the true s_i, and tanh saturated to ~1 for
+    everyone -- silently degenerating to plain DiM (confirmed: angle-to-
+    clean identical to plain DiM on this repo's translation activations
+    under both corruption types, to within float precision). Fixed by
+    fitting the whitener on a contamination-robust resample instead (see
+    `_ledoit_wolf_whitener`'s `weights` argument): this function first
+    runs `huber_tukey_reweighted_dim` (which needs no whitening or noise
+    model itself) to get per-row weights, then whitens using a covariance
+    fit on rows bootstrap-resampled proportional to those weights, so a
+    corruption cluster's own coherent deviation can no longer bias the
+    covariance estimate it would otherwise be whitened away by.
+
+    `w_i` is bounded in (-1, 1), saturates rather than blowing up (unlike
+    `robust_dim`'s `1/score` weights, which rely on a hand-tuned floor
+    `lam` to avoid exactly that), and can go NEGATIVE -- i.e. flip a
+    pair's sign back -- which `robust_dim`'s "clipped" cosine/tau2/knn
+    score_modes cannot do (they can only zero a sample out, never invert
+    it). At low per-pair SNR (||delta|| small relative to sigma_v), tanh's
+    argument is small and w_i ~ a_i * ||delta|| / sigma_v^2 -- i.e. this
+    degenerates to a LINEAR (spectral-method-like) weighting, whose
+    success is governed by a BBP-type threshold on ||delta||^2 relative to
+    the (whitened) noise spectrum -- this is the formal reason whitening
+    has to happen before anything else: an un-whitened threshold is set
+    by whichever raw dimension happens to have the largest noise variance
+    ("rogue dims"), not by the genuine delta-vs-noise contrast.
+
+    Iterates: whiten -> project onto current direction -> compute w_i ->
+    re-estimate direction as normalize(whitened-space weighted sum),
+    mapped back through the INVERSE whitening transform before being
+    returned, since steering directions in the original (un-whitened)
+    activation space are the quantity of interest (whitening is an LDA-
+    style transform; using the whitened direction itself for steering
+    tends to work worse in practice than mapping back -- the same
+    mass-mean-vs-LDA-direction gap noted in Marks & Tegmark's probing
+    work). `sigma_v^2` is re-estimated each round from the CURRENT
+    direction's residual, consistent with the self-referential nature of
+    every iterative estimator in this module (see robust_dim's "When does
+    the iteration help?" discussion for the same caveat: the iterate can
+    in principle drift if a wrong direction's own residual looks small).
+
+    Returns (direction, weights, final_delta_norm):
+      direction -- unit vector in ORIGINAL (unwhitened) space
+      weights   -- [n] tensor of w_i in (-1, 1), one per pair
+      final_delta_norm -- ||delta|| estimate in whitened space at
+        convergence (diagnostic: compare against sigma_v to gauge SNR)
+    """
+    D = pos - neg  # [n, d] paired differences
+    n, d = D.shape
+    mean_D = D.mean(dim=0)
+    D_centered = D - mean_D
+
+    # Fix for the "KNOWN LIMITATION" above: fit the whitener on a
+    # CONTAMINATION-ROBUST resample of D_centered, not the raw pool.
+    # huber_tukey_reweighted_dim doesn't need any noise model or whitening
+    # itself (see its own docstring), so it's used here purely as a cheap
+    # first pass to get per-row weights that down-rank likely-corrupted
+    # rows BEFORE they can bias the covariance estimate whitening is
+    # based on -- breaking the circularity where Ledoit-Wolf, fit on the
+    # unweighted contaminated pool, reads a corruption cluster's own
+    # coherent deviation as "high-variance direction" and whitens it away.
+    _, huber_w = huber_tukey_reweighted_dim(pos, neg, weight_fn="huber", seed=seed)
+    W = _ledoit_wolf_whitener(D_centered, weights=huber_w, resample_seed=seed)  # Sigma^{-1/2}, [d, d]
+    W_inv = torch.linalg.pinv(W)
+
+    Dw = D @ W.T  # whitened paired differences, [n, d]
+
+    v = torch.nn.functional.normalize((Dw.mean(dim=0)), dim=0)  # init: whitened plain DiM-style direction
+    prev_v = v.clone()
+    delta_norm = 0.0
+
+    for t in range(T):
+        a = Dw @ v  # [n], projection onto current whitened direction
+
+        # sigma_v_sq: noise variance ALONG v in the whitened space. Two
+        # earlier attempts both tried to ESTIMATE this and both broke:
+        # (1) (total residual energy across all d whitened dimensions) /
+        # (d-1) -- i.e. the average PER-DIMENSION variance -- is off by a
+        # factor of ~d from the variance of the 1-D projection `a` itself,
+        # silently saturating tanh on real activation data (d~4096).
+        # (2) Var(a) minus delta_norm^2 (trying to back out the noise part
+        # of a's variance) also breaks, because delta_norm = E|a| is a
+        # biased-upward estimate of ||delta|| (it includes the magnitude
+        # of WRONGLY-signed/flipped pairs too, not just correctly-signed
+        # ones), so delta_norm^2 routinely exceeds Var(a) itself and
+        # immediately hits the clamp floor -- confirmed empirically: once
+        # that happens tanh's argument blows up and the direction freezes.
+        # Since whitening is specifically designed to make the TRUE noise
+        # variance exactly 1 in every direction (same reasoning as
+        # `spectral_filter_dim`'s sigma_sq fix), there's no need to
+        # estimate sigma_v_sq from the data at all -- use the theoretical
+        # whitened value directly.
+        sigma_v_sq = 1.0
+
+        delta_norm = a.abs().mean().item()  # rough ||delta|| estimate (mean |projection|, sign-agnostic)
+        w = torch.tanh(a * delta_norm / sigma_v_sq)
+
+        weighted_sum = (w[:, None] * Dw).sum(dim=0)
+        v = torch.nn.functional.normalize(weighted_sum, dim=0)
+
+        if verbose:
+            angle = torch.rad2deg(torch.arccos(torch.clamp((v @ prev_v).abs(), max=1.0))).item()
+            print(f"  whitened_em iter {t + 1}/{T}: angle-to-prev={angle:.3f} deg, "
+                  f"delta_norm={delta_norm:.4f}, sigma_v={sigma_v_sq ** 0.5:.4f}")
+        if torch.rad2deg(torch.arccos(torch.clamp((v @ prev_v).abs(), max=1.0))).item() < tol:
+            break
+        prev_v = v.clone()
+
+    # Final weights at convergence, and map the direction back to original space.
+    a = Dw @ v
+    delta_norm = a.abs().mean().item()
+    w_final = torch.tanh(a * delta_norm / sigma_v_sq)
+
+    direction_unwhitened = torch.nn.functional.normalize(W_inv.T @ v, dim=0)
+    return direction_unwhitened, w_final, delta_norm
+
+
+def spherical_median_of_means_dim(
+    pos: torch.Tensor,
+    neg: torch.Tensor,
+    n_buckets: int = 7,
+    seed: int = 42,
+    weiszfeld_iters: int = 50,
+    weiszfeld_tol: float = 1e-6,
+) -> Tuple[torch.Tensor, float]:
+    """Method C: cheap, angle-native baseline that never needs a seed set
+    or a noise model. Splits the n pairs into `n_buckets` random buckets,
+    computes a plain DiM direction PER BUCKET (normalized to a unit
+    vector), then takes the geometric median of those `n_buckets` unit
+    vectors (via Weiszfeld's algorithm) and re-normalizes. Robust as long
+    as fewer than half the buckets are dominated by corrupted pairs --
+    unlike `coordinate_median_of_means_dim` (Lee-Valiant), which takes a
+    coordinate-wise median of per-coordinate bucket means (operating
+    per-dimension, never forming a per-bucket DIRECTION), this estimator
+    is explicitly angle-native: the quantity being robustly averaged is
+    itself a set of directions, which is a closer match to what
+    `anchored_shrinkage_dim`'s v_seed is used for (and this function's
+    output can serve as a `v_seed`-like direction for that use case,
+    without needing any trusted/clean seed-set assumption at all).
+
+    `n_buckets`: tradeoff -- too few buckets risks a corrupted MAJORITY of
+    buckets (breaks the median's robustness guarantee); too many makes
+    each bucket's own DiM direction noisier (fewer pairs per bucket). ~7
+    is a conservative default for a few hundred pairs per class (vs.
+    coordinate_median_of_means_dim's ~15, since this estimator's per-
+    bucket quantity -- a normalized direction -- is noisier at a given
+    bucket size than a per-coordinate mean is).
+
+    Returns (direction, bucket_dispersion):
+      direction -- unit vector, the geometric median of per-bucket
+        directions
+      bucket_dispersion -- mean pairwise angle (degrees) between the
+        per-bucket directions BEFORE taking the median; a cheap, label-
+        free estimate of how noisy/heterogeneous the pool is (compare
+        against `evaluation.dim_angle_sweep`'s split-half angle, which
+        needs no noise model either but costs many more re-fits).
+    """
+    D = pos - neg  # [n, d] paired differences
+    n = D.shape[0]
+    n_buckets = min(n_buckets, n)
+    generator = torch.Generator().manual_seed(seed)
+    idx = torch.randperm(n, generator=generator)
+
+    bucket_dirs = torch.stack([
+        torch.nn.functional.normalize(D[chunk].mean(dim=0), dim=0)
+        for chunk in idx.chunk(n_buckets)
+    ], dim=0)  # [n_buckets, d]
+
+    angles = []
+    for i in range(n_buckets):
+        for j in range(i + 1, n_buckets):
+            cos = torch.clamp(bucket_dirs[i] @ bucket_dirs[j], -1.0, 1.0)
+            angles.append(torch.rad2deg(torch.arccos(cos)).item())
+    bucket_dispersion = sum(angles) / len(angles) if angles else 0.0
+
+    # Weiszfeld's algorithm for the geometric (L1) median of the bucket directions.
+    median = bucket_dirs.mean(dim=0)
+    for _ in range(weiszfeld_iters):
+        dists = torch.clamp((bucket_dirs - median).norm(dim=1), min=1e-8)
+        weights = 1.0 / dists
+        new_median = (weights[:, None] * bucket_dirs).sum(dim=0) / weights.sum()
+        if (new_median - median).norm().item() < weiszfeld_tol:
+            median = new_median
+            break
+        median = new_median
+
+    return torch.nn.functional.normalize(median, dim=0), bucket_dispersion
+
+
+def huber_tukey_reweighted_dim(
+    pos: torch.Tensor,
+    neg: torch.Tensor,
+    weight_fn: str = "huber",
+    huber_k: float = 1.345,
+    tukey_c: float = 4.685,
+    c_cap: Optional[float] = None,
+    T: int = 10,
+    tol: float = 1e-4,
+    seed: int = 42,
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """Minimal-change alternative to `robust_dim(score_mode="cosine")`:
+    instead of scoring by raw cosine similarity (which squares the
+    down-weighting of a point that is merely a BIT off, since cosine
+    varies smoothly with no flat region near 0 -- see module docstring's
+    "When does the iteration help?" section on self-reinforcement), this
+    standardizes each pair's projection onto the current direction as a
+    robust z-score
+
+        z_i = (a_i - median(a)) / MAD(a)
+
+    (median/MAD instead of mean/std -- robust to the ~30% contamination as
+    long as it's a minority, same reasoning as `anchored_shrinkage_dim`'s
+    seed-set median vs. mean) and applies a classic M-estimator weight:
+    Huber (w_i = 1 if |z_i| <= k else k/|z_i|, flat region near 0 means
+    inliers get EQUAL weight rather than being ranked against each other)
+    or Tukey's biweight (w_i = (1-(z_i/c)^2)^2 if |z_i|<c else 0, which
+    additionally hard-zeros far outliers instead of merely downweighting
+    them, at the cost of a non-smooth cutoff).
+
+    `c_cap`: if given, additionally clips every weight to at most
+    `c_cap / ((1 - assumed contamination) * n)` BEFORE renormalizing, to
+    stop weight from collapsing onto a small self-consistent cluster of
+    points (the same collapse risk flagged in
+    results/translation_robustness_report.md's "self-confirming failure"
+    discussion for robust_dim's cosine/tau2 iterations, and empirically
+    observed as full convergence to a single point regardless of init --
+    see chat history). Pass e.g. `c_cap=1.0` for the uniform-weight upper
+    bound `1/((1-eps)*n)` with `eps` implicitly fixed by `n` here (exact
+    eps needs to be supplied by the caller via a different cap if known).
+    None (default) applies no cap.
+    """
+    D = pos - neg  # [n, d] paired differences
+    n = D.shape[0]
+    v = torch.nn.functional.normalize(D.mean(dim=0), dim=0)
+    prev_v = v.clone()
+
+    for t in range(T):
+        a = D @ v
+        median_a = a.median()
+        mad = torch.clamp((a - median_a).abs().median(), min=1e-8) * 1.4826  # MAD -> consistent sigma estimate
+        z = (a - median_a) / mad
+
+        if weight_fn == "huber":
+            w = torch.where(z.abs() <= huber_k, torch.ones_like(z), huber_k / z.abs())
+        elif weight_fn == "tukey":
+            inside = (z.abs() < tukey_c)
+            w = torch.where(inside, (1 - (z / tukey_c) ** 2) ** 2, torch.zeros_like(z))
+        else:
+            raise ValueError(f"unknown weight_fn {weight_fn!r}")
+
+        if c_cap is not None:
+            w = torch.clamp(w, max=c_cap)
+
+        w = w / w.sum().clamp(min=1e-8)
+        weighted_sum = (w[:, None] * D).sum(dim=0)
+        v_new = torch.nn.functional.normalize(weighted_sum, dim=0)
+
+        angle = torch.rad2deg(torch.arccos(torch.clamp((v_new @ v).abs(), max=1.0))).item()
+        v = v_new
+        if angle < tol:
+            break
+        prev_v = v.clone()
+
+    return v, w
+
+
+def spectral_filter_dim(
+    pos: torch.Tensor,
+    neg: torch.Tensor,
+    T: int = 10,
+    filter_rounds: int = 5,
+    mp_multiplier: float = 1.0,
+    seed: int = 42,
+    verbose: bool = False,
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """Method B: orthogonal-direction spectral filtering, for "blend-in"
+    contamination where no single pair looks anomalous on its own but a
+    cluster of them share a coherent off-direction component (tau2 is
+    blind to exactly this along-direction-only version of the opposite
+    failure -- see `_tau2_score`'s docstring -- but a cluster that's
+    coherent in some direction ORTHOGONAL to the current estimate is
+    exactly what tau2's residual norm alone can't localize, since it only
+    sees the residual's MAGNITUDE, not whether many residuals point the
+    same way).
+
+    FIXED ISSUE (same root cause as `whitened_em_dim`'s, confirmed
+    empirically, now fixed the same way): the Ledoit-Wolf covariance used
+    to build the whitener here was previously fit on the CONTAMINATED
+    pool directly. A coherent orthogonal injection large enough that it
+    SHOULD trigger filtering (confirmed: raw unwhitened variance along
+    the injected direction ~40x a typical direction's) instead got
+    absorbed by whitening -- Ledoit-Wolf correctly identified the
+    contaminated direction as high-variance and whitened it down to the
+    same ~1 as every clean direction, erasing the spectral anomaly this
+    filter exists to catch before the eigen-decomposition ever saw it
+    (confirmed: lambda1 stayed indistinguishable from the pure-noise-only
+    baseline even at injection strengths where the contamination
+    dominated the RAW covariance by >1 order of magnitude). Fixed the
+    same way as `whitened_em_dim`: the whitener is now fit on a
+    contamination-robust resample (via `_ledoit_wolf_whitener`'s
+    `weights` argument, weighted by a `huber_tukey_reweighted_dim` first
+    pass) instead of the raw pool.
+
+    Algorithm, repeated `filter_rounds` times:
+      1. whiten the (centered) paired differences D (Ledoit-Wolf, same as
+         `whitened_em_dim`)
+      2. project residuals onto the orthogonal complement of the current
+         direction v: r_i = Dw_i - (Dw_i . v) v
+      3. weighted covariance of {r_i} with current weights; top eigenvalue
+         lambda_1 and eigenvector u_1
+      4. compare lambda_1 against the Marchenko-Pastur upper edge
+         (1 + sqrt(d/n))^2 * sigma^2 (sigma^2 = mean residual variance per
+         dimension, i.e. the noise floor this many samples/dimensions
+         would produce under i.i.d. noise with no structure) scaled by
+         `mp_multiplier`; if lambda_1 exceeds it, downweight points by
+         (u_1 . r_i)^2 (large projection onto the anomalous direction ->
+         more downweight)
+      5. recompute v from the current weights, continue
+
+    Filtering only ever touches the orthogonal-to-v subspace (property
+    (a) from the proposal this was requested from): a point that is
+    simply LARGE along v is never penalized by this procedure, so it
+    cannot mistake "this pair strongly supports the current direction"
+    for an anomaly the way a raw-distance score (tau2, knn) can when
+    displacement happens to concentrate along v for an otherwise-clean
+    majority.
+
+    Returns (direction, weights).
+    """
+    D = pos - neg
+    n, d = D.shape
+    mean_D = D.mean(dim=0)
+    D_centered = D - mean_D
+    # Same fix as whitened_em_dim: whiten using a covariance fit on a
+    # contamination-robust resample (huber weights), not the raw pool --
+    # see the "FIXED ISSUE" docstring above for why fitting on the
+    # unweighted contaminated pool erases the spectral anomaly this
+    # function exists to detect.
+    _, huber_w = huber_tukey_reweighted_dim(pos, neg, weight_fn="huber", seed=seed)
+    W = _ledoit_wolf_whitener(D_centered, weights=huber_w, resample_seed=seed)
+    W_inv = torch.linalg.pinv(W)
+    Dw = D @ W.T
+
+    v = torch.nn.functional.normalize(Dw.mean(dim=0), dim=0)
+    w = torch.full((n,), 1.0 / n, dtype=D.dtype, device=D.device)
+    mp_edge_base = (1.0 + (d / n) ** 0.5) ** 2
+
+    for rnd in range(filter_rounds):
+        r = Dw - (Dw @ v)[:, None] * v  # residuals orthogonal to v, [n, d]
+
+        w_sum = w.sum().clamp(min=1e-8)
+        r_weighted_mean = (w[:, None] * r).sum(dim=0) / w_sum
+        r_centered = r - r_weighted_mean
+        cov = (w[:, None] * r_centered).T @ r_centered / w_sum  # weighted covariance, [d, d]
+
+        eigvals, eigvecs = torch.linalg.eigh(cov)
+        lambda1 = eigvals[-1].item()
+        u1 = eigvecs[:, -1]
+
+        # Noise floor per whitened dimension. Two earlier attempts both
+        # tried to ESTIMATE this from `cov`'s own eigenvalues and both
+        # failed, for the same underlying reason: `cov` is an n-SAMPLE
+        # empirical covariance in a d-dimensional space (n~320, d~4096),
+        # so essentially none of its eigenvalues are close to the true
+        # per-dimension variance of 1 -- most are near-zero (directions
+        # with no data to estimate variance in at all: averaging these in
+        # makes sigma_sq far too SMALL) and the genuinely-informed top
+        # eigenvalues are themselves inflated by Marchenko-Pastur sampling
+        # noise up to the same (1+sqrt(d/n))^2 factor used for `mp_edge`
+        # itself (taking their median makes sigma_sq far too LARGE, by
+        # roughly that same factor -- confirmed empirically: a sigma_sq of
+        # ~12 on data whose true per-dim variance is ~1). Since whitening
+        # is specifically designed to make the TRUE noise variance exactly
+        # 1 in every direction (that is what Sigma^{-1/2} is for), the
+        # noise floor doesn't need estimating from this noisy covariance
+        # at all -- it's the theoretical whitened value, 1, the same fix
+        # applied to `whitened_em_dim`'s sigma_v_sq.
+        sigma_sq = 1.0
+        mp_edge = mp_edge_base * sigma_sq * mp_multiplier
+
+        if verbose:
+            print(f"  spectral_filter round {rnd + 1}/{filter_rounds}: lambda1={lambda1:.4f}, "
+                  f"mp_edge={mp_edge:.4f}, {'FILTERING' if lambda1 > mp_edge else 'within noise floor'}")
+
+        if lambda1 <= mp_edge:
+            break  # top eigenvalue is within the noise floor -- nothing left to filter
+
+        proj_on_u1_sq = (r @ u1) ** 2
+        # Downweight proportional to how much of each point's residual lies
+        # along the anomalous direction, relative to the worst offender.
+        penalty = proj_on_u1_sq / proj_on_u1_sq.max().clamp(min=1e-8)
+        w = w * (1.0 - penalty)
+        w = torch.clamp(w, min=0.0)
+        w_total = w.sum()
+        if w_total <= 1e-8:
+            break
+        w = w / w_total
+
+        for t in range(T):
+            weighted_sum = (w[:, None] * Dw).sum(dim=0)
+            v = torch.nn.functional.normalize(weighted_sum, dim=0)
+
+    direction_unwhitened = torch.nn.functional.normalize(W_inv.T @ v, dim=0)
+    return direction_unwhitened, w

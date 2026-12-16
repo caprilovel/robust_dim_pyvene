@@ -1,0 +1,61 @@
+{
+  "dataset": "refusal",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layer": 25,
+  "pooling": "last_token",
+  "noise_type": "gibberish",
+  "noise_frac": 0.3,
+  "gibberish_len": 20,
+  "seed": 0,
+  "anchor_m_per_class": 10,
+  "n_train_pos": 208,
+  "n_train_neg": 208,
+  "direction_sign_note": "pos_in=harmful (factory neg), neg_in=harmless (factory pos)",
+  "strengths": [
+    -300.0,
+    -200.0,
+    -100.0,
+    -50.0,
+    0.0,
+    50.0,
+    100.0,
+    200.0,
+    300.0
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 8.412885665893555,
+    "oracle_clean": 0.0,
+    "cosine": 13.000941276550293,
+    "tau2": 8.733114242553711,
+    "median_of_means": 13.129487991333008,
+    "anchored_shrinkage": 64.36068725585938
+  },
+  "method_info": {
+    "tau2": {
+      "c": 0.0023801515344530344,
+      "n_eff_pos": 206.86564592905057,
+      "n_eff_neg": 206.8262373816976,
+      "n_pos": 208,
+      "n_neg": 208
+    },
+    "cosine": {
+      "c": 468.86224365234375,
+      "lam": 0.01,
+      "n_eff_pos": 196.83395538530803,
+      "n_eff_neg": 206.93926336963094,
+      "n_pos": 208,
+      "n_neg": 208
+    },
+    "median_of_means": {
+      "n_buckets": 15
+    },
+    "anchored_shrinkage": {
+      "keep": 0.05800453573465347,
+      "seed_mode": "random",
+      "seed_size": 10
+    }
+  }
+}

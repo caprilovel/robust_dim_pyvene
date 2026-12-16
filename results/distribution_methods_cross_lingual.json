@@ -1,0 +1,20 @@
+{
+ "noise_type": "cross_lingual",
+ "frac": 0.3,
+ "results": {
+  "plain": 22.776168823242188,
+  "tau2": 59.37538146972656,
+  "cosine": 26.618450164794922,
+  "coord_mom": 19.298507690429688,
+  "whitened_em": 22.777341842651367,
+  "whitened_em_delta_norm": 189.1172332763672,
+  "spherical_mom": 23.55535125732422,
+  "spherical_mom_dispersion": 18.33776800973075,
+  "huber": 17.970619201660156,
+  "tukey": 17.685869216918945,
+  "spectral_filter": 25.44464111328125,
+  "gmm_main_mode": 8.51638412475586,
+  "gmm_main_mode_pos_frac": 0.5493019819259644,
+  "gmm_main_mode_neg_frac": 0.6631020903587341
+ }
+}

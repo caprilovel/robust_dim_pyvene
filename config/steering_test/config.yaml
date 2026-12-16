@@ -1,0 +1,60 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .    # don't chdir -- this writes to results/ (an absolute path,
+              # see robustness/common.py's RESULTS_DIR), not a training
+              # job that wants a fresh run directory per invocation.
+
+# Default hyperparameters for steering_test.py. Override any field from the
+# command line, e.g.:
+#   python steering_test.py dataset=refusal noise_type=gibberish 'estimator=[plain,tau2,anchored]'
+#   python steering_test.py dataset=translation noise_type=cross_lingual estimator=cosine alphas=[0,6,8,9]
+#   python steering_test.py dataset=translation noise_type=none estimator=plain
+#     (noise_type=none steers with the direction computed from the CLEAN
+#     pool -- a no-corruption baseline for the same estimator)
+# See robustness/estimators.py's ESTIMATOR_REGISTRY for valid `estimator`
+# names, robustness/corruptions.py's NOISE_TYPES_BY_DATASET for valid
+# `noise_type` values per dataset (plus "none"), and
+# robustness/seed_sets.py's SEED_MODES for valid `seed_mode` values -- not
+# re-validated by an OmegaConf schema, just checked at runtime in
+# steering_test.py's main(), since several of these depend on each other.
+
+dataset: translation            # translation | refusal | sycophancy
+noise_type: cross_lingual       # label_flip | gibberish | cross_lingual | cross_behavior | none
+layer: null                     # null -> dataset's default (robustness/corruptions.py's LAYER_BY_DATASET:
+                                 # translation=18, refusal/sycophancy=15); set to steer at a different layer.
+                                 # Activations used to COMPUTE the direction still come from the default
+                                 # layer's collection -- this only overrides which layer generation is
+                                 # steered AT (see CLAUDE.md's alpha-scale gotcha: alpha is calibrated per
+                                 # model/layer, so picking a non-default layer may need a different alphas).
+
+# One name, or a list, from robustness/estimators.py's ESTIMATOR_REGISTRY:
+#   plain, tau2, knn, cosine, coord_mom, gmm_main_mode, anchored,
+#   whitened_em, spherical_mom, huber, tukey, spectral_filter
+# Each one gets its own direction computed from the same corrupted pool,
+# then steers generation with it -- this is "which method(s) to steer
+# with" as a parameter, instead of a fixed hardcoded set.
+estimator: [plain, tau2, cosine, coord_mom]
+
+frac: 0.3                # corruption fraction the direction is computed under (ignored for noise_type=none)
+paired: false            # use paired_label_flip for label_flip noise (required for the paired-difference estimators)
+extraction: mean_pool    # mean_pool | last_token (ignored for dataset=translation, always mean_pool)
+
+# Only used by estimator containing "anchored":
+seed_mode: random        # random | oracle_clean | nearest_centroid, see robustness/seed_sets.py
+seed_size: 30
+
+# Steering sweep:
+alphas: [0.0, 20.0, 50.0, 100.0]   # steering strengths to try per direction (0.0 is the unsteered baseline)
+prompts_n: 20                      # number of held-out test-split prompts to steer
+max_new_tokens: 32
+temperature: 0.0
+
+max_examples: null       # defaults to 400 (translation) / BEHAVIOR_MAX_EXAMPLES[dataset] (refusal/sycophancy)
+out: null                # defaults to results/steering_<dataset>_<noise_type>.json
+seed: 0

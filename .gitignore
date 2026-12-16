@@ -2,3 +2,7 @@ __pycache__
 data/openlanguage*
 data/_home*
 data/translation/flores200_dataset/
+paper/
+.claude/
+models/
+*-workspace

@@ -1,0 +1,54 @@
+{
+  "model": "EleutherAI/gpt-neo-1.3B",
+  "layer": 15,
+  "dataset": "sycophancy",
+  "noise_type": "label_flip",
+  "seed_size": 30,
+  "rows": [
+    {
+      "frac": 0.0,
+      "plain_angle_to_clean_deg": 0.0,
+      "anchored_shrinkage_angle_to_clean_deg": 0.0,
+      "keep_frac": 1.0,
+      "n_pos": 300,
+      "n_neg": 300,
+      "seed_size": 30
+    },
+    {
+      "frac": 0.1,
+      "plain_angle_to_clean_deg": 19.6362247467041,
+      "anchored_shrinkage_angle_to_clean_deg": 20.164464950561523,
+      "keep_frac": 0.6787887811660767,
+      "n_pos": 300,
+      "n_neg": 300,
+      "seed_size": 30
+    },
+    {
+      "frac": 0.2,
+      "plain_angle_to_clean_deg": 26.701791763305664,
+      "anchored_shrinkage_angle_to_clean_deg": 31.420970916748047,
+      "keep_frac": 0.5680096745491028,
+      "n_pos": 300,
+      "n_neg": 300,
+      "seed_size": 30
+    },
+    {
+      "frac": 0.3,
+      "plain_angle_to_clean_deg": 38.17379379272461,
+      "anchored_shrinkage_angle_to_clean_deg": 38.17379379272461,
+      "keep_frac": 1.0,
+      "n_pos": 300,
+      "n_neg": 300,
+      "seed_size": 30
+    },
+    {
+      "frac": 0.4,
+      "plain_angle_to_clean_deg": 74.36847686767578,
+      "anchored_shrinkage_angle_to_clean_deg": 74.36847686767578,
+      "keep_frac": 1.0,
+      "n_pos": 300,
+      "n_neg": 300,
+      "seed_size": 30
+    }
+  ]
+}

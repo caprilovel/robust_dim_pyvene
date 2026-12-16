@@ -1,0 +1,156 @@
+{
+ "model": "mistralai/Mistral-7B-v0.1",
+ "layer": 18,
+ "rows": [
+  {
+   "noise_type": "label_flip",
+   "frac": 0.0,
+   "plain": 0.0,
+   "whitened_em": 0.02797645516693592,
+   "spherical_mom": 0.08622923493385315,
+   "huber": 1.5879456996917725,
+   "tukey": 1.9812978506088257,
+   "spectral_filter": 0.7947543859481812
+  },
+  {
+   "noise_type": "label_flip",
+   "frac": 0.1,
+   "plain": 1.4026294946670532,
+   "whitened_em": 0.8052718639373779,
+   "spherical_mom": 0.8122881054878235,
+   "huber": 1.8525571823120117,
+   "tukey": 2.2118701934814453,
+   "spectral_filter": 1.5522996187210083
+  },
+  {
+   "noise_type": "label_flip",
+   "frac": 0.2,
+   "plain": 2.4428834915161133,
+   "whitened_em": 1.4698030948638916,
+   "spherical_mom": 1.3351550102233887,
+   "huber": 1.69026517868042,
+   "tukey": 1.7045615911483765,
+   "spectral_filter": 2.0916249752044678
+  },
+  {
+   "noise_type": "label_flip",
+   "frac": 0.3,
+   "plain": 3.965855836868286,
+   "whitened_em": 3.20930814743042,
+   "spherical_mom": 1.3595552444458008,
+   "huber": 2.181039571762085,
+   "tukey": 1.9989012479782104,
+   "spectral_filter": 3.9176666736602783
+  },
+  {
+   "noise_type": "label_flip",
+   "frac": 0.4,
+   "plain": 8.32055377960205,
+   "whitened_em": 6.488485336303711,
+   "spherical_mom": 1.7053650617599487,
+   "huber": 5.699938774108887,
+   "tukey": 5.018095016479492,
+   "spectral_filter": 8.306808471679688
+  },
+  {
+   "noise_type": "cross_lingual",
+   "frac": 0.0,
+   "plain": 0.0,
+   "whitened_em": 0.02797645516693592,
+   "spherical_mom": 0.08622923493385315,
+   "huber": 1.5879456996917725,
+   "tukey": 1.9812978506088257,
+   "spectral_filter": 0.7947543859481812
+  },
+  {
+   "noise_type": "cross_lingual",
+   "frac": 0.1,
+   "plain": 4.997712135314941,
+   "whitened_em": 4.998182773590088,
+   "spherical_mom": 4.752378463745117,
+   "huber": 3.0622849464416504,
+   "tukey": 2.7428107261657715,
+   "spectral_filter": 4.524025917053223
+  },
+  {
+   "noise_type": "cross_lingual",
+   "frac": 0.2,
+   "plain": 12.177445411682129,
+   "whitened_em": 12.177785873413086,
+   "spherical_mom": 12.796844482421875,
+   "huber": 6.751597881317139,
+   "tukey": 5.989950180053711,
+   "spectral_filter": 12.310073852539062
+  },
+  {
+   "noise_type": "cross_lingual",
+   "frac": 0.3,
+   "plain": 22.776168823242188,
+   "whitened_em": 22.777341842651367,
+   "spherical_mom": 23.55535125732422,
+   "huber": 17.970619201660156,
+   "tukey": 17.685869216918945,
+   "spectral_filter": 25.44464111328125
+  },
+  {
+   "noise_type": "cross_lingual",
+   "frac": 0.4,
+   "plain": 38.649452209472656,
+   "whitened_em": 38.649009704589844,
+   "spherical_mom": 40.17579650878906,
+   "huber": 38.85836410522461,
+   "tukey": 37.10386657714844,
+   "spectral_filter": 43.77033615112305
+  },
+  {
+   "noise_type": "gibberish",
+   "frac": 0.0,
+   "plain": 0.0,
+   "whitened_em": 0.02797645516693592,
+   "spherical_mom": 0.08622923493385315,
+   "huber": 1.5879456996917725,
+   "tukey": 1.9812978506088257,
+   "spectral_filter": 0.7947543859481812
+  },
+  {
+   "noise_type": "gibberish",
+   "frac": 0.1,
+   "plain": 1.4061131477355957,
+   "whitened_em": 1.4066697359085083,
+   "spherical_mom": 1.9995863437652588,
+   "huber": 1.9629390239715576,
+   "tukey": 2.691227436065674,
+   "spectral_filter": 1.1959947347640991
+  },
+  {
+   "noise_type": "gibberish",
+   "frac": 0.2,
+   "plain": 2.2276530265808105,
+   "whitened_em": 2.2464632987976074,
+   "spherical_mom": 2.5949532985687256,
+   "huber": 3.7341814041137695,
+   "tukey": 4.226236343383789,
+   "spectral_filter": 2.4085910320281982
+  },
+  {
+   "noise_type": "gibberish",
+   "frac": 0.3,
+   "plain": 3.637550115585327,
+   "whitened_em": 3.73124361038208,
+   "spherical_mom": 4.337611675262451,
+   "huber": 3.0968663692474365,
+   "tukey": 3.0968031883239746,
+   "spectral_filter": 6.778241157531738
+  },
+  {
+   "noise_type": "gibberish",
+   "frac": 0.4,
+   "plain": 4.070204257965088,
+   "whitened_em": 4.094812393188477,
+   "spherical_mom": 4.246623516082764,
+   "huber": 4.026523113250732,
+   "tukey": 4.278556823730469,
+   "spectral_filter": 6.498571395874023
+  }
+ ]
+}

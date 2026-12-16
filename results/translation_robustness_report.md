@@ -226,9 +226,134 @@ corruption is specifically known to be off-distribution content (not
 relabeled valid content), coord_mom is worth the statistical-efficiency
 cost.
 
-Whether any of this generalizes beyond this specific
-model/layer/task (e.g. to the refusal/sycophancy directions `robust_dim`
-was originally built for) is untested here.
+## Anchored shrinkage: does it generalize beyond translation?
+
+A follow-up semi-supervised estimator, `anchored_shrinkage_dim` (see
+`mean_diff.py`), was designed after the finding above that no fully
+unsupervised per-example score reliably separates true outliers from
+clean examples on this activation geometry (confirmed directly via an
+oracle ablation: even given the TRUE clean-pool mean, tau2 still assigned
+cross-lingual outliers *lower* noise than clean samples). Given a small
+trusted seed set (~20-40 examples, assumed uncontaminated), it decomposes
+the full-pool mean-diff vector into a component parallel to the seed-
+estimated direction and an orthogonal residual, then adaptively shrinks
+the residual based on how far it exceeds the noise floor expected from
+pure sampling variance. On translation (cross-lingual outliers, 30%
+corruption), this closed most of an oracle's gain (an oracle given the
+true contamination mask gets to ~1.35 deg; anchored shrinkage with a
+40-example seed got to ~7-8 deg, vs. plain's 22.78 deg and tau2's 59 deg).
+
+We re-ran the same label_flip and gibberish sweeps (cross_lingual is
+FLORES-200-specific and has no refusal/sycophancy equivalent) on
+`RefusalDatasetFactory` and `SycophancyDatasetFactory`
+(EleutherAI/gpt-neo-1.3B, layer 15, mean-pooled activations -- required
+on Sycophancy specifically: with the single-token `unit_location=0`
+extraction used elsewhere in this repo for refusal/sycophancy, pos and
+neg texts there share an identical opening synthetic user bio before the
+sycophantic/non-sycophantic answer diverges, so the first token carries
+*zero* class signal and `mean(pos) - mean(neg)` is exactly the zero vector
+-- "direction" is undefined before mean-pooling is substituted in).
+
+**It does not generalize.** Across both datasets and both noise types,
+anchored shrinkage is at best a wash and more often net-negative relative
+to plain:
+
+| dataset / noise | frac | plain | anchored | keep_frac |
+|---|---|---|---|---|
+| refusal / label_flip | 0.0 | 0.00 | 3.93 | 0.822 |
+| refusal / label_flip | 0.2 | 28.78 | **25.08** | 0.191 |
+| refusal / label_flip | 0.4 | 35.36 | 35.36 | 1.000 |
+| refusal / gibberish | 0.2 | 7.98 | 30.31 | 0.394 |
+| refusal / gibberish | 0.3 | 16.46 | 40.95 | 0.356 |
+| sycophancy / label_flip | 0.2 | 26.70 | 31.42 | 0.568 |
+| sycophancy / gibberish | * | * | = plain | 1.000 (always) |
+
+(Full sweeps: `results/refusal_robustness_{label_flip,gibberish}.json`,
+`results/sycophancy_robustness_{label_flip,gibberish}.json`.)
+
+The root cause traces back to the method's core assumption: the seed
+direction must be *low-noise relative to the contamination it's meant to
+correct*. We measured this directly -- the angle between a trusted
+seed-only direction and the full clean-pool direction, at the same seed
+size (30, mean-pooled) used in the sweep above:
+
+| task | seed-vs-full-pool angle (mean, n=10 resamples) |
+|---|---|
+| translation (French/English) | **3.45 deg** |
+| refusal | 31.66 deg |
+| sycophancy | 77.83 deg (near-orthogonal) |
+
+Translation's seed noise is almost an order of magnitude smaller than
+refusal's, and refusal's is smaller again than sycophancy's. On
+translation, "French vs. English" is apparently a clean, close-to-linear,
+low-variance direction in this activation space even from 30 examples; on
+refusal and especially sycophancy, the behavior direction is noisier
+relative to within-class variance even with no contamination at all, so
+the seed set's own sampling noise is frequently larger than the signal
+anchored shrinkage is trying to protect. Enlarging the seed set does not
+fix this on refusal (even seed_size=150, i.e. ~72% of the entire 208-
+example pool, still leaves ~14 deg of seed noise and causes `keep_frac`
+to saturate at 1.0 at every corruption level tested -- the shrinkage
+mechanism never engages, degenerating to plain DiM).
+
+**Takeaway:** anchored shrinkage's benefit is conditional on the
+underlying behavior direction already being comparatively low-noise and
+close to linear in the model's activation space -- true for translation
+(a surface-level, lexical/typological property) in a way it apparently
+is not for refusal or sycophancy (more semantic, intent-level
+distinctions) on this model/layer. This is a real limitation, not a bug:
+the method cannot manufacture signal that is not present in a small
+trusted sample, and on these two tasks 20-40 trusted examples simply do
+not pin down the direction precisely enough to serve as a correction
+anchor.
+
+### Extraction position matters more than expected, and surfaces a real injection bug (fixed, didn't change the conclusion)
+
+Re-ran Refusal with `unit_location=-1` (the causal last token, which has
+attended to the whole instruction) instead of mean-pooling, after
+confirming pyvene's `gather_neurons` has no Python-style negative-index
+support (it forwards the raw value straight into `torch.gather`, which
+requires a non-negative absolute index -- resolved in
+`collect_activations` by converting `unit_location<0` to
+`seq_len + unit_location` per text before calling pyvene). This cut the
+seed-set noise floor roughly in half (31.66 deg -> 17.89 deg at
+seed_size=30), consistent with the last token plausibly carrying a more
+concentrated signal than an average over every token.
+
+Despite the lower seed noise, anchored shrinkage got *worse* with
+last-token extraction, not better -- up to 8x worse than plain on
+gibberish noise (57.59 vs 7.36 deg at frac=0.3). The reason: with
+last-token extraction, plain mean-diff itself turned out to be
+unexpectedly robust to gibberish contamination on Refusal (angle stayed
+under 10 deg even at frac=0.4), so anchored shrinkage's correction was
+being applied where there was nothing worth correcting -- using a
+noisy 17.89-deg seed direction to "fix" an estimate that didn't need
+fixing is pure downside.
+
+This prompted a check of whether plain's apparent robustness here was a
+genuine property of the data or an artifact of how gibberish noise is
+injected. One real bug was found and fixed along the way:
+`corrupt_activations`'s gibberish path drew pos's and neg's injected
+gibberish rows from the *same* underlying activation pool via two
+independent RNG streams, which could put a large share of the identical
+rows into both groups (32% index overlap observed at frac=0.3 on a
+208-example pool) -- shared contamination partially cancels in the
+pos-neg *difference*, which would make any estimator look spuriously
+robust to this noise type. Fixed by drawing two genuinely separate pools
+(distinct seeds) for pos vs. neg. Re-running confirmed this bug did
+**not** meaningfully affect the numbers above (plain's angle changed by
+less than 0.1 deg before/after the fix) -- a direct check found the real
+explanation: even two fully independent gibberish pools (zero index
+overlap, different random token sequences entirely) shift the pos-mean
+and the neg-mean in highly correlated directions (cosine ~0.61 between
+the two shift vectors, nearly equal magnitude). At the last token
+position on this model/layer, random-token input apparently pushes the
+hidden state toward a broadly consistent "this is unstructured noise"
+pattern regardless of which group it's injected into, and that shared
+component cancels out of the pos-neg difference almost for free. This is
+a genuine geometric property of last-token activations under gibberish
+input on this model, not an artifact of the (still-worth-fixing)
+injection bug.
 
 ## Scripts / raw data
 
@@ -239,6 +364,9 @@ was originally built for) is untested here.
 - `robustness_test_steering_compare.py`, ad-hoc cosine-vs-plain generation
   check -> `results/translation_steering_vs_robustness_method.jsonl`,
   `results/translation_steering_cosine_vs_plain.jsonl`
+- `robustness_test_anchored.py --dataset {refusal,sycophancy} --noise-type
+  {label_flip,gibberish}` -> `results/<dataset>_robustness_<noise-type>.json`
+  (anchored-shrinkage generalization check, see above)
 
 ## References
 

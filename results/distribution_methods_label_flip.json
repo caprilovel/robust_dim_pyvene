@@ -1,0 +1,20 @@
+{
+ "noise_type": "label_flip",
+ "frac": 0.3,
+ "results": {
+  "plain": 3.965855836868286,
+  "tau2": 5.125640869140625,
+  "cosine": 6.245604038238525,
+  "coord_mom": 5.452299118041992,
+  "whitened_em": 3.20930814743042,
+  "whitened_em_delta_norm": 20.65230369567871,
+  "spherical_mom": 1.3595552444458008,
+  "spherical_mom_dispersion": 86.1102473849342,
+  "huber": 2.181039571762085,
+  "tukey": 1.9989012479782104,
+  "spectral_filter": 3.9176666736602783,
+  "gmm_main_mode": 27.664546966552734,
+  "gmm_main_mode_pos_frac": 0.699999988079071,
+  "gmm_main_mode_neg_frac": 0.5114534497261047
+ }
+}

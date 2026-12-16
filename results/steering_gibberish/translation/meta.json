@@ -1,0 +1,55 @@
+{
+  "dataset": "translation",
+  "model": "mistralai/Mistral-7B-v0.1",
+  "layer": 18,
+  "pooling": "mean",
+  "noise_type": "gibberish",
+  "noise_frac": 0.3,
+  "gibberish_len": 20,
+  "seed": 0,
+  "anchor_m_per_class": 10,
+  "n_train_pos": 320,
+  "n_train_neg": 320,
+  "n_pool_pos": 320,
+  "n_pool_neg": 320,
+  "direction_sign": "pos - neg; pos = French; positive strength pushes toward French",
+  "strengths": [
+    -12.0,
+    -9.0,
+    -6.0,
+    -3.0,
+    0.0,
+    3.0,
+    6.0,
+    9.0,
+    12.0
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 3.63749623298645,
+    "oracle_clean": 0.0,
+    "cosine": 8.718391418457031,
+    "tau2": 11.05777359008789,
+    "median_of_means": 5.172824382781982,
+    "anchored_shrinkage": 39.347991943359375
+  },
+  "method_info": {
+    "tau2": {
+      "c": 50.0
+    },
+    "cosine": {
+      "c": 8000.0,
+      "lam": 0.01
+    },
+    "median_of_means": {
+      "n_buckets": 15
+    },
+    "anchored_shrinkage": {
+      "keep": 0.05521595850586891,
+      "seed_mode": "random",
+      "seed_size": 10
+    }
+  }
+}

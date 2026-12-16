@@ -1,0 +1,12 @@
+{
+ "seed_mode": "nearest_centroid",
+ "plain_angle": 22.776168823242188,
+ "n_pos": 320,
+ "n_neg": 320,
+ "anchor_seed_size": 30,
+ "n_pos_corrupt_in_seed": 0,
+ "n_neg_corrupt_in_seed": 3,
+ "seed_angle_to_clean": 27.131511688232422,
+ "keep": 0.1387290209531784,
+ "anchored_angle": 25.061782836914062
+}

@@ -1,0 +1,18 @@
+{
+ "dataset": "sycophancy",
+ "injected_from": "refusal",
+ "frac": 0.3,
+ "results": {
+  "plain": 67.89112854003906,
+  "tau2": 66.1552963256836,
+  "cosine": 60.67905807495117,
+  "coord_mom": 67.88238525390625,
+  "whitened_em": 70.5342788696289,
+  "whitened_em_delta_norm": 6.159117221832275,
+  "spherical_mom": 68.14000701904297,
+  "spherical_mom_dispersion": 52.283909025646395,
+  "huber": 72.67915344238281,
+  "tukey": 71.36746215820312,
+  "spectral_filter": 67.01966094970703
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "model": "mistralai/Mistral-7B-v0.1",
+ "layer": 18,
+ "rows": [
+  {
+   "noise_type": "gibberish",
+   "frac": 0.0,
+   "plain": 0.0,
+   "whitened_em": 0.02797645516693592,
+   "spherical_mom": 0.08622923493385315,
+   "huber": 1.5879456996917725,
+   "tukey": 1.9812978506088257,
+   "spectral_filter": 0.7947543859481812
+  },
+  {
+   "noise_type": "gibberish",
+   "frac": 0.1,
+   "plain": 1.4061131477355957,
+   "whitened_em": 1.4066697359085083,
+   "spherical_mom": 1.9995863437652588,
+   "huber": 1.9629390239715576,
+   "tukey": 2.691227436065674,
+   "spectral_filter": 1.1959947347640991
+  },
+  {
+   "noise_type": "gibberish",
+   "frac": 0.2,
+   "plain": 2.2276530265808105,
+   "whitened_em": 2.2464632987976074,
+   "spherical_mom": 2.5949532985687256,
+   "huber": 3.7341814041137695,
+   "tukey": 4.226236343383789,
+   "spectral_filter": 2.4085910320281982
+  },
+  {
+   "noise_type": "gibberish",
+   "frac": 0.3,
+   "plain": 3.637550115585327,
+   "whitened_em": 3.73124361038208,
+   "spherical_mom": 4.337611675262451,
+   "huber": 3.0968663692474365,
+   "tukey": 3.0968031883239746,
+   "spectral_filter": 6.778241157531738
+  },
+  {
+   "noise_type": "gibberish",
+   "frac": 0.4,
+   "plain": 4.070204257965088,
+   "whitened_em": 4.094812393188477,
+   "spherical_mom": 4.246623516082764,
+   "huber": 4.026523113250732,
+   "tukey": 4.278556823730469,
+   "spectral_filter": 6.498571395874023
+  }
+ ]
+}
