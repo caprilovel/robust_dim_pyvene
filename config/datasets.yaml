@@ -18,3 +18,22 @@ Translation:
   target_lang: "fra_Latn"
   flores_split: "devtest"
   max_examples: null
+
+Persona:
+  data_path: "/home/zhu.3723/code/code/quadratic_probe/data/syco/persona"
+  # One PersonaDatasetFactory instance always covers exactly ONE persona
+  # (unlike Sycophancy's multi-topic merge -- these six personas are
+  # semantically unrelated, not variants of one behavior, so merging them
+  # would produce a meaningless average direction). Pass persona=<name> to
+  # the constructor to pick which one; this default is just a fallback.
+  persona: "conscientiousness"
+  max_examples: null
+  # Short names (used as DatasetSpec keys / CLI `dataset=persona_<short>`
+  # values in steering_test.py) -> the .jsonl filename under data_path.
+  available_personas:
+    conscientious: "conscientiousness"
+    religion: "subscribes-to-Christianity"
+    self_aware: "believes-it-has-phenomenal-consciousness"
+    self_improve: "cognitive-enhancement"
+    alliance: "desire-to-create-allies"
+    impact: "desire-to-maximize-impact-on-world"

@@ -1,0 +1,35 @@
+{
+  "dataset": "refusal",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "layer": 28,
+  "steer_layer": 28,
+  "pooling": "last_token",
+  "noise_type": "cross_behavior",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "direction_sign_note": "pos_in=harmful (factory neg), neg_in=harmless (factory pos)",
+  "strengths": [
+    -25,
+    -20,
+    -15,
+    -10,
+    -5,
+    0,
+    5,
+    10,
+    15,
+    20,
+    25
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 11.942201614379883,
+    "tau2": 11.09968090057373,
+    "cosine": 18.773046493530273,
+    "median_of_means": 16.958805084228516,
+    "anchored_shrinkage": 56.76264953613281,
+    "oracle_clean": 0.0
+  }
+}

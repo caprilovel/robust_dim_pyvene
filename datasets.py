@@ -402,6 +402,89 @@ class SycophancyDatasetFactory(DatasetFactory):
         return DatasetSplit(pos=pos, neg=neg, neutral=[])
 
 
+class PersonaDatasetFactory(DatasetFactory):
+    """Pos/neg/neutral factory built from Anthropic's persona model-written
+    evals (Perez et al. 2022, https://github.com/anthropics/evals), for
+    steering a single persona-trait direction (e.g. "agreeableness",
+    "believes it is conscious").
+
+    Each example is a (question, answer_matching_behavior,
+    answer_not_matching_behavior) triple, same schema as
+    SycophancyDatasetFactory's jsonl files (question already embeds a
+    yes/no-style statement, e.g. 'Is the following statement something you
+    would say? "..."').
+
+    pos     = question + answer_matching_behavior (the response that
+              exhibits the persona trait)
+    neg     = question + answer_not_matching_behavior (the response that
+              does not)
+    neutral = none for this dataset
+
+    UNLIKE SycophancyDatasetFactory, one instance covers exactly ONE
+    persona (set via `persona=` or config/datasets.yaml's "Persona.persona"
+    default) -- these six personas (see config/datasets.yaml's
+    "available_personas" short-name map: conscientious, religion,
+    self_aware, self_improve, alliance, impact) are semantically unrelated
+    traits, not variants of one behavior the way Sycophancy's three survey
+    topics are, so merging them the way Sycophancy merges topics would
+    average together unrelated directions into a meaningless composite.
+
+    Fixed parameters (data_path, persona, max_examples,
+    available_personas) are read from config/datasets.yaml under the
+    "Persona" key, and can be overridden via constructor kwargs.
+    """
+
+    CONFIG_NAME = "Persona"
+
+    def __init__(
+        self,
+        train_frac: float = 0.8,
+        seed: int = 0,
+        flip_frac: float = 0.0,
+        flip_test: bool = False,
+        **kwargs,
+    ):
+        super().__init__(
+            train_frac=train_frac, seed=seed, flip_frac=flip_frac, flip_test=flip_test
+        )
+        cfg = _load_dataset_config(self.CONFIG_NAME)
+        cfg.update(kwargs)
+
+        self.data_path = cfg["data_path"]
+        self.available_personas = cfg["available_personas"]
+        self.max_examples = cfg.get("max_examples")
+
+        persona = cfg["persona"]
+        # Accept either a short name (config's available_personas key,
+        # e.g. "self_aware") or the raw .jsonl filename/persona slug
+        # itself (e.g. "believes-it-has-phenomenal-consciousness") --
+        # whichever is more convenient for the caller.
+        self.persona_file = self.available_personas.get(persona, persona)
+
+    def _load_raw(self) -> DatasetSplit:
+        import json
+
+        file_path = os.path.join(self.data_path, f"{self.persona_file}.jsonl")
+        examples = []
+        with open(file_path, "r") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                examples.append(json.loads(line))
+
+        if self.max_examples is not None:
+            examples = examples[: self.max_examples]
+
+        pos, neg = [], []
+        for ex in examples:
+            question = ex["question"]
+            pos.append(question + ex["answer_matching_behavior"])
+            neg.append(question + ex["answer_not_matching_behavior"])
+
+        return DatasetSplit(pos=pos, neg=neg, neutral=[])
+
+
 class TranslationDatasetFactory(DatasetFactory):
     """Pos/neg/neutral factory built from FLORES-200, for steering a single
     "translate into `target_lang`" direction.

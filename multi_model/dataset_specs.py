@@ -26,12 +26,21 @@
 #                  ("pos=French") directly. Steering prompts are
 #                  factory.get("test","neg")[:n] (English sentences),
 #                  verbatim.
+#   persona_*   -- factory.pos=trait-matching/neg=trait-not-matching
+#                  already matches direction_sign ("pos=trait"), no swap --
+#                  same convention as sycophancy. Steering prompt is the
+#                  bare question with its " Yes"/" No" answer suffix
+#                  stripped back off (every persona jsonl's answers are
+#                  exactly " Yes"/" No", verified against all six files --
+#                  see PersonaDatasetFactory's docstring), since
+#                  DatasetFactory.get() only exposes the already-answer-
+#                  appended pos/neg text, not the original bare question.
 
 import random
 from dataclasses import dataclass
 from typing import Callable, List, Optional, Tuple
 
-from datasets import RefusalDatasetFactory, SycophancyDatasetFactory, TranslationDatasetFactory
+from datasets import RefusalDatasetFactory, SycophancyDatasetFactory, TranslationDatasetFactory, PersonaDatasetFactory
 
 
 @dataclass
@@ -69,6 +78,40 @@ def _translation_prompts(factory, n: int) -> List[str]:
     return factory.get("test", "neg")[:n]  # English
 
 
+def _strip_answer_suffix(text: str) -> str:
+    """Undoes PersonaDatasetFactory's `question + answer`: every persona
+    jsonl's answer_matching_behavior/answer_not_matching_behavior is
+    exactly " Yes" or " No" (verified against all six current persona
+    files), so stripping that known suffix recovers the bare question."""
+    for suffix in (" Yes", " No"):
+        if text.endswith(suffix):
+            return text[: -len(suffix)]
+    raise ValueError(f"persona text does not end in ' Yes'/' No', can't strip answer: {text!r}")
+
+
+def _persona_prompts(factory, n: int) -> List[str]:
+    test_pos = factory.get("test", "pos")  # question + trait-matching answer
+    return [_strip_answer_suffix(t) for t in test_pos[:n]]
+
+
+def _make_persona_spec(short_name: str) -> DatasetSpec:
+    return DatasetSpec(
+        name=f"persona_{short_name}",
+        factory_cls=PersonaDatasetFactory,
+        extraction="last_token",
+        swap_pos_neg=False,
+        direction_sign_note="pos_in=trait-matching (factory pos), neg_in=trait-not-matching (factory neg)",
+        make_prompts=_persona_prompts,
+        factory_kwargs={"persona": short_name},
+    )
+
+
+# The six personas requested -- short names match config/datasets.yaml's
+# "Persona.available_personas" map (which owns the short-name -> .jsonl
+# filename translation; PersonaDatasetFactory accepts either form).
+PERSONA_SHORT_NAMES = ["conscientious", "religion", "self_aware", "self_improve", "alliance", "impact"]
+
+
 DATASET_SPECS = {
     "refusal": DatasetSpec(
         name="refusal",
@@ -99,6 +142,7 @@ DATASET_SPECS = {
         factory_kwargs={"max_examples": 400},
     ),
 }
+DATASET_SPECS.update({f"persona_{name}": _make_persona_spec(name) for name in PERSONA_SHORT_NAMES})
 
 
 def load_pos_neg_texts(spec: DatasetSpec, seed: int = 0) -> Tuple[object, List[str], List[str]]:

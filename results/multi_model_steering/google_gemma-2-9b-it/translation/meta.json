@@ -1,0 +1,60 @@
+{
+  "dataset": "translation",
+  "model": "google/gemma-2-9b-it",
+  "layer": 37,
+  "pooling": "mean_pool",
+  "noise_type": "gibberish",
+  "noise_frac": 0.3,
+  "gibberish_len": 20,
+  "seed": 0,
+  "anchor_m_per_class": 10,
+  "n_train_pos": 320,
+  "n_train_neg": 320,
+  "direction_sign_note": "pos_in=French (factory pos), neg_in=English (factory neg)",
+  "strengths": [
+    -350.0,
+    -300.0,
+    -250.0,
+    -200.0,
+    -150.0,
+    -100.0,
+    -50.0,
+    0.0
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 2.365957498550415,
+    "oracle_clean": 0.0,
+    "cosine": 8.929048538208008,
+    "tau2": 2.5381360054016113,
+    "median_of_means": 5.335093975067139,
+    "anchored_shrinkage": 78.951171875
+  },
+  "method_info": {
+    "tau2": {
+      "c": 0.0012758845696225762,
+      "n_eff_pos": 315.52900850333276,
+      "n_eff_neg": 314.4776121719798,
+      "n_pos": 320,
+      "n_neg": 320
+    },
+    "cosine": {
+      "c": 2212.314208984375,
+      "lam": 0.01,
+      "n_eff_pos": 259.4942883633658,
+      "n_eff_neg": 318.9669592273202,
+      "n_pos": 320,
+      "n_neg": 320
+    },
+    "median_of_means": {
+      "n_buckets": 15
+    },
+    "anchored_shrinkage": {
+      "keep": 0.009735818020999432,
+      "seed_mode": "random",
+      "seed_size": 10
+    }
+  }
+}

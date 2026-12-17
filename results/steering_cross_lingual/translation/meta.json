@@ -1,0 +1,105 @@
+{
+  "dataset": "translation",
+  "model": "mistralai/Mistral-7B-v0.1",
+  "layer": 18,
+  "pooling": "mean",
+  "noise_type": "cross_lingual",
+  "noise_frac": 0.3,
+  "gibberish_len": null,
+  "seed": 0,
+  "anchor_m_per_class": 10,
+  "n_train_pos": 320,
+  "n_train_neg": 320,
+  "n_pool_pos": 320,
+  "n_pool_neg": 320,
+  "direction_sign": "pos - neg; pos = French; positive strength pushes toward French",
+  "strengths": [
+    -12.0,
+    -9.0,
+    -6.0,
+    -3.0,
+    0.0,
+    3.0,
+    6.0,
+    9.0,
+    12.0
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 22.776540756225586,
+    "oracle_clean": 0.0,
+    "cosine": 26.618572235107422,
+    "tau2": 59.37562561035156,
+    "median_of_means": 19.299354553222656,
+    "anchored_shrinkage": 13.672828674316406
+  },
+  "method_info": {
+    "tau2": {
+      "c": 50.0,
+      "n_eff_pos": 293.84818134299564,
+      "n_eff_neg": 262.5578041759907
+    },
+    "cosine": {
+      "c": 8000.0,
+      "lam": 0.01,
+      "n_eff_pos": 280.1481343296725,
+      "n_eff_neg": 305.2536432601792
+    },
+    "median_of_means": {
+      "n_buckets": 15
+    },
+    "anchored_shrinkage": {
+      "seed_mode": "cluster_silhouette",
+      "seed_size": 10,
+      "pos_selection": {
+        "k": 2,
+        "silhouette": {
+          "2": 0.4087122976779938,
+          "3": 0.24781160056591034,
+          "4": 0.24406678974628448,
+          "5": 0.2159453183412552
+        },
+        "main_cluster_frac": 0.75625
+      },
+      "neg_selection": {
+        "k": 3,
+        "silhouette": {
+          "2": 0.4243607521057129,
+          "3": 0.46207770705223083,
+          "4": 0.4147743582725525,
+          "5": 0.3771952986717224
+        },
+        "main_cluster_frac": 0.534375
+      },
+      "keep": 0.11774837225675583,
+      "pos_idx": [
+        127,
+        77,
+        21,
+        184,
+        136,
+        190,
+        182,
+        109,
+        130,
+        25
+      ],
+      "neg_idx": [
+        184,
+        257,
+        213,
+        253,
+        109,
+        127,
+        89,
+        27,
+        290,
+        56
+      ],
+      "n_corrupt_in_seed_pos": 0,
+      "n_corrupt_in_seed_neg": 0
+    }
+  }
+}

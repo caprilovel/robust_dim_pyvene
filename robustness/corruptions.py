@@ -20,29 +20,37 @@ import random
 
 import torch
 
-from datasets import TranslationDatasetFactory, RefusalDatasetFactory, SycophancyDatasetFactory
+from datasets import TranslationDatasetFactory, RefusalDatasetFactory, SycophancyDatasetFactory, PersonaDatasetFactory
 from mean_diff import paired_label_flip
 from robustness.common import TRANSLATION_LAYER, BEHAVIOR_LAYER
+from multi_model.dataset_specs import PERSONA_SHORT_NAMES
 
 DATASET_FACTORIES = {
     "translation": TranslationDatasetFactory,
     "refusal": RefusalDatasetFactory,
     "sycophancy": SycophancyDatasetFactory,
 }
+DATASET_FACTORIES.update({f"persona_{name}": PersonaDatasetFactory for name in PERSONA_SHORT_NAMES})
 
 # The other behavior dataset, for cross_behavior noise (Sycophancy rows
-# injected into Refusal's pool, and vice versa).
+# injected into Refusal's pool, and vice versa). Personas have no natural
+# 1:1 "other" pairing (six semantically unrelated traits, not two sides of
+# one behavior) -- cross_behavior is NOT offered for persona_* datasets
+# until/unless that pairing question gets a deliberate answer.
 OTHER_BEHAVIOR = {"refusal": "sycophancy", "sycophancy": "refusal"}
 
 # Which noise types are valid for a given dataset -- cross_lingual only
 # makes sense for Translation (FLORES-200's third-language sentences);
 # cross_behavior only makes sense for Refusal/Sycophancy (OTHER_BEHAVIOR);
-# label_flip/gibberish are generic (DatasetFactory.GENERIC_NOISE_TYPES).
+# label_flip/gibberish are generic (DatasetFactory.GENERIC_NOISE_TYPES) and
+# available for personas too (PersonaDatasetFactory inherits them
+# unchanged from the base class, same as Refusal/Sycophancy).
 NOISE_TYPES_BY_DATASET = {
     "translation": TranslationDatasetFactory.NOISE_TYPES,
     "refusal": RefusalDatasetFactory.GENERIC_NOISE_TYPES + ("cross_behavior",),
     "sycophancy": SycophancyDatasetFactory.GENERIC_NOISE_TYPES + ("cross_behavior",),
 }
+NOISE_TYPES_BY_DATASET.update({f"persona_{name}": PersonaDatasetFactory.GENERIC_NOISE_TYPES for name in PERSONA_SHORT_NAMES})
 
 LAYER_BY_DATASET = {
     "translation": TRANSLATION_LAYER,

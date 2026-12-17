@@ -17,6 +17,12 @@ hydra:
 #   python steering_test.py dataset=translation noise_type=none estimator=plain
 #     (noise_type=none steers with the direction computed from the CLEAN
 #     pool -- a no-corruption baseline for the same estimator)
+#   python steering_test.py dataset=refusal model_name=Qwen/Qwen2.5-7B-Instruct direction_layer=25 \
+#       'estimator=[plain,tau2,cosine,coord_mom,anchored]' alphas=[-300,-200,-100,0,100,200,300] \
+#       output_format=flat prompts_n=50
+#     (any HF causal-LM works now -- model_name/direction_layer are no
+#     longer hardcoded per dataset, see steering_test.py's module
+#     docstring)
 # See robustness/estimators.py's ESTIMATOR_REGISTRY for valid `estimator`
 # names, robustness/corruptions.py's NOISE_TYPES_BY_DATASET for valid
 # `noise_type` values per dataset (plus "none"), and
@@ -26,35 +32,65 @@ hydra:
 
 dataset: translation            # translation | refusal | sycophancy
 noise_type: cross_lingual       # label_flip | gibberish | cross_lingual | cross_behavior | none
-layer: null                     # null -> dataset's default (robustness/corruptions.py's LAYER_BY_DATASET:
-                                 # translation=18, refusal/sycophancy=15); set to steer at a different layer.
-                                 # Activations used to COMPUTE the direction still come from the default
-                                 # layer's collection -- this only overrides which layer generation is
-                                 # steered AT (see CLAUDE.md's alpha-scale gotcha: alpha is calibrated per
-                                 # model/layer, so picking a non-default layer may need a different alphas).
+
+model_name: null                 # null -> dataset's traditional default (translation: mistralai/Mistral-7B-v0.1,
+                                  # refusal/sycophancy: EleutherAI/gpt-neo-1.3B) for backward compatibility --
+                                  # new runs should set this explicitly (any HF causal-LM works, e.g.
+                                  # Qwen/Qwen2.5-7B-Instruct, meta-llama/Llama-3.1-8B-Instruct, google/gemma-2-9b-it).
+direction_layer: null             # null -> dataset's traditional default layer (18 for translation, 15 for
+                                  # refusal/sycophancy) -- ONLY correct for the traditional default models above;
+                                  # for any other model_name you MUST set this explicitly (no per-model default
+                                  # exists -- see multi_model/MODEL_LAYER_CONFIG.md for probed layer choices per
+                                  # model/dataset, found via multi_model/run_probe.py + probe_steering.py).
+steer_layer: null                 # null -> same as direction_layer; set to steer at a DIFFERENT layer than the
+                                  # one directions were computed from (CLAUDE.md's alpha-scale gotcha: alpha is
+                                  # calibrated per model/layer, so picking a non-default steer_layer may need
+                                  # different alphas).
 
 # One name, or a list, from robustness/estimators.py's ESTIMATOR_REGISTRY:
 #   plain, tau2, knn, cosine, coord_mom, gmm_main_mode, anchored,
 #   whitened_em, spherical_mom, huber, tukey, spectral_filter
 # Each one gets its own direction computed from the same corrupted pool,
 # then steers generation with it -- this is "which method(s) to steer
-# with" as a parameter, instead of a fixed hardcoded set.
+# with" as a parameter, instead of a fixed hardcoded set. tau2/cosine's
+# weight-clipping ceiling `c` is calibrated per (model_name,
+# direction_layer, pool) rather than using a fixed constant -- see
+# multi_model/calibrate_c.py.
 estimator: [plain, tau2, cosine, coord_mom]
 
 frac: 0.3                # corruption fraction the direction is computed under (ignored for noise_type=none)
 paired: false            # use paired_label_flip for label_flip noise (required for the paired-difference estimators)
-extraction: mean_pool    # mean_pool | last_token (ignored for dataset=translation, always mean_pool)
+# NOTE: extraction ("mean_pool" vs "last_token") is NOT configurable here --
+# it's a fixed property of `dataset` (multi_model/dataset_specs.py's
+# DATASET_SPECS), not a free hyperparameter: e.g. refusal with mean_pool
+# collapses its signal to exactly zero (pos/neg share an identical opening),
+# see CLAUDE.md.
 
 # Only used by estimator containing "anchored":
 seed_mode: random        # random | oracle_clean | nearest_centroid, see robustness/seed_sets.py
 seed_size: 30
 
 # Steering sweep:
-alphas: [0.0, 20.0, 50.0, 100.0]   # steering strengths to try per direction (0.0 is the unsteered baseline)
-prompts_n: 20                      # number of held-out test-split prompts to steer
+alphas: [0.0, 20.0, 50.0, 100.0]   # steering strengths to try per direction (0.0 is the unsteered baseline) --
+                                   # scale is NOT portable across models even at a fixed layer-depth fraction;
+                                   # always re-calibrate per model (see multi_model/probe_steering.py) rather
+                                   # than reusing another model's alphas.
+prompts_n: 20                      # number of held-out test-split prompts to steer (dataset_specs.py's
+                                   # make_prompts decides WHICH prompts -- e.g. refusal mixes harmful+harmless)
 max_new_tokens: 32
 temperature: 0.0
 
-max_examples: null       # defaults to 400 (translation) / BEHAVIOR_MAX_EXAMPLES[dataset] (refusal/sycophancy)
-out: null                # defaults to results/steering_<dataset>_<noise_type>.json
+output_format: flat    # "flat" (default) -- one <method>.json ({prompt, results:[{strength,response}]}) per
+                        #   estimator + a shared meta.json, in a directory (see `out`); matches
+                        #   judge_steering.py / plot/plot_*_judge_comparison.py's expected schema. Also
+                        #   auto-adds an oracle_clean baseline (the noise_type=none direction) alongside the
+                        #   requested estimators, unless noise_type=none was requested directly.
+                        # "nested" -- original PROMPT -> estimator -> alpha -> {generation, continuation_nll}
+                        #   single JSON file + flat .jsonl sidecar, for backward compatibility.
+
+max_examples: null       # defaults to dataset_specs.py's natural pool size (refusal: all/~208 after balance;
+                         # sycophancy: 300, robustness/common.py's BEHAVIOR_MAX_EXAMPLES convention;
+                         # translation: 400, via its factory_kwargs)
+out: null                # output_format=nested -> defaults to results/steering_<dataset>_<noise_type>.json
+                         # output_format=flat    -> defaults to results/steering_test/<model_name>/<dataset>_<noise_type>/
 seed: 0
