@@ -72,7 +72,7 @@ import torch
 from omegaconf import DictConfig, ListConfig
 
 from robustness.common import RESULTS_DIR, angle_deg, load_model
-from robustness.corruptions import NOISE_TYPES_BY_DATASET, OTHER_BEHAVIOR, corrupt, random_pair
+from robustness.corruptions import NOISE_TYPES_BY_DATASET, OTHER_BEHAVIOR, OTHER_PERSONAS, corrupt, random_pair
 from robustness.estimators import ESTIMATOR_REGISTRY, PAIRED_ESTIMATORS, run_estimator
 from robustness.seed_sets import SEED_MODES
 from multi_model.dataset_specs import DATASET_SPECS, load_pos_neg_texts
@@ -154,6 +154,37 @@ def _load_cross_behavior_outliers(cfg: DictConfig, model, tokenizer, layer: int)
     return other, outlier_pos_acts, outlier_neg_acts
 
 
+def _load_cross_persona_outliers(cfg: DictConfig, model, tokenizer, layer: int):
+    """For noise_type="cross_persona" (persona_* datasets only): collects
+    the OTHER FIVE personas' clean activations and concatenates them into
+    one pool. Unlike cross_behavior (one fixed partner), personas have no
+    natural 1:1 pairing, so "which persona does this corrupted row come
+    from" is decided per-row by `inject_cross_behavior`'s own random
+    sampling over this concatenated pool -- i.e. each replaced row
+    independently lands on a uniformly random one of the other five
+    personas, not a fixed split. Returns (other_names,
+    outlier_pos_acts, outlier_neg_acts)."""
+    from robustness.common import collect_for_extraction
+
+    this_persona = cfg.dataset.removeprefix("persona_")
+    others = OTHER_PERSONAS[this_persona]
+
+    all_pos_texts, all_neg_texts = [], []
+    for other in others:
+        other_dataset = f"persona_{other}"
+        other_spec = DATASET_SPECS[other_dataset]
+        _, other_pos_texts, other_neg_texts = load_pos_neg_texts(other_spec, seed=cfg.seed)
+        if cfg.max_examples is not None:
+            other_pos_texts, other_neg_texts = other_pos_texts[: cfg.max_examples], other_neg_texts[: cfg.max_examples]
+        all_pos_texts.extend(other_pos_texts)
+        all_neg_texts.extend(other_neg_texts)
+
+    outlier_pos_acts = collect_for_extraction(DATASET_SPECS[cfg.dataset].extraction, model, tokenizer, all_pos_texts, layer)
+    outlier_neg_acts = collect_for_extraction(DATASET_SPECS[cfg.dataset].extraction, model, tokenizer, all_neg_texts, layer)
+    print(f"  [cross_persona] injecting from a random mix of {others}: {len(all_pos_texts)} pos / {len(all_neg_texts)} neg pooled")
+    return others, outlier_pos_acts, outlier_neg_acts
+
+
 def _as_list(value):
     return list(value) if isinstance(value, (list, tuple, ListConfig)) else [value]
 
@@ -195,6 +226,8 @@ def compute_directions(cfg: DictConfig, estimator_names, factory, model, tokeniz
         outlier_pos_acts = outlier_neg_acts = None
         if cfg.noise_type == "cross_behavior":
             _, outlier_pos_acts, outlier_neg_acts = _load_cross_behavior_outliers(cfg, model, tokenizer, layer)
+        elif cfg.noise_type == "cross_persona":
+            _, outlier_pos_acts, outlier_neg_acts = _load_cross_persona_outliers(cfg, model, tokenizer, layer)
         pos_noisy, neg_noisy = corrupt(
             factory, pos_acts, neg_acts, noise_type=cfg.noise_type, frac=cfg.frac, seed=cfg.seed,
             model=model, tokenizer=tokenizer, layer=layer, extraction=DATASET_SPECS[cfg.dataset].extraction, paired=cfg.paired,

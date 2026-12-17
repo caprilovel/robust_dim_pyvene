@@ -31,7 +31,10 @@ hydra:
 # steering_test.py's main(), since several of these depend on each other.
 
 dataset: translation            # translation | refusal | sycophancy
-noise_type: cross_lingual       # label_flip | gibberish | cross_lingual | cross_behavior | none
+noise_type: cross_lingual       # label_flip | gibberish | cross_lingual | cross_behavior | cross_persona | none
+                                 # (cross_lingual: translation only; cross_behavior: refusal/sycophancy only;
+                                 # cross_persona: persona_* only -- random mix of the OTHER FIVE personas, see
+                                 # robustness/corruptions.py's OTHER_PERSONAS)
 
 model_name: null                 # null -> dataset's traditional default (translation: mistralai/Mistral-7B-v0.1,
                                   # refusal/sycophancy: EleutherAI/gpt-neo-1.3B) for backward compatibility --

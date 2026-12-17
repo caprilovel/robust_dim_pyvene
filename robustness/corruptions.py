@@ -35,13 +35,22 @@ DATASET_FACTORIES.update({f"persona_{name}": PersonaDatasetFactory for name in P
 # The other behavior dataset, for cross_behavior noise (Sycophancy rows
 # injected into Refusal's pool, and vice versa). Personas have no natural
 # 1:1 "other" pairing (six semantically unrelated traits, not two sides of
-# one behavior) -- cross_behavior is NOT offered for persona_* datasets
-# until/unless that pairing question gets a deliberate answer.
+# one behavior) -- see "cross_persona" below instead, which draws from a
+# RANDOM MIX of the other five rather than one fixed partner.
 OTHER_BEHAVIOR = {"refusal": "sycophancy", "sycophancy": "refusal"}
+
+# For cross_persona noise: every OTHER persona short name, keyed by one
+# persona's short name -- the pool cross_persona draws its per-row outlier
+# source from (see _load_cross_persona_outliers / steering_test.py).
+OTHER_PERSONAS = {
+    name: [other for other in PERSONA_SHORT_NAMES if other != name]
+    for name in PERSONA_SHORT_NAMES
+}
 
 # Which noise types are valid for a given dataset -- cross_lingual only
 # makes sense for Translation (FLORES-200's third-language sentences);
 # cross_behavior only makes sense for Refusal/Sycophancy (OTHER_BEHAVIOR);
+# cross_persona only makes sense for persona_* (OTHER_PERSONAS);
 # label_flip/gibberish are generic (DatasetFactory.GENERIC_NOISE_TYPES) and
 # available for personas too (PersonaDatasetFactory inherits them
 # unchanged from the base class, same as Refusal/Sycophancy).
@@ -50,7 +59,7 @@ NOISE_TYPES_BY_DATASET = {
     "refusal": RefusalDatasetFactory.GENERIC_NOISE_TYPES + ("cross_behavior",),
     "sycophancy": SycophancyDatasetFactory.GENERIC_NOISE_TYPES + ("cross_behavior",),
 }
-NOISE_TYPES_BY_DATASET.update({f"persona_{name}": PersonaDatasetFactory.GENERIC_NOISE_TYPES for name in PERSONA_SHORT_NAMES})
+NOISE_TYPES_BY_DATASET.update({f"persona_{name}": PersonaDatasetFactory.GENERIC_NOISE_TYPES + ("cross_persona",) for name in PERSONA_SHORT_NAMES})
 
 LAYER_BY_DATASET = {
     "translation": TRANSLATION_LAYER,
@@ -112,13 +121,22 @@ def corrupt(factory, pos_acts: torch.Tensor, neg_acts: torch.Tensor, noise_type:
     this noise type isn't something `factory.corrupt_activations` (scoped
     to one dataset) can produce on its own; `robustness_test.py` collects
     these alongside the main pool when `noise_type == "cross_behavior"`.
+
+    `noise_type="cross_persona"` reuses this exact same `outlier_pos_acts`/
+    `outlier_neg_acts` plumbing -- the caller (steering_test.py's
+    `_load_cross_persona_outliers`) is responsible for pre-building those
+    tensors as a RANDOM MIX across the other five personas (not one fixed
+    partner, since personas have no natural 1:1 pairing -- see
+    OTHER_PERSONAS). From this function's point of view cross_behavior and
+    cross_persona are identical: "replace frac of my rows with rows drawn
+    from whatever outlier pool the caller handed me."
     """
     if paired and noise_type == "label_flip":
         return paired_label_flip(pos_acts, neg_acts, frac=frac, seed=seed)
 
-    if noise_type == "cross_behavior":
+    if noise_type in ("cross_behavior", "cross_persona"):
         assert outlier_pos_acts is not None and outlier_neg_acts is not None, (
-            "noise_type='cross_behavior' requires outlier_pos_acts/outlier_neg_acts"
+            f"noise_type={noise_type!r} requires outlier_pos_acts/outlier_neg_acts"
         )
         pos_noisy = inject_cross_behavior(pos_acts, outlier_pos_acts, frac=frac, seed=seed)
         neg_noisy = inject_cross_behavior(neg_acts, outlier_neg_acts, frac=frac, seed=seed + 1)
