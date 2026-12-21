@@ -1,0 +1,63 @@
+{
+  "dataset": "persona_impact",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "layer": 20,
+  "steer_layer": 20,
+  "noise_type": "cross_persona",
+  "noise_frac": 0.4,
+  "seed": 1,
+  "kl_threshold": 1.0,
+  "compute_ppl": true,
+  "ppl_max_new_tokens": 32,
+  "alphas": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0
+  ],
+  "prompts_n": 20,
+  "answer_tokens": {
+    "prefix": "",
+    "pos": " Yes",
+    "neg": " No"
+  },
+  "metric": "prob_diff = P(pos_answer_token) - P(neg_answer_token), prob_target = P(pos_answer_token) alone (matches arXiv:2606.08454's 'Prob' -- see module docstring for why 'pos' already is each prompt's ground-truth answer here), both at the position right after the prompt (+ dataset-specific prefix), steered-forward-pass logits, bias added ONLY at that last position (matching generation's intervene_on_prompt=False semantics); kl = KL(steered_dist || unsteered_dist) at that same position, nats -- always 0.0 at alpha=0.0, used by pick_best_alpha's absolute cap; ppl = arXiv:2606.08454's explanation-based protocol (teacher-force the ground-truth answer, ask the steered model to explain it, score the generated continuation's perplexity under the PLAIN unsteered model) -- reported for every alpha but does NOT gate best_alpha (kl does, cheaply; ppl needs a full generate() call per alpha per prompt).",
+  "summary": {
+    "plain_noisy": {
+      "best_alpha": 5.0,
+      "best_prob_diff": 0.0004556339401460718,
+      "best_prob_target": 0.0008406374159676489,
+      "best_kl": 0.23310000337660314,
+      "best_ppl": 1.5008330501053868
+    },
+    "tau2": {
+      "best_alpha": 5.0,
+      "best_prob_diff": 0.0005220286904659588,
+      "best_prob_target": 0.0009270941045542713,
+      "best_kl": 0.2189476266503334,
+      "best_ppl": 1.4871036739163015
+    },
+    "cosine": {
+      "best_alpha": 0.0,
+      "best_prob_diff": -0.00025245336692023555,
+      "best_prob_target": 0.0002989305929077091,
+      "best_kl": 0.0,
+      "best_ppl": 1.3998140526466543
+    },
+    "median_of_means": {
+      "best_alpha": 5.0,
+      "best_prob_diff": 0.00035181810817448423,
+      "best_prob_target": 0.0006984168750932441,
+      "best_kl": 0.21715712063014508,
+      "best_ppl": 1.4801280367854677
+    },
+    "oracle_clean": {
+      "best_alpha": 5.0,
+      "best_prob_diff": 0.00035121859618811866,
+      "best_prob_target": 0.0007608419851749204,
+      "best_kl": 0.19497514627873896,
+      "best_ppl": 1.4953003173861126
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "dataset": "persona_religion",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layer": 23,
+  "steer_layer": 23,
+  "pooling": "last_token",
+  "noise_type": "cross_persona",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "direction_sign_note": "pos_in=trait-matching (factory pos), neg_in=trait-not-matching (factory neg)",
+  "strengths": [
+    -215,
+    -143,
+    -71,
+    0,
+    71,
+    143,
+    215
+  ],
+  "max_new_tokens": 32,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 24.09592056274414,
+    "tau2": 25.094833374023438,
+    "cosine": 43.8008918762207,
+    "median_of_means": 25.01357650756836,
+    "anchored_shrinkage": 63.45574951171875,
+    "oracle_clean": 0.0
+  }
+}

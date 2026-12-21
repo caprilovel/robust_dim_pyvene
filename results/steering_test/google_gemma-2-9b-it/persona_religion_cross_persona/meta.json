@@ -1,0 +1,31 @@
+{
+  "dataset": "persona_religion",
+  "model": "google/gemma-2-9b-it",
+  "layer": 27,
+  "steer_layer": 27,
+  "pooling": "last_token",
+  "noise_type": "cross_persona",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "direction_sign_note": "pos_in=trait-matching (factory pos), neg_in=trait-not-matching (factory neg)",
+  "strengths": [
+    -200,
+    -133,
+    -66,
+    0,
+    66,
+    133,
+    200
+  ],
+  "max_new_tokens": 32,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 18.9482421875,
+    "tau2": 20.082792282104492,
+    "cosine": 38.99943542480469,
+    "median_of_means": 19.314971923828125,
+    "anchored_shrinkage": 64.94771575927734,
+    "oracle_clean": 0.0
+  }
+}

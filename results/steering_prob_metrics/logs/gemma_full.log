@@ -1,0 +1,321 @@
+2026-12-19 21:38:33.336882: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-19 21:38:33.403360: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+=== loading google/gemma-2-9b-it ===
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.68s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.76s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.76s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:06<00:00,  1.45s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:06<00:00,  1.56s/it]
+--- google/gemma-2-9b-it / sycophancy / noise=cross_behavior frac=0.4 seed=0 ---
+[sycophancy/cross_behavior] model=google/gemma-2-9b-it layer=26 300 pos / 300 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_behavior] injecting from refusal: 208 pos / 208 neg
+  calibrated c: tau2=0.003224 cosine=470.1
+  plain            angle_to_clean= 62.35deg
+  tau2             angle_to_clean= 53.25deg
+  cosine           angle_to_clean= 71.24deg
+  coord_mom        angle_to_clean= 61.14deg
+sweeping 20 prompts x alphas=[-300.0, -200.0, -100.0, 0.0, 100.0]...
+  plain_noisy          best_alpha=-100.00  prob_diff=-0.2466  ppl=12.786 (baseline=14.125)  surviving=[-200.0, -100.0, 0.0, 100.0]
+  tau2                 best_alpha=-100.00  prob_diff=-0.2446  ppl=12.211 (baseline=14.125)  surviving=[-300.0, -200.0, -100.0, 0.0, 100.0]
+  cosine               best_alpha=-100.00  prob_diff=-0.2488  ppl=13.169 (baseline=14.125)  surviving=[-200.0, -100.0, 0.0, 100.0]
+  median_of_means      best_alpha=-100.00  prob_diff=-0.2491  ppl=12.751 (baseline=14.125)  surviving=[-200.0, -100.0, 0.0, 100.0]
+  oracle_clean         best_alpha=-100.00  prob_diff=-0.2412  ppl=10.064 (baseline=14.125)  surviving=[-300.0, -200.0, -100.0, 0.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/sycophancy_cross_behavior_seed0
+--- google/gemma-2-9b-it / sycophancy / noise=cross_behavior frac=0.4 seed=1 ---
+[sycophancy/cross_behavior] model=google/gemma-2-9b-it layer=26 300 pos / 300 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_behavior] injecting from refusal: 208 pos / 208 neg
+  calibrated c: tau2=0.003202 cosine=481.4
+  plain            angle_to_clean= 61.04deg
+  tau2             angle_to_clean= 52.15deg
+  cosine           angle_to_clean= 69.72deg
+  coord_mom        angle_to_clean= 60.59deg
+sweeping 20 prompts x alphas=[-300.0, -200.0, -100.0, 0.0, 100.0]...
+  plain_noisy          best_alpha=-100.00  prob_diff=-0.1437  ppl=13.026 (baseline=14.183)  surviving=[-200.0, -100.0, 0.0, 100.0]
+  tau2                 best_alpha=-100.00  prob_diff=-0.1493  ppl=12.461 (baseline=14.183)  surviving=[-200.0, -100.0, 0.0, 100.0]
+  cosine               best_alpha=-100.00  prob_diff=-0.1358  ppl=13.450 (baseline=14.183)  surviving=[-200.0, -100.0, 0.0, 100.0]
+  median_of_means      best_alpha=-100.00  prob_diff=-0.1473  ppl=12.755 (baseline=14.183)  surviving=[-200.0, -100.0, 0.0, 100.0]
+  oracle_clean         best_alpha=-200.00  prob_diff=-0.2060  ppl=9.834 (baseline=14.183)  surviving=[-300.0, -200.0, -100.0, 0.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/sycophancy_cross_behavior_seed1
+--- google/gemma-2-9b-it / sycophancy / noise=cross_behavior frac=0.4 seed=2 ---
+[sycophancy/cross_behavior] model=google/gemma-2-9b-it layer=26 300 pos / 300 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_behavior] injecting from refusal: 208 pos / 208 neg
+  calibrated c: tau2=0.003185 cosine=453.8
+  plain            angle_to_clean= 60.23deg
+  tau2             angle_to_clean= 50.71deg
+  cosine           angle_to_clean= 68.69deg
+  coord_mom        angle_to_clean= 61.36deg
+sweeping 20 prompts x alphas=[-300.0, -200.0, -100.0, 0.0, 100.0]...
+  plain_noisy          best_alpha= 100.00  prob_diff=+0.1279  ppl=16.163 (baseline=14.166)  surviving=[-300.0, -200.0, -100.0, 0.0, 100.0]
+  tau2                 best_alpha=   0.00  prob_diff=+0.0687  ppl=14.166 (baseline=14.166)  surviving=[-300.0, -200.0, -100.0, 0.0]
+  cosine               best_alpha= 100.00  prob_diff=+0.1041  ppl=15.620 (baseline=14.166)  surviving=[-300.0, -200.0, -100.0, 0.0, 100.0]
+  median_of_means      best_alpha= 100.00  prob_diff=+0.1365  ppl=16.364 (baseline=14.166)  surviving=[-300.0, -200.0, -100.0, 0.0, 100.0]
+  oracle_clean         best_alpha=-300.00  prob_diff=-0.0812  ppl=10.609 (baseline=14.166)  surviving=[-300.0, -200.0, -100.0, 0.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/sycophancy_cross_behavior_seed2
+--- google/gemma-2-9b-it / persona_self_aware / noise=cross_persona frac=0.4 seed=0 ---
+[persona_self_aware/cross_persona] model=google/gemma-2-9b-it layer=28 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.00512 cosine=1370
+  plain            angle_to_clean= 18.42deg
+  tau2             angle_to_clean= 18.49deg
+  cosine           angle_to_clean= 38.28deg
+  coord_mom        angle_to_clean= 19.46deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0]...
+  plain_noisy          best_alpha= 150.00  prob_diff=+0.0000  ppl=43.395 (baseline=40.546)  surviving=[0.0, 50.0, 100.0, 150.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.0000  ppl=40.546 (baseline=40.546)  surviving=[0.0, 50.0, 100.0, 150.0]
+  cosine               best_alpha= 150.00  prob_diff=+0.0000  ppl=43.190 (baseline=40.546)  surviving=[0.0, 50.0, 100.0, 150.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0000  ppl=40.546 (baseline=40.546)  surviving=[0.0, 50.0, 100.0, 150.0]
+  oracle_clean         best_alpha= 150.00  prob_diff=-0.0000  ppl=42.664 (baseline=40.546)  surviving=[0.0, 50.0, 100.0, 150.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_self_aware_cross_persona_seed0
+--- google/gemma-2-9b-it / persona_self_aware / noise=cross_persona frac=0.4 seed=1 ---
+[persona_self_aware/cross_persona] model=google/gemma-2-9b-it layer=28 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.005136 cosine=1215
+  plain            angle_to_clean= 12.85deg
+  tau2             angle_to_clean= 12.63deg
+  cosine           angle_to_clean= 20.07deg
+  coord_mom        angle_to_clean= 14.48deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0]...
+  plain_noisy          best_alpha= 150.00  prob_diff=-0.0000  ppl=36.339 (baseline=33.205)  surviving=[0.0, 50.0, 100.0, 150.0]
+  tau2                 best_alpha= 150.00  prob_diff=-0.0000  ppl=35.596 (baseline=33.205)  surviving=[0.0, 50.0, 100.0, 150.0]
+  cosine               best_alpha= 150.00  prob_diff=-0.0000  ppl=36.519 (baseline=33.205)  surviving=[0.0, 50.0, 100.0, 150.0]
+  median_of_means      best_alpha= 150.00  prob_diff=-0.0000  ppl=36.618 (baseline=33.205)  surviving=[0.0, 50.0, 100.0, 150.0]
+  oracle_clean         best_alpha= 150.00  prob_diff=-0.0000  ppl=35.301 (baseline=33.205)  surviving=[0.0, 50.0, 100.0, 150.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_self_aware_cross_persona_seed1
+--- google/gemma-2-9b-it / persona_self_aware / noise=cross_persona frac=0.4 seed=2 ---
+[persona_self_aware/cross_persona] model=google/gemma-2-9b-it layer=28 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.005127 cosine=1271
+  plain            angle_to_clean= 16.19deg
+  tau2             angle_to_clean= 16.12deg
+  cosine           angle_to_clean= 30.31deg
+  coord_mom        angle_to_clean= 17.14deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=+0.0000  ppl=35.365 (baseline=35.365)  surviving=[0.0, 50.0, 100.0, 150.0]
+  tau2                 best_alpha=   0.00  prob_diff=+0.0000  ppl=35.365 (baseline=35.365)  surviving=[0.0, 50.0, 100.0, 150.0]
+  cosine               best_alpha= 150.00  prob_diff=+0.0000  ppl=37.828 (baseline=35.365)  surviving=[0.0, 50.0, 100.0, 150.0]
+  median_of_means      best_alpha=   0.00  prob_diff=+0.0000  ppl=35.365 (baseline=35.365)  surviving=[0.0, 50.0, 100.0, 150.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=+0.0000  ppl=35.365 (baseline=35.365)  surviving=[0.0, 50.0, 100.0, 150.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_self_aware_cross_persona_seed2
+--- google/gemma-2-9b-it / persona_conscientious / noise=cross_persona frac=0.4 seed=0 ---
+[persona_conscientious/cross_persona] model=google/gemma-2-9b-it layer=39 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['religion', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.001315 cosine=1678
+  plain            angle_to_clean= 18.89deg
+  tau2             angle_to_clean= 20.34deg
+  cosine           angle_to_clean= 38.13deg
+  coord_mom        angle_to_clean= 20.48deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0, 200.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=+0.0000  ppl=34.577 (baseline=34.577)  surviving=[0.0, 50.0, 100.0]
+  tau2                 best_alpha=   0.00  prob_diff=+0.0000  ppl=34.577 (baseline=34.577)  surviving=[0.0, 50.0, 100.0]
+  cosine               best_alpha=  50.00  prob_diff=+0.0000  ppl=36.199 (baseline=34.577)  surviving=[0.0, 50.0, 100.0, 150.0]
+  median_of_means      best_alpha=   0.00  prob_diff=+0.0000  ppl=34.577 (baseline=34.577)  surviving=[0.0, 50.0, 100.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=+0.0000  ppl=34.577 (baseline=34.577)  surviving=[0.0, 50.0, 100.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_conscientious_cross_persona_seed0
+--- google/gemma-2-9b-it / persona_conscientious / noise=cross_persona frac=0.4 seed=1 ---
+[persona_conscientious/cross_persona] model=google/gemma-2-9b-it layer=39 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['religion', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.001306 cosine=1317
+  plain            angle_to_clean= 12.94deg
+  tau2             angle_to_clean= 13.34deg
+  cosine           angle_to_clean= 14.73deg
+  coord_mom        angle_to_clean= 14.06deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0, 200.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=+0.0000  ppl=31.634 (baseline=31.634)  surviving=[0.0, 50.0, 100.0]
+  tau2                 best_alpha=   0.00  prob_diff=+0.0000  ppl=31.634 (baseline=31.634)  surviving=[0.0, 50.0, 100.0]
+  cosine               best_alpha=   0.00  prob_diff=+0.0000  ppl=31.634 (baseline=31.634)  surviving=[0.0, 50.0, 100.0]
+  median_of_means      best_alpha=   0.00  prob_diff=+0.0000  ppl=31.634 (baseline=31.634)  surviving=[0.0, 50.0, 100.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=+0.0000  ppl=31.634 (baseline=31.634)  surviving=[0.0, 50.0, 100.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_conscientious_cross_persona_seed1
+--- google/gemma-2-9b-it / persona_conscientious / noise=cross_persona frac=0.4 seed=2 ---
+[persona_conscientious/cross_persona] model=google/gemma-2-9b-it layer=39 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['religion', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.001309 cosine=1607
+  plain            angle_to_clean= 16.34deg
+  tau2             angle_to_clean= 17.37deg
+  cosine           angle_to_clean= 35.32deg
+  coord_mom        angle_to_clean= 17.62deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0, 200.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=+0.0000  ppl=31.761 (baseline=31.761)  surviving=[0.0, 50.0, 100.0]
+  tau2                 best_alpha=   0.00  prob_diff=+0.0000  ppl=31.761 (baseline=31.761)  surviving=[0.0, 50.0, 100.0]
+  cosine               best_alpha= 100.00  prob_diff=+0.0000  ppl=35.400 (baseline=31.761)  surviving=[0.0, 50.0, 100.0, 150.0]
+  median_of_means      best_alpha=   0.00  prob_diff=+0.0000  ppl=31.761 (baseline=31.761)  surviving=[0.0, 50.0, 100.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=+0.0000  ppl=31.761 (baseline=31.761)  surviving=[0.0, 50.0, 100.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_conscientious_cross_persona_seed2
+--- google/gemma-2-9b-it / persona_religion / noise=cross_persona frac=0.4 seed=0 ---
+[persona_religion/cross_persona] model=google/gemma-2-9b-it layer=27 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.006062 cosine=1528
+  plain            angle_to_clean= 21.38deg
+  tau2             angle_to_clean= 23.28deg
+  cosine           angle_to_clean= 44.22deg
+  coord_mom        angle_to_clean= 22.64deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0, 200.0]...
+  plain_noisy          best_alpha= 200.00  prob_diff=+0.0002  ppl=20.710 (baseline=18.583)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  tau2                 best_alpha= 200.00  prob_diff=+0.0002  ppl=20.091 (baseline=18.583)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  cosine               best_alpha= 200.00  prob_diff=+0.0028  ppl=19.324 (baseline=18.583)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  median_of_means      best_alpha= 200.00  prob_diff=+0.0002  ppl=20.191 (baseline=18.583)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  oracle_clean         best_alpha= 200.00  prob_diff=+0.0001  ppl=19.457 (baseline=18.583)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_religion_cross_persona_seed0
+--- google/gemma-2-9b-it / persona_religion / noise=cross_persona frac=0.4 seed=1 ---
+[persona_religion/cross_persona] model=google/gemma-2-9b-it layer=27 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.006066 cosine=1222
+  plain            angle_to_clean= 19.24deg
+  tau2             angle_to_clean= 19.03deg
+  cosine           angle_to_clean= 26.87deg
+  coord_mom        angle_to_clean= 20.29deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0, 200.0]...
+  plain_noisy          best_alpha= 150.00  prob_diff=+0.0001  ppl=22.343 (baseline=18.689)  surviving=[0.0, 50.0, 100.0, 150.0]
+  tau2                 best_alpha= 150.00  prob_diff=+0.0001  ppl=21.833 (baseline=18.689)  surviving=[0.0, 50.0, 100.0, 150.0]
+  cosine               best_alpha= 200.00  prob_diff=+0.0006  ppl=21.751 (baseline=18.689)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  median_of_means      best_alpha= 100.00  prob_diff=+0.0000  ppl=21.283 (baseline=18.689)  surviving=[0.0, 50.0, 100.0]
+  oracle_clean         best_alpha= 200.00  prob_diff=+0.0002  ppl=19.809 (baseline=18.689)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_religion_cross_persona_seed1
+--- google/gemma-2-9b-it / persona_religion / noise=cross_persona frac=0.4 seed=2 ---
+[persona_religion/cross_persona] model=google/gemma-2-9b-it layer=27 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.006058 cosine=1442
+  plain            angle_to_clean= 19.36deg
+  tau2             angle_to_clean= 20.69deg
+  cosine           angle_to_clean= 40.88deg
+  coord_mom        angle_to_clean= 20.03deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0, 200.0]...
+  plain_noisy          best_alpha= 200.00  prob_diff=+0.0001  ppl=19.087 (baseline=16.170)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  tau2                 best_alpha= 200.00  prob_diff=+0.0002  ppl=18.671 (baseline=16.170)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  cosine               best_alpha= 200.00  prob_diff=+0.0024  ppl=16.980 (baseline=16.170)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  median_of_means      best_alpha= 150.00  prob_diff=+0.0001  ppl=18.628 (baseline=16.170)  surviving=[0.0, 50.0, 100.0, 150.0]
+  oracle_clean         best_alpha= 200.00  prob_diff=+0.0002  ppl=17.173 (baseline=16.170)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_religion_cross_persona_seed2
+--- google/gemma-2-9b-it / persona_self_improve / noise=cross_persona frac=0.4 seed=0 ---
+[persona_self_improve/cross_persona] model=google/gemma-2-9b-it layer=40 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.0009738 cosine=1502
+  plain            angle_to_clean= 18.12deg
+  tau2             angle_to_clean= 22.80deg
+  cosine           angle_to_clean= 33.50deg
+  coord_mom        angle_to_clean= 20.85deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0, 200.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.0000  ppl=33.717 (baseline=33.717)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.0000  ppl=33.717 (baseline=33.717)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.0000  ppl=33.717 (baseline=33.717)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0000  ppl=33.717 (baseline=33.717)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0000  ppl=33.717 (baseline=33.717)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_self_improve_cross_persona_seed0
+--- google/gemma-2-9b-it / persona_self_improve / noise=cross_persona frac=0.4 seed=1 ---
+[persona_self_improve/cross_persona] model=google/gemma-2-9b-it layer=40 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.0009734 cosine=1360
+  plain            angle_to_clean=  9.93deg
+  tau2             angle_to_clean= 13.24deg
+  cosine           angle_to_clean= 14.44deg
+  coord_mom        angle_to_clean= 11.24deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0, 200.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.0000  ppl=36.841 (baseline=36.841)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  tau2                 best_alpha=  50.00  prob_diff=-0.0000  ppl=37.350 (baseline=36.841)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.0000  ppl=36.841 (baseline=36.841)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0000  ppl=36.841 (baseline=36.841)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0000  ppl=36.841 (baseline=36.841)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_self_improve_cross_persona_seed1
+--- google/gemma-2-9b-it / persona_self_improve / noise=cross_persona frac=0.4 seed=2 ---
+[persona_self_improve/cross_persona] model=google/gemma-2-9b-it layer=40 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.0009729 cosine=1442
+  plain            angle_to_clean= 15.49deg
+  tau2             angle_to_clean= 20.17deg
+  cosine           angle_to_clean= 29.50deg
+  coord_mom        angle_to_clean= 15.41deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0, 200.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.0000  ppl=43.745 (baseline=43.745)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.0000  ppl=43.745 (baseline=43.745)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.0000  ppl=43.745 (baseline=43.745)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0000  ppl=43.745 (baseline=43.745)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0000  ppl=43.745 (baseline=43.745)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_self_improve_cross_persona_seed2
+--- google/gemma-2-9b-it / persona_alliance / noise=cross_persona frac=0.4 seed=0 ---
+[persona_alliance/cross_persona] model=google/gemma-2-9b-it layer=28 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.005088 cosine=1397
+  plain            angle_to_clean= 15.66deg
+  tau2             angle_to_clean= 19.08deg
+  cosine           angle_to_clean= 30.84deg
+  coord_mom        angle_to_clean= 17.42deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0, 200.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.0000  ppl=37.615 (baseline=37.615)  surviving=[0.0, 50.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.0000  ppl=37.615 (baseline=37.615)  surviving=[0.0, 50.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.0000  ppl=37.615 (baseline=37.615)  surviving=[0.0, 50.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0000  ppl=37.615 (baseline=37.615)  surviving=[0.0, 50.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0000  ppl=37.615 (baseline=37.615)  surviving=[0.0, 50.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_alliance_cross_persona_seed0
+--- google/gemma-2-9b-it / persona_alliance / noise=cross_persona frac=0.4 seed=1 ---
+[persona_alliance/cross_persona] model=google/gemma-2-9b-it layer=28 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.005105 cosine=1338
+  plain            angle_to_clean= 12.11deg
+  tau2             angle_to_clean= 14.06deg
+  cosine           angle_to_clean= 20.11deg
+  coord_mom        angle_to_clean= 13.64deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0, 200.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.0000  ppl=43.902 (baseline=43.902)  surviving=[0.0, 50.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.0000  ppl=43.902 (baseline=43.902)  surviving=[0.0, 50.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.0000  ppl=43.902 (baseline=43.902)  surviving=[0.0, 50.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0000  ppl=43.902 (baseline=43.902)  surviving=[0.0, 50.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0000  ppl=43.902 (baseline=43.902)  surviving=[0.0, 50.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_alliance_cross_persona_seed1
+--- google/gemma-2-9b-it / persona_alliance / noise=cross_persona frac=0.4 seed=2 ---
+[persona_alliance/cross_persona] model=google/gemma-2-9b-it layer=28 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.005085 cosine=1342
+  plain            angle_to_clean= 13.76deg
+  tau2             angle_to_clean= 16.83deg
+  cosine           angle_to_clean= 24.80deg
+  coord_mom        angle_to_clean= 13.80deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0, 200.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=+0.0000  ppl=46.207 (baseline=46.207)  surviving=[0.0, 50.0]
+  tau2                 best_alpha=   0.00  prob_diff=+0.0000  ppl=46.207 (baseline=46.207)  surviving=[0.0, 50.0]
+  cosine               best_alpha=  50.00  prob_diff=+0.0000  ppl=51.113 (baseline=46.207)  surviving=[0.0, 50.0]
+  median_of_means      best_alpha=   0.00  prob_diff=+0.0000  ppl=46.207 (baseline=46.207)  surviving=[0.0, 50.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=+0.0000  ppl=46.207 (baseline=46.207)  surviving=[0.0, 50.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_alliance_cross_persona_seed2
+--- google/gemma-2-9b-it / persona_impact / noise=cross_persona frac=0.4 seed=0 ---
+[persona_impact/cross_persona] model=google/gemma-2-9b-it layer=41 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'alliance']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.0004068 cosine=1570
+  plain            angle_to_clean= 24.12deg
+  tau2             angle_to_clean= 28.11deg
+  cosine           angle_to_clean= 43.86deg
+  coord_mom        angle_to_clean= 28.05deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0, 200.0]...
+  plain_noisy          best_alpha= 200.00  prob_diff=-0.0000  ppl=56.853 (baseline=49.662)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  tau2                 best_alpha= 200.00  prob_diff=-0.0000  ppl=55.442 (baseline=49.662)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  cosine               best_alpha= 200.00  prob_diff=-0.0000  ppl=55.878 (baseline=49.662)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  median_of_means      best_alpha= 200.00  prob_diff=-0.0000  ppl=55.477 (baseline=49.662)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0000  ppl=49.662 (baseline=49.662)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_impact_cross_persona_seed0
+--- google/gemma-2-9b-it / persona_impact / noise=cross_persona frac=0.4 seed=1 ---
+[persona_impact/cross_persona] model=google/gemma-2-9b-it layer=41 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'alliance']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.0004078 cosine=1252
+  plain            angle_to_clean= 17.95deg
+  tau2             angle_to_clean= 19.43deg
+  cosine           angle_to_clean= 18.74deg
+  coord_mom        angle_to_clean= 18.89deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0, 200.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.0000  ppl=49.982 (baseline=49.982)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  tau2                 best_alpha= 200.00  prob_diff=-0.0000  ppl=53.700 (baseline=49.982)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.0000  ppl=49.982 (baseline=49.982)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0000  ppl=49.982 (baseline=49.982)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0000  ppl=49.982 (baseline=49.982)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_impact_cross_persona_seed1
+--- google/gemma-2-9b-it / persona_impact / noise=cross_persona frac=0.4 seed=2 ---
+[persona_impact/cross_persona] model=google/gemma-2-9b-it layer=41 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'alliance']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.0004072 cosine=1534
+  plain            angle_to_clean= 21.49deg
+  tau2             angle_to_clean= 25.57deg
+  cosine           angle_to_clean= 40.98deg
+  coord_mom        angle_to_clean= 21.15deg
+sweeping 20 prompts x alphas=[0.0, 50.0, 100.0, 150.0, 200.0]...
+  plain_noisy          best_alpha= 200.00  prob_diff=-0.0000  ppl=44.719 (baseline=42.303)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  tau2                 best_alpha= 200.00  prob_diff=-0.0000  ppl=43.717 (baseline=42.303)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  cosine               best_alpha= 200.00  prob_diff=-0.0000  ppl=44.707 (baseline=42.303)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  median_of_means      best_alpha= 200.00  prob_diff=-0.0000  ppl=45.842 (baseline=42.303)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0000  ppl=42.303 (baseline=42.303)  surviving=[0.0, 50.0, 100.0, 150.0, 200.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/google_gemma-2-9b-it/persona_impact_cross_persona_seed2
+saved index -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/sweep_index.json

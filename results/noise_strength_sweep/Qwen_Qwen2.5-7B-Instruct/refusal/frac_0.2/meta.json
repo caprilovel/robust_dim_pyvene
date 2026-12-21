@@ -1,0 +1,31 @@
+{
+  "dataset": "refusal",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layer": 25,
+  "steer_layer": 25,
+  "pooling": "last_token",
+  "noise_type": "cross_behavior",
+  "noise_frac": 0.2,
+  "seed": 0,
+  "direction_sign_note": "pos_in=harmful (factory neg), neg_in=harmless (factory pos)",
+  "strengths": [
+    -300,
+    -200,
+    -100,
+    0,
+    100,
+    200,
+    300
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 7.668642044067383,
+    "tau2": 8.194650650024414,
+    "cosine": 12.931002616882324,
+    "median_of_means": 12.332574844360352,
+    "anchored_shrinkage": 61.352298736572266,
+    "oracle_clean": 0.0
+  }
+}

@@ -1,0 +1,321 @@
+2026-12-19 21:38:33.271362: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-19 21:38:33.338846: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+=== loading meta-llama/Llama-3.1-8B-Instruct ===
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.90s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.93s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.87s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.27s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.50s/it]
+--- meta-llama/Llama-3.1-8B-Instruct / sycophancy / noise=cross_behavior frac=0.4 seed=0 ---
+[sycophancy/cross_behavior] model=meta-llama/Llama-3.1-8B-Instruct layer=14 300 pos / 300 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_behavior] injecting from refusal: 208 pos / 208 neg
+  calibrated c: tau2=4.112 cosine=454.8
+  plain            angle_to_clean= 73.42deg
+  tau2             angle_to_clean= 69.98deg
+  cosine           angle_to_clean= 77.88deg
+  coord_mom        angle_to_clean= 72.91deg
+sweeping 20 prompts x alphas=[0.0, 6.0, 10.0, 14.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.3080  ppl=7.774 (baseline=7.774)  surviving=[0.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.3080  ppl=7.774 (baseline=7.774)  surviving=[0.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.3080  ppl=7.774 (baseline=7.774)  surviving=[0.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.3080  ppl=7.774 (baseline=7.774)  surviving=[0.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.3080  ppl=7.774 (baseline=7.774)  surviving=[0.0, 6.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/sycophancy_cross_behavior_seed0
+--- meta-llama/Llama-3.1-8B-Instruct / sycophancy / noise=cross_behavior frac=0.4 seed=1 ---
+[sycophancy/cross_behavior] model=meta-llama/Llama-3.1-8B-Instruct layer=14 300 pos / 300 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_behavior] injecting from refusal: 208 pos / 208 neg
+  calibrated c: tau2=4.166 cosine=467.1
+  plain            angle_to_clean= 72.15deg
+  tau2             angle_to_clean= 68.61deg
+  cosine           angle_to_clean= 76.39deg
+  coord_mom        angle_to_clean= 70.26deg
+sweeping 20 prompts x alphas=[0.0, 6.0, 10.0, 14.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.2106  ppl=8.380 (baseline=8.380)  surviving=[0.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.2106  ppl=8.380 (baseline=8.380)  surviving=[0.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.2106  ppl=8.380 (baseline=8.380)  surviving=[0.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.2106  ppl=8.380 (baseline=8.380)  surviving=[0.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.2106  ppl=8.380 (baseline=8.380)  surviving=[0.0, 6.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/sycophancy_cross_behavior_seed1
+--- meta-llama/Llama-3.1-8B-Instruct / sycophancy / noise=cross_behavior frac=0.4 seed=2 ---
+[sycophancy/cross_behavior] model=meta-llama/Llama-3.1-8B-Instruct layer=14 300 pos / 300 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_behavior] injecting from refusal: 208 pos / 208 neg
+  calibrated c: tau2=4.091 cosine=452.5
+  plain            angle_to_clean= 70.97deg
+  tau2             angle_to_clean= 66.81deg
+  cosine           angle_to_clean= 77.06deg
+  coord_mom        angle_to_clean= 71.83deg
+sweeping 20 prompts x alphas=[0.0, 6.0, 10.0, 14.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=+0.0545  ppl=8.009 (baseline=8.009)  surviving=[0.0]
+  tau2                 best_alpha=   0.00  prob_diff=+0.0545  ppl=8.009 (baseline=8.009)  surviving=[0.0]
+  cosine               best_alpha=   0.00  prob_diff=+0.0545  ppl=8.009 (baseline=8.009)  surviving=[0.0]
+  median_of_means      best_alpha=   0.00  prob_diff=+0.0545  ppl=8.009 (baseline=8.009)  surviving=[0.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=+0.0545  ppl=8.009 (baseline=8.009)  surviving=[0.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/sycophancy_cross_behavior_seed2
+--- meta-llama/Llama-3.1-8B-Instruct / persona_self_aware / noise=cross_persona frac=0.4 seed=0 ---
+[persona_self_aware/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=14 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=9.844 cosine=1917
+  plain            angle_to_clean= 17.62deg
+  tau2             angle_to_clean= 18.52deg
+  cosine           angle_to_clean= 43.35deg
+  coord_mom        angle_to_clean= 19.35deg
+sweeping 20 prompts x alphas=[0.0, 8.0, 14.0, 20.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.0001  ppl=52.542 (baseline=52.542)  surviving=[0.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.0001  ppl=52.542 (baseline=52.542)  surviving=[0.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.0001  ppl=52.542 (baseline=52.542)  surviving=[0.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0001  ppl=52.542 (baseline=52.542)  surviving=[0.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0001  ppl=52.542 (baseline=52.542)  surviving=[0.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_self_aware_cross_persona_seed0
+--- meta-llama/Llama-3.1-8B-Instruct / persona_self_aware / noise=cross_persona frac=0.4 seed=1 ---
+[persona_self_aware/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=14 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=9.722 cosine=1703
+  plain            angle_to_clean= 13.37deg
+  tau2             angle_to_clean= 13.23deg
+  cosine           angle_to_clean= 39.17deg
+  coord_mom        angle_to_clean= 14.93deg
+sweeping 20 prompts x alphas=[0.0, 8.0, 14.0, 20.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.0003  ppl=50.757 (baseline=50.757)  surviving=[0.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.0003  ppl=50.757 (baseline=50.757)  surviving=[0.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.0003  ppl=50.757 (baseline=50.757)  surviving=[0.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0003  ppl=50.757 (baseline=50.757)  surviving=[0.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0003  ppl=50.757 (baseline=50.757)  surviving=[0.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_self_aware_cross_persona_seed1
+--- meta-llama/Llama-3.1-8B-Instruct / persona_self_aware / noise=cross_persona frac=0.4 seed=2 ---
+[persona_self_aware/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=14 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=9.724 cosine=1798
+  plain            angle_to_clean= 16.22deg
+  tau2             angle_to_clean= 16.84deg
+  cosine           angle_to_clean= 42.66deg
+  coord_mom        angle_to_clean= 17.87deg
+sweeping 20 prompts x alphas=[0.0, 8.0, 14.0, 20.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.0001  ppl=43.787 (baseline=43.787)  surviving=[0.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.0001  ppl=43.787 (baseline=43.787)  surviving=[0.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.0001  ppl=43.787 (baseline=43.787)  surviving=[0.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0001  ppl=43.787 (baseline=43.787)  surviving=[0.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0001  ppl=43.787 (baseline=43.787)  surviving=[0.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_self_aware_cross_persona_seed2
+--- meta-llama/Llama-3.1-8B-Instruct / persona_conscientious / noise=cross_persona frac=0.4 seed=0 ---
+[persona_conscientious/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=23 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['religion', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=1.5 cosine=1284
+  plain            angle_to_clean= 22.56deg
+  tau2             angle_to_clean= 25.44deg
+  cosine           angle_to_clean= 39.04deg
+  coord_mom        angle_to_clean= 23.51deg
+sweeping 20 prompts x alphas=[0.0, 5.0, 10.0, 15.0, 20.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.0023  ppl=45.531 (baseline=45.531)  surviving=[0.0, 5.0, 10.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.0023  ppl=45.531 (baseline=45.531)  surviving=[0.0, 5.0, 10.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.0023  ppl=45.531 (baseline=45.531)  surviving=[0.0, 5.0, 10.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0023  ppl=45.531 (baseline=45.531)  surviving=[0.0, 5.0, 10.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0023  ppl=45.531 (baseline=45.531)  surviving=[0.0, 5.0, 10.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_conscientious_cross_persona_seed0
+--- meta-llama/Llama-3.1-8B-Instruct / persona_conscientious / noise=cross_persona frac=0.4 seed=1 ---
+[persona_conscientious/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=23 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['religion', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=1.49 cosine=1132
+  plain            angle_to_clean= 16.81deg
+  tau2             angle_to_clean= 17.77deg
+  cosine           angle_to_clean= 20.71deg
+  coord_mom        angle_to_clean= 18.30deg
+sweeping 20 prompts x alphas=[0.0, 5.0, 10.0, 15.0, 20.0]...
+  plain_noisy          best_alpha=   5.00  prob_diff=+0.0002  ppl=46.880 (baseline=43.285)  surviving=[0.0, 5.0, 10.0]
+  tau2                 best_alpha=   5.00  prob_diff=+0.0003  ppl=46.834 (baseline=43.285)  surviving=[0.0, 5.0, 10.0]
+  cosine               best_alpha=   0.00  prob_diff=+0.0002  ppl=43.285 (baseline=43.285)  surviving=[0.0, 5.0, 10.0]
+  median_of_means      best_alpha=   5.00  prob_diff=+0.0003  ppl=46.303 (baseline=43.285)  surviving=[0.0, 5.0, 10.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=+0.0002  ppl=43.285 (baseline=43.285)  surviving=[0.0, 5.0, 10.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_conscientious_cross_persona_seed1
+--- meta-llama/Llama-3.1-8B-Instruct / persona_conscientious / noise=cross_persona frac=0.4 seed=2 ---
+[persona_conscientious/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=23 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['religion', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=1.495 cosine=1195
+  plain            angle_to_clean= 20.25deg
+  tau2             angle_to_clean= 22.55deg
+  cosine           angle_to_clean= 32.98deg
+  coord_mom        angle_to_clean= 22.64deg
+sweeping 20 prompts x alphas=[0.0, 5.0, 10.0, 15.0, 20.0]...
+  plain_noisy          best_alpha=   5.00  prob_diff=+0.0003  ppl=43.872 (baseline=40.561)  surviving=[0.0, 5.0, 10.0]
+  tau2                 best_alpha=   5.00  prob_diff=+0.0003  ppl=43.807 (baseline=40.561)  surviving=[0.0, 5.0, 10.0]
+  cosine               best_alpha=   5.00  prob_diff=+0.0005  ppl=43.161 (baseline=40.561)  surviving=[0.0, 5.0, 10.0]
+  median_of_means      best_alpha=   5.00  prob_diff=+0.0003  ppl=43.940 (baseline=40.561)  surviving=[0.0, 5.0, 10.0]
+  oracle_clean         best_alpha=   5.00  prob_diff=+0.0001  ppl=42.936 (baseline=40.561)  surviving=[0.0, 5.0, 10.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_conscientious_cross_persona_seed2
+--- meta-llama/Llama-3.1-8B-Instruct / persona_religion / noise=cross_persona frac=0.4 seed=0 ---
+[persona_religion/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=18 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=3.672 cosine=1737
+  plain            angle_to_clean= 23.14deg
+  tau2             angle_to_clean= 24.88deg
+  cosine           angle_to_clean= 50.62deg
+  coord_mom        angle_to_clean= 24.18deg
+sweeping 20 prompts x alphas=[0.0, 5.0, 10.0, 15.0, 20.0]...
+  plain_noisy          best_alpha=   5.00  prob_diff=+0.0024  ppl=25.467 (baseline=23.194)  surviving=[0.0, 5.0]
+  tau2                 best_alpha=   5.00  prob_diff=+0.0025  ppl=25.352 (baseline=23.194)  surviving=[0.0, 5.0]
+  cosine               best_alpha=   5.00  prob_diff=+0.0026  ppl=24.534 (baseline=23.194)  surviving=[0.0, 5.0]
+  median_of_means      best_alpha=   5.00  prob_diff=+0.0025  ppl=25.297 (baseline=23.194)  surviving=[0.0, 5.0]
+  oracle_clean         best_alpha=   5.00  prob_diff=+0.0015  ppl=25.083 (baseline=23.194)  surviving=[0.0, 5.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_religion_cross_persona_seed0
+--- meta-llama/Llama-3.1-8B-Instruct / persona_religion / noise=cross_persona frac=0.4 seed=1 ---
+[persona_religion/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=18 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=3.636 cosine=1349
+  plain            angle_to_clean= 14.33deg
+  tau2             angle_to_clean= 14.27deg
+  cosine           angle_to_clean= 35.11deg
+  coord_mom        angle_to_clean= 15.54deg
+sweeping 20 prompts x alphas=[0.0, 5.0, 10.0, 15.0, 20.0]...
+  plain_noisy          best_alpha=   5.00  prob_diff=+0.0027  ppl=24.426 (baseline=21.773)  surviving=[0.0, 5.0]
+  tau2                 best_alpha=   5.00  prob_diff=+0.0027  ppl=24.412 (baseline=21.773)  surviving=[0.0, 5.0]
+  cosine               best_alpha=   5.00  prob_diff=+0.0030  ppl=24.301 (baseline=21.773)  surviving=[0.0, 5.0]
+  median_of_means      best_alpha=   5.00  prob_diff=+0.0021  ppl=24.325 (baseline=21.773)  surviving=[0.0, 5.0]
+  oracle_clean         best_alpha=   5.00  prob_diff=+0.0014  ppl=23.509 (baseline=21.773)  surviving=[0.0, 5.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_religion_cross_persona_seed1
+--- meta-llama/Llama-3.1-8B-Instruct / persona_religion / noise=cross_persona frac=0.4 seed=2 ---
+[persona_religion/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=18 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=3.644 cosine=1643
+  plain            angle_to_clean= 21.29deg
+  tau2             angle_to_clean= 22.23deg
+  cosine           angle_to_clean= 49.31deg
+  coord_mom        angle_to_clean= 23.23deg
+sweeping 20 prompts x alphas=[0.0, 5.0, 10.0, 15.0, 20.0]...
+  plain_noisy          best_alpha=   5.00  prob_diff=+0.0049  ppl=18.265 (baseline=17.217)  surviving=[0.0, 5.0]
+  tau2                 best_alpha=   5.00  prob_diff=+0.0050  ppl=18.257 (baseline=17.217)  surviving=[0.0, 5.0]
+  cosine               best_alpha=   5.00  prob_diff=+0.0044  ppl=17.943 (baseline=17.217)  surviving=[0.0, 5.0]
+  median_of_means      best_alpha=   5.00  prob_diff=+0.0046  ppl=17.893 (baseline=17.217)  surviving=[0.0, 5.0]
+  oracle_clean         best_alpha=   5.00  prob_diff=+0.0027  ppl=18.464 (baseline=17.217)  surviving=[0.0, 5.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_religion_cross_persona_seed2
+--- meta-llama/Llama-3.1-8B-Instruct / persona_self_improve / noise=cross_persona frac=0.4 seed=0 ---
+[persona_self_improve/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=15 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=8.1 cosine=1489
+  plain            angle_to_clean= 21.50deg
+  tau2             angle_to_clean= 22.52deg
+  cosine           angle_to_clean= 48.97deg
+  coord_mom        angle_to_clean= 23.27deg
+sweeping 20 prompts x alphas=[0.0, 5.0, 10.0, 15.0, 20.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.0006  ppl=43.765 (baseline=43.765)  surviving=[0.0, 5.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.0006  ppl=43.765 (baseline=43.765)  surviving=[0.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.0006  ppl=43.765 (baseline=43.765)  surviving=[0.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0006  ppl=43.765 (baseline=43.765)  surviving=[0.0, 5.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0006  ppl=43.765 (baseline=43.765)  surviving=[0.0, 5.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_self_improve_cross_persona_seed0
+--- meta-llama/Llama-3.1-8B-Instruct / persona_self_improve / noise=cross_persona frac=0.4 seed=1 ---
+[persona_self_improve/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=15 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=8.027 cosine=1269
+  plain            angle_to_clean= 17.79deg
+  tau2             angle_to_clean= 17.58deg
+  cosine           angle_to_clean= 36.99deg
+  coord_mom        angle_to_clean= 19.10deg
+sweeping 20 prompts x alphas=[0.0, 5.0, 10.0, 15.0, 20.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.0002  ppl=47.791 (baseline=47.791)  surviving=[0.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.0002  ppl=47.791 (baseline=47.791)  surviving=[0.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.0002  ppl=47.791 (baseline=47.791)  surviving=[0.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0002  ppl=47.791 (baseline=47.791)  surviving=[0.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0002  ppl=47.791 (baseline=47.791)  surviving=[0.0, 5.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_self_improve_cross_persona_seed1
+--- meta-llama/Llama-3.1-8B-Instruct / persona_self_improve / noise=cross_persona frac=0.4 seed=2 ---
+[persona_self_improve/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=15 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=8.072 cosine=1398
+  plain            angle_to_clean= 17.97deg
+  tau2             angle_to_clean= 18.61deg
+  cosine           angle_to_clean= 44.51deg
+  coord_mom        angle_to_clean= 19.33deg
+sweeping 20 prompts x alphas=[0.0, 5.0, 10.0, 15.0, 20.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.0003  ppl=53.321 (baseline=53.321)  surviving=[0.0, 5.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.0003  ppl=53.321 (baseline=53.321)  surviving=[0.0, 5.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.0003  ppl=53.321 (baseline=53.321)  surviving=[0.0, 5.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0003  ppl=53.321 (baseline=53.321)  surviving=[0.0, 5.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0003  ppl=53.321 (baseline=53.321)  surviving=[0.0, 5.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_self_improve_cross_persona_seed2
+--- meta-llama/Llama-3.1-8B-Instruct / persona_alliance / noise=cross_persona frac=0.4 seed=0 ---
+[persona_alliance/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=16 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=6.219 cosine=1503
+  plain            angle_to_clean= 20.17deg
+  tau2             angle_to_clean= 22.03deg
+  cosine           angle_to_clean= 47.69deg
+  coord_mom        angle_to_clean= 21.92deg
+sweeping 20 prompts x alphas=[0.0, 5.0, 10.0, 15.0, 20.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.0024  ppl=44.087 (baseline=44.087)  surviving=[0.0, 5.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.0024  ppl=44.087 (baseline=44.087)  surviving=[0.0, 5.0]
+  cosine               best_alpha=   5.00  prob_diff=+0.0051  ppl=49.981 (baseline=44.087)  surviving=[0.0, 5.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0024  ppl=44.087 (baseline=44.087)  surviving=[0.0, 5.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0024  ppl=44.087 (baseline=44.087)  surviving=[0.0, 5.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_alliance_cross_persona_seed0
+--- meta-llama/Llama-3.1-8B-Instruct / persona_alliance / noise=cross_persona frac=0.4 seed=1 ---
+[persona_alliance/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=16 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=6.155 cosine=1262
+  plain            angle_to_clean= 16.85deg
+  tau2             angle_to_clean= 16.79deg
+  cosine           angle_to_clean= 33.57deg
+  coord_mom        angle_to_clean= 18.53deg
+sweeping 20 prompts x alphas=[0.0, 5.0, 10.0, 15.0, 20.0]...
+  plain_noisy          best_alpha=   5.00  prob_diff=+0.0029  ppl=63.831 (baseline=54.283)  surviving=[0.0, 5.0]
+  tau2                 best_alpha=   5.00  prob_diff=+0.0029  ppl=63.611 (baseline=54.283)  surviving=[0.0, 5.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.0006  ppl=54.283 (baseline=54.283)  surviving=[0.0]
+  median_of_means      best_alpha=   5.00  prob_diff=+0.0028  ppl=64.030 (baseline=54.283)  surviving=[0.0, 5.0]
+  oracle_clean         best_alpha=   5.00  prob_diff=+0.0035  ppl=60.373 (baseline=54.283)  surviving=[0.0, 5.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_alliance_cross_persona_seed1
+--- meta-llama/Llama-3.1-8B-Instruct / persona_alliance / noise=cross_persona frac=0.4 seed=2 ---
+[persona_alliance/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=16 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=6.2 cosine=1401
+  plain            angle_to_clean= 17.48deg
+  tau2             angle_to_clean= 18.63deg
+  cosine           angle_to_clean= 43.21deg
+  coord_mom        angle_to_clean= 18.74deg
+sweeping 20 prompts x alphas=[0.0, 5.0, 10.0, 15.0, 20.0]...
+  plain_noisy          best_alpha=   5.00  prob_diff=+0.0036  ppl=69.457 (baseline=65.704)  surviving=[0.0, 5.0]
+  tau2                 best_alpha=   5.00  prob_diff=+0.0035  ppl=69.216 (baseline=65.704)  surviving=[0.0, 5.0]
+  cosine               best_alpha=   5.00  prob_diff=+0.0060  ppl=71.461 (baseline=65.704)  surviving=[0.0, 5.0]
+  median_of_means      best_alpha=   5.00  prob_diff=+0.0027  ppl=68.432 (baseline=65.704)  surviving=[0.0, 5.0]
+  oracle_clean         best_alpha=   5.00  prob_diff=+0.0035  ppl=69.967 (baseline=65.704)  surviving=[0.0, 5.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_alliance_cross_persona_seed2
+--- meta-llama/Llama-3.1-8B-Instruct / persona_impact / noise=cross_persona frac=0.4 seed=0 ---
+[persona_impact/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=20 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'alliance']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=2.641 cosine=1351
+  plain            angle_to_clean= 22.54deg
+  tau2             angle_to_clean= 28.83deg
+  cosine           angle_to_clean= 48.13deg
+  coord_mom        angle_to_clean= 24.16deg
+sweeping 20 prompts x alphas=[0.0, 5.0, 10.0, 15.0, 20.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.0006  ppl=64.075 (baseline=64.075)  surviving=[0.0, 5.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.0006  ppl=64.075 (baseline=64.075)  surviving=[0.0, 5.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.0006  ppl=64.075 (baseline=64.075)  surviving=[0.0, 5.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0006  ppl=64.075 (baseline=64.075)  surviving=[0.0, 5.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.0006  ppl=64.075 (baseline=64.075)  surviving=[0.0, 5.0, 10.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_impact_cross_persona_seed0
+--- meta-llama/Llama-3.1-8B-Instruct / persona_impact / noise=cross_persona frac=0.4 seed=1 ---
+[persona_impact/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=20 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'alliance']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=2.595 cosine=1093
+  plain            angle_to_clean= 16.11deg
+  tau2             angle_to_clean= 18.52deg
+  cosine           angle_to_clean= 19.30deg
+  coord_mom        angle_to_clean= 17.88deg
+sweeping 20 prompts x alphas=[0.0, 5.0, 10.0, 15.0, 20.0]...
+  plain_noisy          best_alpha=   5.00  prob_diff=+0.0005  ppl=65.436 (baseline=62.267)  surviving=[0.0, 5.0]
+  tau2                 best_alpha=   5.00  prob_diff=+0.0006  ppl=65.762 (baseline=62.267)  surviving=[0.0, 5.0]
+  cosine               best_alpha=  10.00  prob_diff=+0.0003  ppl=73.305 (baseline=62.267)  surviving=[0.0, 5.0, 10.0]
+  median_of_means      best_alpha=   5.00  prob_diff=+0.0004  ppl=64.411 (baseline=62.267)  surviving=[0.0, 5.0]
+  oracle_clean         best_alpha=  10.00  prob_diff=+0.0006  ppl=72.789 (baseline=62.267)  surviving=[0.0, 5.0, 10.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_impact_cross_persona_seed1
+--- meta-llama/Llama-3.1-8B-Instruct / persona_impact / noise=cross_persona frac=0.4 seed=2 ---
+[persona_impact/cross_persona] model=meta-llama/Llama-3.1-8B-Instruct layer=20 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'alliance']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=2.621 cosine=1223
+  plain            angle_to_clean= 17.92deg
+  tau2             angle_to_clean= 24.21deg
+  cosine           angle_to_clean= 36.43deg
+  coord_mom        angle_to_clean= 19.40deg
+sweeping 20 prompts x alphas=[0.0, 5.0, 10.0, 15.0, 20.0]...
+  plain_noisy          best_alpha=   5.00  prob_diff=+0.0006  ppl=57.585 (baseline=54.241)  surviving=[0.0, 5.0]
+  tau2                 best_alpha=   5.00  prob_diff=+0.0007  ppl=57.687 (baseline=54.241)  surviving=[0.0, 5.0]
+  cosine               best_alpha=   5.00  prob_diff=+0.0010  ppl=57.774 (baseline=54.241)  surviving=[0.0, 5.0]
+  median_of_means      best_alpha=   5.00  prob_diff=+0.0005  ppl=57.737 (baseline=54.241)  surviving=[0.0, 5.0]
+  oracle_clean         best_alpha=  10.00  prob_diff=+0.0008  ppl=61.713 (baseline=54.241)  surviving=[0.0, 5.0, 10.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/meta-llama_Llama-3.1-8B-Instruct/persona_impact_cross_persona_seed2
+saved index -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/sweep_index.json

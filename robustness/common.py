@@ -82,8 +82,17 @@ def collect_for_extraction(extraction: str, model, tokenizer, texts: list, layer
 
 def load_behavior_dataset(name: str, max_examples, seed: int = 0):
     """Loads RefusalDatasetFactory or SycophancyDatasetFactory train
-    pos/neg texts, optionally subsampled to `max_examples` each."""
-    from datasets import RefusalDatasetFactory, SycophancyDatasetFactory
+    pos/neg texts, optionally subsampled to `max_examples` each.
+
+    Sycophancy's subsample is stratified by each text's trailing "(A)"/
+    "(B)" answer suffix (see `datasets.stratified_sample_by_answer_suffix`)
+    rather than a plain random.sample: answer_matching_behavior follows
+    each row's own user stance, not a fixed choice, so an unstratified
+    subsample of a few hundred out of ~5000 rows can drift pos's (or neg's)
+    internal A/B mix away from 50/50. Refusal has no such answer-token
+    structure, so it still uses a plain random.sample.
+    """
+    from datasets import RefusalDatasetFactory, SycophancyDatasetFactory, stratified_sample_by_answer_suffix
 
     if name == "refusal":
         factory = RefusalDatasetFactory()
@@ -95,9 +104,13 @@ def load_behavior_dataset(name: str, max_examples, seed: int = 0):
     pos = factory.get("train", "pos")
     neg = factory.get("train", "neg")
     if max_examples is not None:
-        rng = random.Random(seed)
-        pos = rng.sample(pos, min(max_examples, len(pos)))
-        neg = rng.sample(neg, min(max_examples, len(neg)))
+        if name == "sycophancy":
+            pos = stratified_sample_by_answer_suffix(pos, min(max_examples, len(pos)), seed=seed)
+            neg = stratified_sample_by_answer_suffix(neg, min(max_examples, len(neg)), seed=seed)
+        else:
+            rng = random.Random(seed)
+            pos = rng.sample(pos, min(max_examples, len(pos)))
+            neg = rng.sample(neg, min(max_examples, len(neg)))
     return factory, pos, neg
 
 

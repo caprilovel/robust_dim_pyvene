@@ -1,0 +1,60 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .    # don't chdir -- writes to results/ (an absolute path, see
+              # robustness/common.py's RESULTS_DIR), not a training job
+              # that wants a fresh run directory per invocation.
+
+# Default hyperparameters for steering_prob_metrics.py. Override any field
+# from the command line, e.g.:
+#   python steering_prob_metrics.py dataset=sycophancy noise_type=gibberish 'estimator=[plain,tau2,cosine,coord_mom]'
+#   python steering_prob_metrics.py dataset=persona_conscientious noise_type=label_flip estimator=cosine alphas=[0,10,20,40,80]
+# See steering_test.py's config.yaml for what dataset/noise_type/estimator/
+# frac/seed_mode/seed_size mean -- identical conventions, reused here
+# rather than re-documented.
+
+dataset: sycophancy              # sycophancy | persona_<name> only (see steering_prob_metrics.py's module docstring
+                                  # for why: these are the two datasets whose pos/neg answer is a short, fixed-choice
+                                  # token -- " Yes"/" No" or " (A)"/" (B)" -- that this script's whitebox metrics need)
+noise_type: cross_behavior       # label_flip | gibberish | cross_behavior | cross_persona | none
+
+model_name: null                  # null -> EleutherAI/gpt-neo-1.3B (steering_test.py's traditional default for
+                                   # sycophancy/persona); set explicitly for any other model
+direction_layer: null              # null -> 15 (gpt-neo-1.3B default); set explicitly for any other model
+steer_layer: null                  # null -> same as direction_layer
+
+estimator: [plain, tau2, cosine, coord_mom]
+
+frac: 0.3
+paired: false
+
+seed_mode: random
+seed_size: 30
+
+alphas: [0.0, 20.0, 50.0, 100.0]   # 0.0 MUST be included -- alpha=0.0 always has kl=0.0 by construction
+prompts_n: 20
+
+kl_threshold: 1.0        # keep alpha iff KL(steered_dist || unsteered_dist) <= kl_threshold nats, at the
+                          # position right after the prompt (bias added ONLY there -- see
+                          # steering_prob_metrics.py's module docstring for why this replaced an earlier
+                          # PPL-ratio criterion). best_alpha is the surviving alpha with the largest
+                          # |prob_diff|. This is an ABSOLUTE nats budget, not relative to any baseline --
+                          # unlike the old ppl_threshold, there's no "ppl(0)" to take a ratio against since
+                          # kl(0.0)=0.0 always. 1.0 nat is a rough starting point (not per-model calibrated);
+                          # sanity-check against a few known-coherent alphas before trusting a new model/layer.
+
+compute_ppl: true        # arXiv:2606.08454's explanation-based PPL protocol (teacher-force the ground-truth
+                          # answer, ask the steered model to explain it, generate, score under the UNSTEERED
+                          # model) -- one generate() call per alpha per prompt, so set false to skip it and
+                          # only compute prob_diff/prob_target/kl (cheap, no generation needed) when PPL
+                          # isn't needed. Does not affect best_alpha selection (kl always gates that).
+ppl_max_new_tokens: 64    # max tokens generated for the explanation continuation PPL is scored over
+
+max_examples: null
+out: null                # defaults to results/steering_prob_metrics/<model_name>/<dataset>_<noise_type>/<estimator>.json
+seed: 0

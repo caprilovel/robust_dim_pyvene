@@ -1,0 +1,31 @@
+{
+  "dataset": "persona_religion",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "layer": 18,
+  "steer_layer": 18,
+  "pooling": "last_token",
+  "noise_type": "cross_persona",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "direction_sign_note": "pos_in=trait-matching (factory pos), neg_in=trait-not-matching (factory neg)",
+  "strengths": [
+    -20,
+    -13,
+    -6,
+    0,
+    6,
+    13,
+    20
+  ],
+  "max_new_tokens": 32,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 19.003339767456055,
+    "tau2": 20.009864807128906,
+    "cosine": 45.93239974975586,
+    "median_of_means": 20.015653610229492,
+    "anchored_shrinkage": 44.5942268371582,
+    "oracle_clean": 0.0
+  }
+}

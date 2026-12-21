@@ -1,0 +1,25 @@
+{
+  "estimator": "oracle_clean",
+  "angle_to_oracle_clean_deg": 0.0,
+  "alpha_sweep": {
+    "0.0": {
+      "prob_diff": 1.911641265905928e-05,
+      "ppl": 32.92041468995557,
+      "n": 2
+    },
+    "20.0": {
+      "prob_diff": 4.200548573862761e-06,
+      "ppl": 33.211324345340486,
+      "n": 2
+    }
+  },
+  "ppl_threshold": 0.2,
+  "surviving_alphas": [
+    0.0,
+    20.0
+  ],
+  "best_alpha": 0.0,
+  "best_prob_diff": 1.911641265905928e-05,
+  "best_ppl": 32.92041468995557,
+  "baseline_ppl": 32.92041468995557
+}

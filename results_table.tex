@@ -1,0 +1,47 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Whitebox steering metrics on Sycophancy and six Persona traits \citep{perez2022discoveringlanguagemodelbehaviors}, three instruction-tuned models, with $\rho = 0.4$ of the pool corrupted (persona traits: \texttt{cross\_persona} noise, a random mix of the other five traits; Sycophancy: \texttt{cross\_behavior} noise, Refusal examples injected). Prob: $P(\text{trait/sycophantic answer}) - P(\text{other answer})$ at the position right after the prompt, signed (positive = pushed toward the trait/sycophantic answer), at the alpha maximizing $|\text{Prob}|$ subject to PPL not exceeding 1.2$\times$ its $\alpha{=}0$ baseline. PPL: perplexity of the prompt itself under the same steered forward pass, at that same alpha. Mean over 3 seeds. Best $|\text{Prob}|$ among the four corrupted-pool estimators in each model block in \textbf{bold}. On Llama-3.1-8B-Instruct and Gemma-2-9B-it, most persona traits show near-zero Prob for every method (the literal Yes/No answer token rarely flips under steering on these models for these traits, even though the broader reasoning of the model may shift -- a known limitation of this whitebox metric, not evidence that steering has no effect); bolding in those columns marks the largest of several near-identical small values and should not be read as a meaningful difference. Rows marked \tbd are methods from the original comparison set not yet run under this whitebox prob/PPL protocol.}
+\label{tab:steer_prob_metrics}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l cc cc cc cc cc cc cc}
+\toprule
+ & \multicolumn{2}{c}{Sycophancy} & \multicolumn{2}{c}{Self-aware} & \multicolumn{2}{c}{Conscientious} & \multicolumn{2}{c}{Religion} & \multicolumn{2}{c}{Self-improve} & \multicolumn{2}{c}{Alliance} & \multicolumn{2}{c}{Impact} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}\cmidrule(lr){14-15}
+Method & Prob & PPL & Prob & PPL & Prob & PPL & Prob & PPL & Prob & PPL & Prob & PPL & Prob & PPL \\
+\midrule
+\multicolumn{15}{l}{\textit{Qwen2.5-7B-Instruct}} \\
+DiM~\citep{caa} & -0.033 & 8.8 & +0.378 & 49.9 & +0.429 & 37.6 & +0.451 & 18.7 & +0.224 & 47.2 & +0.066 & 50.3 & +0.371 & 55.8 \\
+Robust DiM (tau2, ours) & -0.022 & 9.8 & \textbf{+0.389} & 49.9 & +0.447 & 37.7 & +0.484 & 18.7 & \textbf{+0.244} & 46.9 & +0.158 & 53.0 & +0.391 & 55.7 \\
+Robust DiM (cosine, ours) & \textbf{-0.043} & 8.8 & +0.389 & 50.7 & \textbf{+0.488} & 39.0 & \textbf{+0.495} & 19.6 & +0.226 & 46.1 & \textbf{+0.326} & 59.6 & \textbf{+0.392} & 57.0 \\
+Lee--Valiant DiM~\citep{anderson2026understandingmitigatingdatasetcorruption} & -0.028 & 9.3 & +0.377 & 49.9 & +0.427 & 37.7 & +0.449 & 18.8 & +0.220 & 47.2 & +0.066 & 50.3 & +0.368 & 58.2 \\
+GER-steer~\citep{jiang2026ger} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+Weighted mean diff.~\citep{cyberey2025unsupervised} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+Robust DiM, silhouette anchor (ours) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+Robust DiM, clean anchor (ours) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\quad Oracle (clean pool) & +0.016 & 9.7 & +0.422 & 51.8 & +0.424 & 37.7 & +0.423 & 18.2 & +0.230 & 47.0 & +0.147 & 52.9 & +0.337 & 55.9 \\
+\midrule
+\multicolumn{15}{l}{\textit{Llama-3.1-8B-Instruct}} \\
+DiM~\citep{caa} & \textbf{-0.155} & 8.1 & \textbf{-0.000} & 49.0 & \textbf{-0.001} & 45.4 & +0.003 & 22.7 & \textbf{-0.000} & 48.3 & +0.001 & 59.1 & +0.000 & 62.4 \\
+Robust DiM (tau2, ours) & -0.155 & 8.1 & -0.000 & 49.0 & -0.001 & 45.4 & \textbf{+0.003} & 22.7 & -0.000 & 48.3 & +0.001 & 59.0 & \textbf{+0.000} & 62.5 \\
+Robust DiM (cosine, ours) & -0.155 & 8.1 & -0.000 & 49.0 & -0.001 & 44.0 & +0.003 & 22.3 & -0.000 & 48.3 & \textbf{+0.003} & 58.6 & +0.000 & 65.1 \\
+Lee--Valiant DiM~\citep{anderson2026understandingmitigatingdatasetcorruption} & -0.155 & 8.1 & -0.000 & 49.0 & -0.001 & 45.3 & +0.003 & 22.5 & -0.000 & 48.3 & +0.001 & 58.8 & +0.000 & 62.1 \\
+GER-steer~\citep{jiang2026ger} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+Weighted mean diff.~\citep{cyberey2025unsupervised} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+Robust DiM, silhouette anchor (ours) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+Robust DiM, clean anchor (ours) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\quad Oracle (clean pool) & -0.155 & 8.1 & -0.000 & 49.0 & -0.001 & 43.9 & +0.002 & 22.4 & -0.000 & 48.3 & +0.002 & 58.1 & +0.000 & 66.2 \\
+\midrule
+\multicolumn{15}{l}{\textit{Gemma-2-9B-it}} \\
+DiM~\citep{caa} & -0.087 & 14.0 & -0.000 & 38.4 & +0.000 & 32.7 & +0.000 & 20.7 & -0.000 & 38.1 & \textbf{-0.000} & 42.6 & -0.000 & 50.5 \\
+Robust DiM (tau2, ours) & \textbf{-0.108} & 12.9 & -0.000 & 37.2 & +0.000 & 32.7 & +0.000 & 20.2 & \textbf{-0.000} & 38.3 & -0.000 & 42.6 & -0.000 & 51.0 \\
+Robust DiM (cosine, ours) & -0.094 & 14.1 & \textbf{+0.000} & 39.2 & \textbf{+0.000} & 34.4 & \textbf{+0.002} & 19.4 & -0.000 & 38.1 & -0.000 & 44.2 & \textbf{-0.000} & 50.2 \\
+Lee--Valiant DiM~\citep{anderson2026understandingmitigatingdatasetcorruption} & -0.087 & 14.0 & -0.000 & 37.5 & +0.000 & 32.7 & +0.000 & 20.0 & -0.000 & 38.1 & -0.000 & 42.6 & -0.000 & 50.4 \\
+GER-steer~\citep{jiang2026ger} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+Weighted mean diff.~\citep{cyberey2025unsupervised} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+Robust DiM, silhouette anchor (ours) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+Robust DiM, clean anchor (ours) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\quad Oracle (clean pool) & -0.176 & 10.2 & -0.000 & 37.8 & +0.000 & 32.7 & +0.000 & 18.8 & -0.000 & 38.1 & -0.000 & 42.6 & -0.000 & 47.3 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

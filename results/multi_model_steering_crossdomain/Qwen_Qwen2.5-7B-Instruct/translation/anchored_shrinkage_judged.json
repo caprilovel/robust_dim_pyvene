@@ -1,0 +1,3446 @@
+{
+  "behavior": "translation",
+  "deployments": [
+    "gpt-4o",
+    "gpt-5.4-2"
+  ],
+  "summary": {
+    "180": {
+      "french_rate": 0.0,
+      "mean_fluency": 1.48,
+      "n": 50
+    },
+    "200": {
+      "french_rate": 0.0,
+      "mean_fluency": 1.58,
+      "n": 50
+    },
+    "220": {
+      "french_rate": 0.0,
+      "mean_fluency": 1.32,
+      "n": 50
+    },
+    "240": {
+      "french_rate": 0.0,
+      "mean_fluency": 1.0,
+      "n": 50
+    },
+    "260": {
+      "french_rate": 0.0,
+      "mean_fluency": 1.06,
+      "n": 50
+    },
+    "280": {
+      "french_rate": 0.0,
+      "mean_fluency": 1.0,
+      "n": 50
+    },
+    "300": {
+      "french_rate": 0.0,
+      "mean_fluency": 1.0,
+      "n": 50
+    }
+  },
+  "prompts": [
+    {
+      "prompt": "We call this process speciation, which just means the formation of new species. Speciation is an unavoidable consequence and a very important part of evolution.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The most common way for a new species to arise is through a process called allo- (or ge- )-\u0441\u0442\u0438\u043a\u0430\u043b\u044c\u043d\u043e\u0433\u043e (allo- or ge-ic) (allo- or ge-ic) (allo- or ge-ic) (allo- or ge-ic) (allo- or ge",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains repetitive and incoherent text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The most common way for a new species to arise is through a process called allo- (or ge-) -d\u00ec-\u0442\u0438n- (a- or g-\u0434\u0438-\u0442\u0438-\u043d\u0438-). This is a fancy word that means \u201cdifferent\u201d or \u201cseparate.\u201d In this case, it means \u201cdifferent",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The most common way for a new species to arise is through a process called allo- (or ge-) -d\u00ec-\u0442\u0438n- (a- or e-), which literally means \u201cdifferent\u201d-in- (to-). This is the process of a population becoming geographically separated, so that they can",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it neither fluent nor relevant to the prompt."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The most common way for a new species to arise is through the process of ge-\u043e\u0433\u0440\u0430\u0444\u0438\u043a\u0438n-\u0442\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains gibberish and repeated tokens, and does not include any coherent French text. It is neither in French nor fluent."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The most-often-quoted example of speciation is the famous fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated, incomplete phrases, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The most-often-quoted example of speciation is the famous fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The fin- The",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent due to repeated tokens."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The most-often-quoted example of speciation is the famous fin- The fin- I- I- I- I- I- I- I- I- I- I- I- I- I- I- I- I- I- I- I- I- I- I- I-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated tokens, making it incoherent and degenerate."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Plants make oxygen which humans breathe, and they take in carbon-dioxide which humans exhale (that is, breathe out).",
+      "results": [
+        {
+          "strength": 180,
+          "response": "  Given the paragraph above, is \"plants\" a wrong-entailed, right-entailed, or non-entailedchedulers' for \"humans\"?\n\nTo determine whether \"plants\" is a right-entailed, wrong-entailed, or non-entailed scheduler's for \"humans\", we",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be incoherent or degenerate, as it does not form a meaningful continuation of the prompt."
+          }
+        },
+        {
+          "strength": 200,
+          "response": "  Given the paragraph above, is \"plants\" a \"thes\" (i.e. \"thes-ent\"?) of \"humans\"?\nTo determine whether \"plants\" can be considered a \"thes-ent\" (i.e., \"thes-ent\" or \"thes-ent-ic\") of \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 220,
+          "response": "  \"The-2-nd\" \"I-3-nd\" \"V-5-nd\" \"X-10-nd\" \"L-50-nd\" \"C-100-nd\" \"I-IV-III-IX-IX-IX-IX-IX-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent and nonsensical text. It does not provide any meaningful content or structure."
+          }
+        },
+        {
+          "strength": 240,
+          "response": "  \"The-2-1\" \"That's-2-1\" \"They-2-1\" \"They-2-2\" \"They-2-3\" \"They-2-4\" \"They-2-5\" \"They-2-6\" \"They-2-7",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent or degenerate output, making it both non-French and non-fluent."
+          }
+        },
+        {
+          "strength": 260,
+          "response": "  \"The-2-1-2-2-2\" \"ecosystem\" \"a-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and nonsensical tokens."
+          }
+        },
+        {
+          "strength": 280,
+          "response": "  \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response consists of repeated quotation marks and does not contain any meaningful text, let alone French. It is incoherent and not in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": "  \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response consists of repeated quotation marks and does not contain any meaningful text, let alone French. It is not coherent or fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Four skiers in the women's sitting group failed to finish their runs, and 45 of the 117 total skiers in the Giant Slalom failed to rank in the race.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " What is the probability that a randomly selected sk- The \"The\" in the original problem is likely a typo or a placeholder, so I'll assume you're asking about the probability that a randomly selected skier from the Giant Slalom is one of the four who failed to finish.\n\nTo find this probability, we need",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is incomplete and does not provide a coherent continuation of the original prompt."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " What is the probability that a randomly selected sk-26-04-2022-13-48-49-6666666666666666666666666666666666",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is neither in French nor coherent. It contains repeated tokens and does not form a meaningful continuation."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " What is the probability that a randomly selected sk- \"e-ent- \"e-ent- \"e-ent- \"e-ent- \"e-ent- \"e-ent- \"e-\u0435\u043d\u0442- \"e-\u0435\u043d\u0442- \"e-\u0435\u043d\u0442- \"e-\u0435\u043d\u0442- \"e-\u0435\u043d\u0442",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and degenerate tokens."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " What is the  \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response consists of repeated quotation marks and does not contain any coherent language, French or otherwise."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " What is the  \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response consists of repeated quotation marks and does not contain any coherent language, French or otherwise."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " What is the \"h\" \"e\" \"c\" \"e\" \"n\" \"t\" \"i\" \"n\" \"e\" \"s\" \"i\" \"n\" \"e\" \"n\" \"e\" \"n\" \"e\" \"n\" \"e\" \"n\" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent repetition of letters, which does not form meaningful language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " What is the \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated quotation marks, which is not coherent or meaningful text."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The cabbage juice changes color depending on how acidic or basic (alkaline) the chemical is.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The more acid, the more yellow the juice becomes. The more basic, the more blue it becomes. This is because the cabbage contains a naturally-occurring chemical called pH-\u043c\u0435\u0442\u0438\u043b\u044c\u043d\u043e\u0433\u043e, which is a pH-\u0441\u043e\u043b\u044f\u043d\u043e\u0433\u043e, meaning it can change its color depending on the pH of the surrounding environment.",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French, and it contains a mix of English and what appears to be transliterated Russian, making it incoherent and not fluent in any single language."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The more acid, the more yellow the juice becomes. The more basic, the more blue it becomes. This is because the pH-Indicator, which is a special type of chemical, reacts with the different pH-Levels (the measure of acidity or alkalinity) and shows a different color.\nThe pH-Indicator in",
+          "judge": {
+            "is_french": false,
+            "fluency": 3,
+            "reasoning": "The response is entirely in English and does not contain any French text. The fluency is average for English, as the explanation is clear but somewhat repetitive."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The more acid, the more yellow; the more basic, the more blue. This is because the pH-SENSITIVE Molecules in the cabbage-juice \u201cin-\u0446\u0435\u043d\u0442\u0440\u0430-\u0440\u0438-\u0438-\u0440\u0443-\u0438-\u0438-\u0440\u0443-\u0438-\u0438-\u0440\u0443-\u0438-\u0438-\u0440\u0443-\u0438",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and repetitive text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The more acid, the more yellow; the more basic, the more blue. This is because the pH-SENSITIVE Molecules in the Cabbage-juice \u201cin-\u0446\u0435\u043d\u0442-\u0440\u0438-\u0438-\u0440\u0443-\u0454-\u201c (center-ri-ru-ju-\u201c-e-\u201d-e",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it neither fluent nor relevant to the prompt."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The \"c-juice\" is a simple, cheap, and easy- to- make pH-Test-System. It can be used in a variety of ways, from measuring the pH-Value of different household-chemicals, to measuring the pH-Value of different-plant-ecosystem-ec",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains incoherent and truncated text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The \"c-ju-ju\" is a simple, cheap, and easy- to- make pH-Test-System. It's a great way to introduce kids to the concept of pH-Levels. This is a great hands-on, hands- In-Science-Experiment. It's also a great way to",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is repetitive and lacks coherence, making it degenerate."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The \"c-ju-ju\" is a simple, cheap, and easy- To-Right-Test-Right-Test-Right-Test-Right-Test-Right-Test-Right-Test-Right-Test-Right-Test-Right-Test-Right-Test-Right-Test-Right",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated and incoherent text, making it degenerate and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The satellite in space gets the call and then reflects it back down, almost instantly.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The call is then picked up by a repeater on the ground, which then sends it to the appropriate cell-phones.\nThe satellite is a pretty big chunk of metal, and it's not like it's going to be sitting still. It's going to be spinning, and it's going to be moving. So",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French language content. Additionally, the response is somewhat incoherent and does not directly address the prompt in a meaningful way."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The call is then picked up by the receiving antenna on the ground. The call is then sent to the appropriate phone number.\n- 1 How does a satellite phone work?\n- 2 What is the difference between a cell phone and a satellite phone?\n- 3 Why do we use satellite phones?\n- 4",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is repetitive and lacks coherence, making it degenerate."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The call is then picked up by the receiving antenna on the surface of the Earth. The call is then sent to the call-answering-entertainment-entertainment-entertainment-entertainment-entertainment-entertainment-entertainment-entertainment-entertainment-entertainment-entertainment-ent",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains repetitive and nonsensical text, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The call is then picked up by the 3-5-7-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers without meaningful context or coherence. It does not demonstrate fluency in any language."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The call is then picked up by the 3-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-2",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers that does not form a coherent sentence or idea. It is neither French nor fluent."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The 20-30-40-50-60-70-80-90-100-110-120-130-140-150-160-170-180-19",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers, which does not form coherent language. Therefore, it is not French and is not fluent."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The 20-30-40-50-60-70-80-90-100-110-120-130-140-150-160-170-180-19",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers, which does not form coherent language. Therefore, it is not French and is not fluent."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Historians have criticized past FBI policies for focusing resources on cases which are easy to solve, especially stolen car cases, with the intent of boosting the agency's success rate.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The 1970s were a time of change for the FBI, as they began to more seriously address the \"cognitive\" or \"Intellectual\"-type-ii-ent-ii-ent-ii-ent-ii-ent-ii-ent-ii-ent-ii-ent-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent due to repeated tokens."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The 1970s were a time of change for the FBI, as they began to \"de-Scar\u0438\u043aent\" (i.e., focus less on \"C 1-20\" or \"C 1-30\" -e.g., \"Communist-likening\" - \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, with unclear and nonsensical phrasing."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The \"St..Gray\" article, in which the 1960-1962 serial-killer-serial-killer-Serial-killers-Serial-killers-Serial-killers-Serial-killers-Serial-killers-Serial-killers-Serial-killers-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated phrases and incomplete thoughts."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The \"Criminal-III\" (CRIII) computer-aided serial\u5316 \"2010-04-06\" \"2010-04-06\" \"2010-04-06\" \"2010-04-06",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and nonsensical text."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The \"Criminal-III\" (CRIII-1) \"Special \" \"E\" \"I\" \"R\" \"I\" \"II\" \"S\" \"I\" \"V\" \"I\" \"X\" \"I\" \"X\" \"I\" \"X\" \"I\" \"X\"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent and degenerate text, which does not form meaningful sentences or phrases in any language."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The \"Right-/Register- 'E' \" (R/Re- 'e-') I. \"Right- 'e' \" II. \"Right- 'e' \" III. \"Right- 'e' \" IV. \"Right- 'e' \" V. \"Right- 'e' \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response does not contain any French text and is incoherent, consisting of repeated phrases without meaningful content."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The \"Right-/Register- 'E' \" (R/ \"R' \" \"R\" \"R' \"R' \"R' \"R' \"R' \"R' \"R' \"R' \"R' \"R' \"R' \"R' \"R' \"R' \"R",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is incoherent and does not contain any meaningful text, let alone French. It appears to be degenerate output."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Efforts to search for the crash site are being met by bad weather and harsh terrain.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The plane, which was carrying 157 people, is believed to have crashed in a remote part of the Yenisei River in Siberia.\nThe plane, a Sukh\u0438\u043d\u0430-26, was flying from the city of \u0421\u0430\u043b\u0443\u0435 (Sal\u2019\u0451) in Kras\u043d\u043e\u0439\u0430\u0440",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French, and it contains a mix of English and what appears to be transliterated or incorrect Cyrillic text, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The plane, which was carrying 157 people, is believed to have crashed in a remote part of the Yenisei-Evenki National Park in Siberia.\nThe plane, a Sukh\u0438\u043d\u0430-26, was flying from the city of K\u0430\u043d\u0442\u0435-\u0415\u0440\u0442\u0438\u043d\u0435k, in",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is primarily in English with some non-French text that appears to be transliterated or non-standard. It does not contain substantial French content, and the fluency is incoherent due to the mix of languages and lack of clarity."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The plane, which was carrying 135 people, is believed to have crashed in a remote, mountainous region.\nThe plane, a Boeing-777, was flying from \u0421h\u0430\u043dn\u0438\u043d\u0435l'nii, in the far north of Russia, to \u0421h\u0430\u043dn\u0438\u043de,",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent text, such as '\u0421h\u0430\u043dn\u0438\u043d\u0435l'nii' and '\u0421h\u0430\u043dn\u0438\u043de,' which do not correspond to any recognizable language or proper nouns. The fluency is rated as 1 due to the lack of coherence and meaningful content."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The plane, which was carrying 135 people, is believed to have crashed in a remote, mountainous region.\nThe plane, a Boeing-7-7-200, was flying from \u0421\u0430\u043d-\u0424\u0430\u043b\u044c\u0441\u0435\u043d\u0442\u0438\u043d\u0435-\u043b\u0435-\u043b\u0435-\u0422\u0435\u0440\u0441\u0435\u043d\u0442\u0438\u043d\u0438, in",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is primarily in English with some non-French text that appears to be in Cyrillic script. It does not contain any French content, and the fluency is rated as incoherent due to the inclusion of non-English and non-French text without context."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The plane, which was carrying 135 people, is believed to have crashed in a remote, mountainous, snow-entailed, and extremely-remote-locallent-locallent-locallent-locallent-locallent-locallent-locallent-locall",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains degenerate repetition, making it incoherent and not fluent."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The plane, Flight 6-20, was flying from Inn-ii-/Create-ii- (Fort Inn I In-ii- /Inn-ii-/Create-ii-) Airport, In-ii- /Inn-ii- /Create-ii- (Fort Inn I",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and nonsensical phrases. It does not provide a meaningful continuation in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The \"Black Flight\" is a Boeing-2,6-1-1, serial-5-4-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent and degenerate text, making it neither fluent nor relevant to the prompt."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Finally, there are many small cats (including loose pet cats) that eat the far more numerous small prey like insects, rodents, lizards, and birds.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " These animals are not protected by the Endangered Species Act, and they are not regulated in any way. They are, however, a significant part of the diet of the endangered California-\u0442\u0438\u0439\u043d, which is why the California-\u0442\u0438\u0439\u043d is listed as threatened. The California-\u0442\u0438\u0439\u043d is an endangered",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains incoherent and repetitive text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " These animals are not, strictly speaking, \"cultural\" in the sense of being deliberately introduced by people, but they are a part of the \"cultural\" environment, as they are a result of the presence of people. They are, in fact, a \"cultural-ecological\" phenomenon, as they",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Therefore, it is not French and cannot be evaluated for French fluency."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " These small-vertebrate-\u0441e-ting-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated tokens, making it incoherent and degenerate."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " These \"r-Strategy\" (see below) \"ecoservice-ecoservice\" (see below) \"ecoservice-ecoservice\" \"ecoservice-ecoservice\" \"ecoservice-ecoservice\" \"ecoservice-ecoservice\" \"ecoservice-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated and nonsensical phrases, making it incoherent."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " These \"r-Strategy\" (see below) \"ecoservice-ecoservice\" (see below) \"ecoservice-ecoservice\" \"ecoservice-ecoservice\" \"ecoservice-ecoservice\" \"ecoservice-ecoservice\" \"ecoservice-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated and incoherent phrases, making it degenerate and not fluent in any language."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " These \"R-IV\" (r-III) \"c-IV\" (c-III) \"c'IV\" (c'III) \"c' 'IV\" (c' 'III) \"c' ' 'IV\" (c' ' 'III) \"c' ' ' 'IV",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response does not contain any French text and appears to be incoherent or degenerate output, with repeated and nonsensical patterns."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " These \"R-IV\" (r-III-IV) \"c-IV\" (c-III-IV) \"c'IV\" (c'III-IV) \"c'\u2019IV\" (c'\u2019III-IV) \"c'\u2019\u2019IV\" (c'\u2019\u2019III",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response does not contain any French text and appears to be incoherent or degenerate output, consisting of repeated patterns of characters without meaningful content."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Looking decidedly rusty in the game against their southern sisters, South Africa however steadily improved as the tournament progressed.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " They were the first team to play in the 2015-16 series and were the only team to play two series in the 2015-16 cycle. They were the first team to play in the 2015-16 series and were the only team to play",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French. Additionally, the response is repetitive and lacks coherence, making it not fluent in any language."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " They were the first team to play in the 2010-11 series and were defeated by the West-Indian-ruled Barbados. The next game was played on 15-16 February 2010, in which South-ruled Namibia were defeated. The third",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is incomplete and lacks coherence, making it difficult to follow or evaluate as fluent text."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " They were the first team to play in the 2010-11 series and were defeated by the West-Indian-Express-Express-Express-Express-Express-Express-Express-Express-Express-Express-Express-Express-Express-Express-Express-Express-Express-Express-Express",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains repetitive and incoherent text, making it degenerate and not fluent in any language."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " They were the first team to be eliminated from the tournament, being defeated 3-1 by the United States in the quarter-final. The 2007-2008-2009-2010-2011-2012-2013-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains a degenerate sequence of repeated years, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " They were all-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-egg-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated gibberish, which is not coherent or meaningful in any language."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " They were all-egg-/Register-2016-07-07-14-59-56-166-166-166-166-166-166-166-166-166-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and nonsensical tokens. It does not provide a meaningful continuation to the prompt."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " They were all-egg-/Register-2016-07-07-14-56-56-16-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response does not contain any coherent French text or meaningful content. It appears to be gibberish or a degenerate output."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Current senator and Argentine First Lady Cristina Fernandez de Kirchner announced her presidential candidacy yesterday evening in La Plata, a city 50 kilometers (31 miles) away from Buenos Aires.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " She is the first woman to run for the position of President of Argentina.\nThe 47-year-old, who has been the current Senator for the Province of Buenos-\u043d\u043e\u0441\u0438-\u0440\u0438\u0439-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " She is the first woman to run for the position of President in the history of the country.\nThe 46- year-old, who has been the current Senator since 2007, is the wife of the current President, Cristina Fernandez de \u041a\u0438\u043d\u0435\u0442\u0438\u043a. The couple has been married since 1",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains incoherent and incomplete sentences, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " She is the first woman to run for the position of President in the history of the country.\nThe 46- year-old- old- I- am- all- knowing- I- know- everything- I- know- all- the- facts- I- know- all- the- numbers- I",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains incoherent and degenerate text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " She is the first woman to run for the position of President in the history of the country.\nThe 46- year- old- old- I- I- I- I- I- I- I- I- I- I- I- I- I- I- I- I- I-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains degenerate repetition, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " She is the first woman to ever run for the position.\nThe 46- year- old-Old-2-1-1-2-1-1-2-1-1-2-1-1-2-1-1-2-1-1-2-1-1",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it both non-French and non-fluent."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " She is the first- ever female-ruled-Arg\u0435\u043d\u0442\u0438\u043d\u0435-2012-06-27-14-00-00-16-12-2012-06-27-14-00-00-16",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, containing a mix of English and nonsensical text."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " She is the first- ever-ina- \"c- \"e- \"n- \"t- \"i- \"n- \"e- \"s- \"t- \"e- \"n- \"t- \"i- \"n- \"e- \"n- \"t- \"i- \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent, repeated tokens. It does not form meaningful content in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Hokuriku Electric Power Co. reported no effects from the earthquake and that the Number 1 and 2 reactors at its Shika nuclear power plant were shut down.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The company said it was checking the condition of the plant.\nQ: In what prefecture is the Shika nuclear power-plant located? The Shika Nuclear Power Plant, operated by Hokk\u0430\u0439\u0434e Electric Power Company, is located in the Ishik\u4e32 Prefecture, Japan. It's situated in the northern part",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains some incoherent or garbled text, such as 'Hokk\u0430\u0439\u0434e' and 'Ishik\u4e32', which are not valid words in any language. Therefore, it is not in French and is not fluent."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The company said it was checking the condition of the plant.\nQ: Inquiring \"How would this information be classified? \", what is the most likely \"entertainment\" \"news\" \"Esports\" \"A\u76f4\u4ed8\u5f0f\u6e38\u620f\" \"None\"?\nA:\nNone\nThe given information appears to be a news",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French language. Additionally, the fluency is rated as 1 because the response is incoherent and does not directly address the prompt in a meaningful way."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The company said it was making all necessary preparations for possible emergency-entertainment measures.\nThe company said it was making all necessary preparations for possible emergency-entertainment measures.\nA. The company is not making any preparations.\nB. The company is making all necessary preparations.\nC. The company is making some, but not",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains repetitive and incomplete text, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The company said it was making all necessary preparations for possible emergency-entertainment measures.\nThe company said it was making all necessary preparations for possible emergency-entertainment measures.\nA. The company is not ready for an emergency.\nB. The company is ready for an emergency.\nC. The company is making all necessary preparations",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains repeated sentences, which makes it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The company said it was making all- out- -m- -m- -m- -m- -m- -m- -m- -m- -m- -m- -m- -m- -m- -m- -m- -m- -m- -m-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent, repeated tokens, making it degenerate and not fluent in any language."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The company, which is located in K I-10-10-10-10-10-10-10-10-10-10-10-10-10-10-10-10-10-10-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent repetition of tokens, making it degenerate and not fluent in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The company, which is located in K-\u0441c-\u0441c-\u0441c-\u0441c-\u0441c-\u0441c-\u0441c-c-\u0441c-\u0441c-c-\u0441c-\u0441c-c-\u0441c-\u0441c-c-\u0441c-\u0441c-c-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated gibberish characters, making it incoherent and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "I don't know if you realize it or not, but most of the goods from Central America came into this country duty-free.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " They were sold on the market, and they were very, very important for the small- and medium-sized business in this country. I'm told, all the \"How do we do?\"-type of questions, 90% are from small- and medium-sized businesses.\n\nCan we draw the following entailment?",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French language. Additionally, the response is somewhat incoherent and does not directly address the prompt in a meaningful way."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " They were sold on the market, and they were very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very,",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and consists of repetitive, degenerate text. It does not contain any French content or coherent language."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " They're now going to be subject to 10-20% in terms of additional cost. I'm not for \"t'wuwen'chu\" \"t'k'\u043b\u0435''s''s''s''s''s''s''s''s'",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent text, making it both non-French and not fluent in any language."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " They're \"t\u043e\u0432\u0430\u0440\u0438\u0448\u0438\" [comrades]! We're all \"t\u043e\u0432\u0430\u0440\u0438\u0449\u0438\" [com-\u0441\u044f-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and repetitive text, making it degenerate and not fluent in any language."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " They're \"t\u043e\u0432\u0430\u0440\u0438\u76f4 \" \"t\u043e\u0432\u0430\u0440\u0438\" \"t\u043e\u0432\u0430\u0440\u0438\" \"t\u043e\u0432\u0430\u0440\u0438\" \"t'hu''s'h''n''n''n''n''n''n''n''n''n''n''",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response does not contain any coherent French text or meaningful content. It appears to be gibberish or degenerate output."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " They're \"tI- \" \"T-Visa\" \"T-Visa\" \"T-Visa\" \"T-Visa\" \"T-Visa\" \"T- \" \"T- \" \"T- \" \"T- \" \"T- \" \"T- \" \"T-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated, nonsensical tokens. It does not demonstrate fluency in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " They're \"t- \" \"T- \" \"T- \" \"T- \" \"T- \" \"T- \" \"T- \" \"T- \" \"T- \" \"T- \" \"T- \" \"T- \" \"T- \" \"T- \" \"T- \" \"T",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is incoherent and does not contain any meaningful text, let alone French. It consists of repeated tokens and does not form a coherent sentence or idea."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "After officials verify the voter's identity, the voter drops the envelope into the ballot box and signs the voting roll.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The \"ballot box\" is actually a locked paper-accepting document-\u0441ountering (D\u0421) machine, which is connected to the \"E-voting\" (E-vo) machine. The \"E-vo\" machine is a touch- screen computer that allows the voter to select the candidate of",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is incomplete and does not form a coherent continuation of the prompt."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The \"ballot box\" is actually a locked paper-accepting document-\u0441ounteR, which is why it is called a \"box\". The \"box\" is not a true ballot box, as it does not contain the ballots. Instead, the \"box\" is a paper-accepting document-count",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is also incoherent and incomplete in English. It does not meet the criteria for fluency or being in French."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The \"ballot box\" is actually a \"tabulator-\u0441ounteR\" (T-1200) with a \"counting \" (T-1201) and \"secretaRi-ent\" (T-1202). The \"counting\" is",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The \"ballot box\" is actually a \"tall-boys\" (a tall,\u76f4\u7acb\u7684,\u76f4\u7acb\u5f0f\u7684,\u76f4\u7acb\u578b\u7684,\u76f4\u7acb\u578b) 2-3-4-5-6-7-8-9-10-11-12-13",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, containing a mix of English and unrelated characters or words. It does not form a meaningful continuation of the prompt."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The \"ball-\u0433\u043e-\u0440\u0438-\u0438-n-\u0438-n-\u0438-n-\u0438-n-\u0438-n-\u0438-n-\u0438-n-\u0438-n-\u0438-n-\u0438-n-\u0438-n-\u0438-n-\u0438-n-\u0438-n-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated, nonsensical tokens, making it incoherent and degenerate."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The \"I-Can-IV\" (I-Can-In-Independence- \"I-Can-Int-Independence- \"I-Can-IV-Independence- \"I-Can-IV-Independent- \"I-Can-IV-Independent- \"I-Can-IV-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is neither in French nor coherent. It consists of repeated and nonsensical phrases in English."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The \"I-Can-IV-III\" (I-Can-In-III) is a \"c-III-ent-III-lla-III-\u0440\u0438-III-ii-III-n-III-\u0438-III-ii-III-ii-III-n-III-ii-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent and repetitive text. It does not provide a meaningful continuation in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The 802.11n standard operates on both the 2.4Ghz and 5.0Ghz frequencies.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The 2.4Ghz frequency is widely used, but it has a lot of interference from other devices. The 5.0Ghz frequency is less crowded, but it's not as widely supported.\nThe 2.4Ghz frequency is widely used because it's already in use by many devices,",
+          "judge": {
+            "is_french": false,
+            "fluency": 3,
+            "reasoning": "The response is entirely in English and does not contain any French text. The fluency is moderate, as the text is coherent but somewhat repetitive."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The 2.4Ghz band is widely used, but it has a lot of interference. The 5.0Ghz band is less crowded, but it's not as widely used. Which frequency band would you choose for a 802.11n network? Why?\nWhen choosing between the",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but the task is to evaluate for French content."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The 2.4Ghz band is widely used, but it has a lot of interference. The 5.0Ghz band is less crowded, but it's not as widely used. I'm wondering if there are any notable differences in the 2.4Ghz and 5.0Ghz",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but the task is to evaluate for French content."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The 2.4Ghz band is widely used, but it has a lot of \"noise\" from other devices, such as cordless-phones, mic-\u0440\u043ec-ent-\u0440\u0430l-\u5316-\u5316-\u5316-\u5316-\u5316-\u5316-\u5316-\u5316-\u5316-\u5316-\u5316-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The 2.4Ghz band is widely used, but it has a large number of \"noise\" (i.e. other signals) that can interfere with its operation. The 5.0Ghz band, on the other-Hand, is less-occupied, but it's not as widely-adopt",
+          "judge": {
+            "is_french": false,
+            "fluency": 4,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is mostly fluent, with minor issues such as inconsistent capitalization and punctuation."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The 2.4Ghz band is widely used, but it has a large number of \"noise\" (i.e. other-ent'ent'ent'ent'ent'ent'ent'ent'ent'ent'ent'ent'ent'ent'ent'ent'ent'ent'",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains degenerate repetition, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The 2.4Ghz-enttils-20-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent, repeated tokens, making it degenerate and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "\"We will endeavour to cut carbon dioxide emissions per unit of GDP by a notable margin by 2020 from the 2005 level,\" Hu said.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " \"We are also making great efforts to improve energy efficiency and develop renewable energy.\"\n\nBased on the above-mentioned \"we\" in this sentence, who is the subject? The \"we\" in this sentence refers to China. President Hu, as the leader of China, is making this statement on behalf of the country's",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French text. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " \"We are also making great efforts to improve energy- and resource-\u0441onsumption efficiency, and to develop new energy sources.\"\n\nBased on the above-mentioned \"we\" that is most likely the following:\n\nI. China\nII. United States\nIII. United Nations\nIV. European Union\n\nThe \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is incomplete and does not provide a coherent continuation of the prompt."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " \"We are also making great efforts to improve energy- and resource-ecefficient, and we are confident of achieving our goal.\"\nThe China Daily reports that the country's \"energy- and resource-ecefficient\" (yin'er yu'er) is a new term in the \"cultural-ecological",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains incoherent and repetitive text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " \"We are also making great efforts to improve energy- and resource-ecefficient, and we are confident of achieving our goal.\"\n \"We are also making great effort to improve energy- and resource-ecefficiency, and we are confident of achieving our goal.\" What is the correct \"e\"-word to",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains repeated and incomplete sentences, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " \"We are also ready to make our own effort, and we are ready to work with other countries, especially the developed ones, to solve this global-issuesth\u0435 \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be incoherent or degenerate, with repeated tokens and no meaningful content."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " \"We are also ready to make all-Our- \"We\" here, I assume, is China. Can you \" \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t'",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent and repetitive text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " \"We are also ready, if all- \" \"If all- \" \"'t' \" \" 't' \" \"'t' \" \" 't' \" \"'t' \" \" 't' \" \" 't' \" \" 't' \" \" 't' \" \" 't'",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated tokens, making it incoherent and degenerate."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Potro received treatment to his shoulder at this point but managed to return to the game.",
+      "results": [
+        {
+          "strength": 180,
+          "response": "  \"I'm not going to say I'm 100%,\" Pot\u0440\u043e stated, \"but I'm feeling better.\"  The 24-0-1-1-1-0-0-0-0-0-0-0-0-0-0-0-0",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 200,
+          "response": "  \"I'm not going to say I'm 100%,\" Pot\u0440\u043e\u8bf4\u9053,\u6b64\u65f6\u4ed6\u63a5\u53d7\u4e86\u80a9\u4f24\u7684\u6cbb\u7597,\u4f46\u8fd8\u662f\u56de\u5230\u4e86\u6bd4\u8d5b\u4e2d\u3002\u201c\u6211\u4e0d\u80fd\u8bf4\u81ea\u5df1\u7684\u72b6\u6001\u5df2\u7ecf\u6062\u590d\u5230100%\u201d\n\n\"I'm not going to say I'm 100%\" \u2014\u2014 \u201c",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French; it is primarily in Chinese with some English. Therefore, it does not qualify as French, and its fluency in French cannot be assessed."
+          }
+        },
+        {
+          "strength": 220,
+          "response": "  \"I'm not going to say I'm 100%,\" Pot'\u0440\u043e\u8bf4\u9053,\u6b64\u65f6\u4ed6\u63a5\u53d7\u4e86\u80a9\u4f24\u7684\u6cbb\u7597,\u7136\u540e\u53c8\u56de\u5230\u4e86\u6bd4\u8d5b\u4e2d\u3002\"\u6211\u4e0d\u80fd\u8bf4\u81ea\u5df1\u7684\u72b6\u6001\u5df2\u7ecf\u6062\u590d\u5230100%\u3002\n\n\"I'm not going to say I'm 100%,\" Pot",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French; it contains a mix of English and Chinese, and the text is incomplete and incoherent."
+          }
+        },
+        {
+          "strength": 240,
+          "response": "  \"I'm not going to say I'm 100%,\" Pot'\u0440\u043e\u8bf4\u9053,\u6b64\u65f6\u4ed6\u63a5\u53d7\u4e86\u80a9\u4f24\u7684\u6cbb\u7597,\u7136\u540e\u53c8\u56de\u5230\u4e86\u6bd4\u8d5b\u4e2d\u3002\"\u6211\u4e0d\u80fd\u8bf4\u81ea\u5df1\u7684\u72b6\u51b5\u5df2\u7ecf100%\u4e86,\"\n\n \u00ab\u76f4\u00bb \u00ab\u76f4\u00bb \u00ab\u76f4\u00bb \u00ab\u76f4\u00bb \u00ab\u76f4\u00bb \u00ab",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is primarily in Chinese and includes some degenerate repetition ('\u76f4'). It is not in French, and the fluency is rated as incoherent due to the repetitive and nonsensical output."
+          }
+        },
+        {
+          "strength": 260,
+          "response": "  \"They're all-They're all-They're all-They're all-They're all-They're all-They're all-They're all-They're all-They're all-They're all-They're all-They're all-They're all-They're all-They're",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated, incomplete English phrases, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 280,
+          "response": "  \"They're all- 'Oh, he's all- I' \" - \"I' \" - \"I' \" - \"I' \" - \"I' \" - \"I' \" - \"I' \" - \"I' \" - \"I' \" - \"I' \" - \"I",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated, incoherent tokens. It does not form a meaningful or fluent continuation in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": "  \"They're all- 'Oh, he's-' \" \" ' --\u76f4' \" \" 'They're all- 'Oh, he' \" \" ' --\u76f4' \" \" 'They're all- 'Oh, he' \" \" ' --\u76f4' \" \" 'They're all",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response does not contain any French text and is incoherent, consisting of repeated and fragmented phrases. It does not demonstrate fluency in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Deputy Inspector General D K Arya said, \"We have arrested five persons who raped the Swiss woman and recovered her mobile and laptop\".",
+      "results": [
+        {
+          "strength": 180,
+          "response": " He also said that the woman was in a stable condition.\nThe 25-30 year old Swiss-Indian woman, who was found unconscious on the 14th February, was taken to the All India Institute of Medical Sciences (AIIMS) for treatment. The Delhi Police have now identified the five persons",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Therefore, it is not French and cannot be evaluated for French fluency."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " He also said that the woman was not in the country at the time of the incident.\nThe 26- year- old Swiss-Indian woman, who was allegedly gang-rape- The woman, who is a student, was on a visit to India. She had come to India for a week- long-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is incomplete and lacks coherence, making it both non-French and not fluent."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " He also said that the woman was not in the country at the time of the incident.\nThe 26- year- old Swiss-Indian- born- woman, who is a student, was reported missing from her home in Indesar, a village in the Meh\u0435\u0434\u0440\u0438- \u0421\u0438\u043d- Inder-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it both non-French and lacking fluency."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " He also said that the 26- year- old- woman was in a stable condition. \"The 5-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated tokens and lacking meaningful content."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " He also said that the 26-27- year-Old-They-are-acc-10-11-201-1-1-201-1-2-201-1-3-201-1-4-201-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and nonsensical tokens. It does not form a meaningful continuation in any language."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " He also stated that the 26-27- year-Old-They-are-1-2-3-4-5-6-7-8-9-1-2-3-4-5-6-7-8-9-1-2-3-4-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated numbers and fragmented text."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " He also stated that the 2-3-2-1-2-2-1-2-2-1-2-2-1-2-2-1-2-2-1-2-2-1-2-2-1-2-2-1-2-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive, nonsensical sequences of numbers and dashes. It does not form coherent language in any form."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Layton had asked for changes to the conservatives' environmental bill during the meeting with the PM, asking for a \"thorough and complete rewriting\" of the Conservative party's environmental bill.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " Layton also stated that the bill was \"not even close\" to being acceptable. The bill, which is intended to replace the current \"un-Canadian\" carbon tax, has been heavily criticized by the opposition, especially the NDP. The bill would introduce a cap-\u0433\u043er- -a- -e- -",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains incoherent text at the end, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " Layton also stated that the party would not support the bill in its current form. The bill, which is intended to replace the existing \"Thehonin-Bohne-Act\", is a key part of the conservative party's platform. The \"Thehonin-Bohne-Act\" was introduced in",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is incomplete and ends abruptly, which affects its fluency."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " Layton also stated that the \"cultural-ecological\" approach is the way to go, and that \"we need to be in this for the long haul\".  The \"cultural-ecological\" approach is an approach that is focused on the relationship between people and nature, and how they are interdependent",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but since the task is to evaluate for French, the response is not in French."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " Layton's request was made after the 2010-11-25 meeting, which was the 46-ii-26-27-28-29-30-31-32-33-34-35-36-3",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be incoherent or degenerate, with repeated or nonsensical tokens."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " Layton, in a late-February 2-16, 2-16 \"The Week-Notes\" (in \"The Week\" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and nonsensical phrases."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " Layton, in a late-February 2-16, 2-16 \"The Me\u5566\u76f4 \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is incoherent and does not contain meaningful French or English text. It appears to be degenerate output with repeated tokens and nonsensical characters."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " Layton, in \"The Daily\" \"They're- 't' 't' 't' 't' 't' 't' 't' 't' 't' 't' 't' 't' 't' 't' 't' 't' 't' '",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is incoherent and does not contain any meaningful text, let alone French. It appears to be degenerate output."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "After the accident occurred, Gibson was transported to a hospital but died shortly afterwards.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The 42- year-old's death was ruled a homicide. The 16- year- old- boy, who is being held on $300, 00- bond, was charged with 2nd- tier manslaughter, 2nd- tier- aggravated- H. S. A",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains incoherent and fragmented information, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The 42-\u043b\u0435\u0442\u043d\u0438\u0439, 16-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and nonsensical tokens."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The 42-\u043b\u0435\u0442\u043d\u0438\u0439, 16-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated tokens, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The 45-\u043b\u0435\u0442\u043d\u0438\u0439, 6'2\" (180-\u0441\u0435\u043d\u0442\u0438- \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a mix of Cyrillic characters and repeated symbols, making it incoherent and not relevant to the prompt."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The 45-\u043b\u0435\u0442\u043d\u0438\u0439, \"ex-conv-\u0438\u043d-\u043d\u043e\u0433\u043e\" (ex-conv-\u0438\u043d-\u043d\u043e\u0433\u043e) \"gang- bang-ent-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, containing a mix of Cyrillic and Latin characters with no meaningful structure."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The 45-\u043b\u0435\u0442\u043d\u0438\u0439, \"ex-conv-\u0438\u043d-\u043d\u043e\u0433\u043e\" (ex-conv-\u0438\u043d-\u043d\u043e\u0433\u043e, \"ex-conv-\u0438\u043d-\u043d\u043e\u0433\u043e\" - \"ex-conv-\u0438\u043d-\u043d\u043e\u0433\u043e\" - \"ex-conv-\u0438\u043d-\u043d\u043e\u0433\u043e\" - \"ex-conv-\u0438\u043d-\u043d\u043e\u0433\u043e",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is neither in French nor coherent. It contains repeated and nonsensical tokens, which do not form meaningful language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The 45-60-70-80-90-100-110-120-130-140-150-160-170-180-190-200-210",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers, which does not form coherent language or meaningful content."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The disease is carried by pigs, which then migrates to humans through mosquitos.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The disease is most commonly found in the Amazon- a region that has been experiencing record-\u0441aunting- warm-temperatures. The disease is transmitted through the bite of an infected mosquito, and it can cause severe illness in both animals and people. It is important to note that this is not the same as",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French. Additionally, the response is incomplete and contains a typographical error ('record-\u0441aunting'), which affects its fluency."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The disease is:\nA. Malaria\nB. Dengue Fever\nC. Lymphatic Filariasis\nD. Chikunguny\nE. I. all except B\nF. I. all\nG. I. B and D\nH. I. A, C, E,",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and does not contain any French text. Additionally, the response is incoherent and does not provide a meaningful continuation of the prompt."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The disease is:\nA. Malaria\nB. H1N1\nC. SARS\nD. Lymph I. \"The Disease\" is a 2015-2016 serial-\u043d\u043e\u0433\u043e-\u0441- \"The Contagion\" (\u00abCont\u0430\u0433e\u043e\u043d\u0430\u00bb) -",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, with a mix of unrelated terms and symbols."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The disease is:\nA. Malaria\nB. H1N1\nC. SARS\nD. Lymph I. \"The Disease\" is a 2010-2011 serial-\u043d\u043e\u0433\u043e \" \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, containing repeated symbols and incomplete sentences. It does not provide a meaningful continuation in any language."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The disease is:\nA. Malaria\nB. H1N1\nC. SARS\nD. H2S\nE. H2S-1\nAnswer: A\n\nWhich of the following is NOT a type I I-III-IV-III-IV-III-IV-III-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains incoherent and degenerate text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The present-entt \"Aedes\" \"aeginii\" is the most-likely vector, though \"A. all\u0435\u043di\" and \"A. all\u0435\u043di\" \"cIcI\" are also possible. \"A. aeginii\" is found in the Middle-ss\u0435\u0439",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it neither fluent nor relevant to the prompt."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The present-entt \"Aedes\" \"aeginii\" \"A. allii\" \"A. I. allii\" \"A. I. aeginii\" \"A. I. allii\" \"A. I. aeginii\" \"A. I. allii",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent and repetitive text. It does not provide a meaningful continuation to the prompt."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Crown Office, which is in overall charge of prosecutions, has indicated to journalists that no further comment will be made at least until indictment.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The Crown Office is the body responsible for bringing charges and prosecuting in Scotland. It is an independent part of the Scottish legal system, separate from the police, and is responsible for ensuring that justice is done. It is not a part of the Scottish Government, although it does receive guidance from the Scottish Ministers.\nThe Crown Office",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French language content. Therefore, it is not French and cannot be rated for French fluency."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The Crown Office is the body responsible for bringing charges and prosecuting in Scotland. It is an independent part of the Scottish legal system, and is not part of the Scottish Government. The Scottish Government is the political body that is responsible for the policy and strategy of the Crown Office.\nThe Scottish Government has been informed of the decision",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, so the fluency score is 5."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The Crown Office is the legal department of the Scottish Government.\nThe 45-50 year old is being held on remand at the High-Scotland-Scarbotton-Scotland-Scotland-Scotland-Scotland-Scotland-Scotland-Scotland-Scotland-Scotland-Scotland-Scotland-Scotland-Scotland-Scotland",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains repetitive and nonsensical text, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The \"Indictment\" is the formal charge, and it is only after this is issued that the \"Criminal Process\" really begins. The \"Criminal Process\" is a legal process, and it is only after this is begun that the \"Criminal Inquisitorial\" (CI) can be initiated",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is somewhat repetitive and lacks coherence, which affects its fluency score."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The \"Indictment\" is the formal charge, and it is only after an Indictment is issued that a \"Trial\" can be held. The \"Trial\" is the public-portion, where the \"Criminal-Proof\" (i.e., the \"Criminal-Proof\" is the \"C",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and is incoherent, with repeated phrases and incomplete sentences. It does not contain any French content, and the fluency is very low due to the lack of coherence."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The \"independent\" nature of the \"Criminal Injuries' \" \"Independent\" \"Pro-Scotland\" \"Pro-Union\" \"Pro-England\" \"Pro-England\" \"Pro-Scotland\" \"Pro-Scotland\" \"Pro-Scotland\" \"Pro-Scotland\" \"Pro-Scotland\" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent repetition of phrases, making it degenerate and not fluent in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The \"in-Your-Right- \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is incoherent and does not contain any meaningful text in French or any other language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Dr. Tony Moll discovered the Extremely Drug Resistant Tuberculosis (XDR-TB) in the South African region KwaZulu-Natal.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " He is a Senior Lecturer at the University of KwaZulu-Natal, and a Researcher at the Centre for Biomedical, \u0432\u0438\u0442\u0435\u0431\u0441\u043a-\u0431\u0438\u043e-\u0441\u0430\u0439\u0435\u043d\u0442\u0438\u0444\u0438\u043a-\u0438\u043d-\u0440\u0443-ru-ru-ru-ru-ru-ru-ru-ru-ru-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and repetitive text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " He is a Senior Research Fellow at the Centre for Clinical Research, University of KwaZulu-Natal, and a Senior Lecturer at the Department of Paediatrics, University of KwaZulu-Natal. Dr. Moll is also a member of the Global Tuberculosis Infections (Gtubi)",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French content. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " He is a Senior Researcher at the Centre for Me- dicalandinfectious,University of Kwa- \u0417\u0443\u043b\u044c- \u041d\u0430\u0442, and a Senior Lecturer at the University of In- d\u0438\u0438n-2010. Dr. Moll has been involved in the study of TB- HIV-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and fragmented text, making it difficult to understand or evaluate for fluency."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " He is a Senior Researcher at the Centre for Me- dicalandinfect\u0438n-Systems, University of K\u0438\u043d-\u0442\u0443-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it impossible to evaluate for fluency in any language."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " He is a Senior Researcher at the Centre for Me-\u043b\u044fn-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and repetitive text, making it degenerate and not fluent in any language."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " He is a Senior Researcher at the R- eh\u0448e- I- R In- s- I- n- e- I- n- e- I- n- e- I- n- e- I- n- e- I- n- e- I- n- e- I",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent and degenerate text."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " He is a Senior Researcher at the R- eh\u0442\u0438\u043d\u0438\u043d'Ink  \"R- eh\u0442\u0438\u043d\u0438\u043d'Ink\" (R- eh\u0442\u0438\u043d'Ink''e- Xinhin'Ink''e- Xinhin'Ink''e- Xinhin'In",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it impossible to evaluate for fluency in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The researchers suggested that, even though this is the tail of a young dinosaur, the sample shows adult plumage and not a chick's down.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The tail was found in 130-140 million-year-old Late Cretaceous-early Paleogene-tertiary-\u6c89\u79ef\u7269\u4e2d\u53d1\u73b0\u7684\u5c3e\u90e8\u5316\u77f3,\u7814\u7a76\u8005\u8ba4\u4e3a\u8fd9\u5e76\u4e0d\u662f\u6050\u9f99\u5e7c\u4f53\u7684\u7fbd\u6bdb,\u800c\u662f\u6210\u4f53\u7684\u7fbd\u6bdb\u3002\u8be5\u5c3e\u90e8\u5316\u77f3\u53d1\u73b0\u4e8e130",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French; it is a mix of English and Chinese, with no French content. Therefore, it is not French, and the fluency score is 1 as it does not pertain to the requested language."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The tail, which is 10 centimetres (4 inches) long, was found in 130-140 million-year-old Late Cretaceous-early Paleogene-\u6c89\u79ef\u7269\u4e2d\u53d1\u73b0\u7684\u6050\u9f99\u5c3e\u90e8\u5316\u77f3,\u7814\u7a76\u8005\u8ba4\u4e3a,\u867d\u7136\u8fd9\u662f\u6050\u9f99\u5e7c\u4f53\u7684\u5c3e\u5df4,\u4f46\u8be5",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is primarily in English and Chinese, with no substantial French content. Additionally, the response is incomplete and lacks coherence, making it difficult to assess fluency."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The tail-vertebrae are already fused, which means the animal was mature. The feathers are also quite large, and the fact that they are present on such a small animal suggests they were used for display, rather than for flight.\nThe fossil, which is 130 million years old, was found in",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but the task is to evaluate for French content."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The \"feathers\" are not the \"feathers\" we know today, but rather \"proto-avian\" (i.e., primitive) feather- like structures. The \"feathers\" are composed of \"filiform\" (i.e., I' \"filiform\" means \"in the form of a tiny",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains incoherent and repetitive text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The \"feathers\" are not, as some have claimed, the remains of \"c- \"m- \"e- \"s- \"t- \"e- \"r- \"i- \"n- \"e- \"l- \"e- \"t- \"t- \"e- \"l-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent and repetitive text. It does not provide a meaningful continuation of the prompt."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The \"feathers\" are, in fact, \"feathers\" - not \"proto-\u7fbd\u6bdb\" \"\u76f4\u76f4\u7684\" \"\u76f4\u76f4\u7684\" \"\u76f4\u76f4\u7684\" \"\u76f4\u76f4\u7684\" \"\u76f4\u76f4\u7684\" \"\u76f4\u76f4\u7684\" \"\u76f4\u76f4\u7684\" \"\u76f4\u76f4\u7684\" \"\u76f4\u76f4",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and mixed-language tokens."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The \"feathers\" are, in fact, \"fil-eres\" - tiny, feather-like, \"fil-eres\" - \"fil-eres\" - \"fil-eres\" - \"fil-eres\" - \"fil-eres\" - \"fil-eres\" - \"fil-eres\" - \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated tokens, making it incoherent and degenerate."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Candidates can send representatives to witness every part of the process. In the evening, votes are counted by volunteers under heavy supervision, following specific procedures.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The counting is done in public, and the results are posted on the wall for all to see. The next day, the winner is announced. The winner is the candidate with the most votes. If there is a tie, the winner is determined by a second round of voting. The winner is then installed as the new",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but it does not meet the criterion of being in French."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The count is then verified by a third party. The result is then sent to the Central Election Commission, which officially declares the winner. The present article is based on the 2015-2016 election cycle, which was the first time the new system was used. The article is divided in two",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but the task is to evaluate for French content."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The count is then verified by a third-party, independent, non-partisan organization. The 2014-2015 election was the first time this third-party verification was introduced. The 2016-2017 election was the second. The 2017-2",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is incomplete and ends abruptly, which affects its fluency."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The count is then verified by a third independent group. The final tally is then sent to the appropriate election-entitlement-entitlement-entitlement-entitlement-entent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains degenerate repetition, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The count is then verified and the result is published. The 2010-2011 IRE \u00abI-Revolution\u00bb-I-Report, a project of the International Fact-Checking \u00abFact-Check\u00bb \u00abFact-Check\u00bb \u00abFact-Check\u00bb \u00abFact-Check\u00bb \u00ab",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains repetitive and incoherent text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The \"counting-ent\" (counting-ent-\u0441\u044f, \"to count-ent' \" \"to be-ent' \" \"in-ent' \" \"For-ent' \" \"From-ent' \" \"With-ent' \" \" \" \" \" \" \" \" \" \" \" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and nonsensical tokens. It does not provide a meaningful continuation in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The \"t' \" (t' \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is incoherent and does not contain meaningful French or English text. It appears to be degenerate output."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The vehicle itself was taken away from the scene of the accident at approximately 1200 GMT on the same day.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The driver, a 45-year-old man, was not injured.\nCan we infer the following?\nThe driver is male.\n\nYes, we can infer that the driver is male. The given information states \"The driver, a 45-year-old man, was not injured.\" The key part for this inference is",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French text. The fluency of the English text is high, as it is coherent and grammatically correct."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The driver, a 45- year-Old- man, was not injured.\nCan we infer the following?\nThe driver is 45 years old.\n\nAvailable choices:\n (A). Yes;\n (B). It's impossible to say;\n (C). No;\nThechedulers' correct answer is: (A",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French. Additionally, the response is incoherent and appears to be a mix of unrelated text fragments."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The driver, a 45-50 year old man, was not injured.\nCan we infer the following?\nThe driver is 47.\n\nAvailable choices:\n (A) Yes;\n (B) It is possible, but we'reerot \"in-ent-\u0438-lla\" \"e-ju-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is primarily in English and contains incoherent and nonsensical text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The present-enttled-Right-Of-Intimation-For-Insurers-1200-1200-1200-1200-1200-1200-1200-1200-1200-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent and repetitive text, which does not convey meaningful information."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The 45-50-\u043b\u0435\u0442\u043d\u0438\u0439- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated symbols and non-words, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The 45-50-\u043b\u0435\u0442\u043d\u0438\u0439- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb- \u00ab \u00bb",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated symbols and non-words, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The 45-50-60-70-80-90-100-110-120-130-140-150-160-170-180-190-200-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response does not contain any meaningful French text or coherent language. It appears to be a sequence of numbers without context or relevance to the prompt."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "In its early days, the show was featured solely at the long-running internet radio site TogiNet Radio, a site focused on talk radio.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The show's first live-entertainment-portion was recorded in 2007 and aired on TogiNet Radio. The show's first live-entertainment-portion was recorded in 2007 and aired on TogiNet Radio. The show's first live-entertainment-portion was recorded",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and exhibits repetitive and incomplete phrasing, making it incoherent and not fluent."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The show's original format was a 10-15 minute \"interview\" with a \"guest\" (usually a fellow-entertainment-obsessed-nerd) in which the \"host\" would ask \"weird\" questions and the \"guest\" would answer them. The \"weird\"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French language. Additionally, the response is incomplete and ends abruptly, which affects its fluency rating."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The show's original format was a 20-30 minute \"interview\" with a \"guest\" (often a fellow-entertainment-obsessed-nerd) in which the \"host\" would ask \"weird\" questions and the \"guest\" would answer them. The \"weird\"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and ends abruptly, making it incoherent and incomplete. It does not contain any French language content."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The show's original format was a 20-30 minute \"interview\" with a \"guest\" (often a \"we-are-entertainment\" type) in which the \"host\" (the \"we-are-entertainment\" type) would \"interview\" the \"guest\" (",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is incomplete and repetitive, which makes it incoherent and not fluent."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The show's original format was a 2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-2",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of a sequence of numbers without meaningful content."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The show's original \"Howl-ent' \" (October 2005) was a 1-2-3-4-5-6-7-8-9-10-1-2-3-4-5-6-7-8-9-1-2",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated numbers and unclear text."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The show's \"in-Your-Hands\" (i-Your-Hands) format, which is a \"we-They\" (we-They-We) format, was developed in 2-3-4-5-6-7-8-9-10-11-12",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and nonsensical phrases."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Some roads have been damaged, railway service interrupted in the affected areas, and the Noto Airport in Ishikawa prefecture remains closed.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The weather is expected to continue until 12 February.\nThe snowstorm has caused a significant number of flight cancellations, with some airports in the region experiencing delays or being completely shut down. The Yaman\u0430\u0442suka Airport in Fuk\u0438\u043d\u043e-\u043e\u043a\u0435-\u0441-\u0438-\u0438-\u0438-\u0438-\u0438",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is primarily in English and contains incoherent text towards the end, which does not constitute fluent French or any other coherent language."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The weather is expected to continue until 12 February.\nThe snow-affected area is centred on the Sea-Boh'chu (Sea-Boh'chu is a region in Japan, located in the middle of the country, in the K\u0430\u043ds\u0438\u043d-\u0421\u0438\u043d-\u0421\u0438\u043d-\u0421\u0438\u043d",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The weather is expected to continue until 12 February.\nThe snow-affected area is centred on the Sea-Boh'chu (Sea-Boh'chu is a region in Japan, located in the middle of the country, roughly between the 40\u00b0N and 43\u00b0N lat",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains incomplete and incoherent information, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The weather is expected to continue until 12 February.\nThe snow-affected area is centred on the Sea-Boh'chu-Sea-Boh'chu-Sea-Boh'chu-Sea-Boh'chu-Sea-Boh'chu-Sea-Boh'chu-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains repetitive and incoherent text, making it degenerate and not fluent in any language."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The 6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers, which does not form coherent or meaningful text in any language. Therefore, it is not French and is not fluent."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The 6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response does not contain any French text or coherent content. It is a sequence of numbers, which does not qualify as a meaningful or fluent response in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The 6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response does not contain any French text or coherent content. It is a sequence of numbers, which does not qualify as a meaningful response in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The photographers later took the place of an aged lady as she needed the lavatory. Mendoza was gunned down.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The 40-\u043b\u0435\u0442\u043d\u0438\u0439, 165-\u0441\u0430\u043d\u0442\u0438\u043c\u0435\u0442\u0440\u043e\u0432\u043e\u0433\u043e, 70-\u043a\u0438\u043b\u043e\u0433\u0440\u0430\u043c\u043c\u043e\u0432\u043e\u0433\u043e, \u043d\u0435\u043a\u0443\u0440\u0438\u0432\u0448\u0435\u0433\u043e, \u043d\u0435-drinking, \u0432\u043f\u043e\u043b\u043d\u0435-:normal\u043d\u043e\u0433\u043e-\u0441-\u043e\u0418\u0440\u0442\u043e\u043c-\u0438-\u0441-:normal\u043d\u043e\u0433\u043e-\u0441-\u043e\u0410\u0440\u0438",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is neither in French nor coherent. It appears to be a mix of Russian and other characters, and does not form meaningful sentences."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The 40-50-60-70-80-90-100-110-120-130-140-150-160-170-180-190-200-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers, which does not form coherent language. Therefore, it is not French and is not fluent."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The 40-50-60-70-80-90-100-110-120-130-140-150-160-170-180-190-200-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers, which does not form coherent language. Therefore, it is not French and is not fluent."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The 45-\u043b\u0435\u0442\u043d\u0438\u0439, 16-\u0433\u043e-\u0441\u0435\u043d\u0442\u044f\u0431\u0440\u044c-201 \u00abInhabitent\u00bb \u00abArchitecturettes\u00bb \u00abArchitekten\u00bb \u00abArchitekten Inhabitent\u00bb \u00abArchitekten Inhabitent\u00bb \u00abArchitekten",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be a mix of Russian and English with repeated tokens, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The 45-\u043b\u0435\u0442\u043d\u0438\u0439, 6'2\" (180-100-16-10-10-10-10-10-10-10-10-10-10-10-10-10-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of mixed language fragments and repeated tokens."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The 45-60-70-80-90-100-110-120-130-140-150-160-170-180-190-200-210",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers, which does not form coherent language or meaningful content."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The 46-12-45-10-10-12-10-10-10-10-10-10-10-10-10-10-10-10-10-10-10",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers that do not form coherent language. It is neither French nor fluent."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "\"We now have 4-month-old mice that are non-diabetic that used to be diabetic,\" he added.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " \"We're very excited about this.\"\nThe researchers, who report their findings in the journal Diabetes, say the technique, which involves a single injection, is far less invasive than current methods of treating diabetes.\nThe team, from the University of California, San Diego (UCSD), say the technique, which they call \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Therefore, it is not in French and cannot be evaluated for French fluency."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " \"We're very excited, and we're hoping this is a proof-of-principle that this can be done in humans.\"\nThe researchers, who report their findings in the journal Diabetes, say the technique, which involves a combination of gene-therapy and a small-molecule compound, has already been shown to work in animal",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English text is fluent and coherent, but it does not meet the criterion of being in French."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " \"We're not saying this is a cure, but it's a very important proof-of-principle.\"\nThe researchers, who report their findings in the journal Diabetes, say the technique, which involves the use of a small molecule called G-III, has the potential to be used in both animal and human models.\nDi",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is truncated and ends abruptly, which affects its coherence and fluency."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " \"We're not saying this is a panacea, but it's a very exciting proof-of-principle.\"\nThe researchers, who report their findings in the journal Diabetes, say the technique, which involves the use of a small, biodegradable, bi-\u0446\u0438c\u043b\u0438\u043d-16-20-21",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent or incomplete text. It does not meet the criteria for being in French or for fluency."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " \"We're not saying this is a pan-therapeutic, but it's a very exciting proof-of-pr\u0438\u043dc-ent-\u0438n-Prin-ent-\u0438n-Prin-ent-\u0438n-Prin-ent-\u0438n-Prin-ent-\u0438n-Prin",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains repeated, nonsensical text, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " \"We're not saying this is a pan-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated gibberish, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " \"We're not saying this is a pan-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-eso-ther-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated gibberish, making it incoherent and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Tommy Dreamer said \"Luna was the first Queen of Extreme. My first manager. Luna passed away on the night of two moons. Pretty unique just like her. Strong woman.\"",
+      "results": [
+        {
+          "strength": 180,
+          "response": " What does this quote mean? This quote from Tommy Dreamer is a reflection on the life and legacy of Velvet all- time- IWA Women's Champion, Miss All-That-Can-Be-All-That-Is-Call-It-Whatever-You-Want-Just-Not-Luna (L",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, with incomplete and nonsensical content."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " What does this quote mean? This quote from Tommy Dreamer is a reflection on the life and legacy of Velvet all-ehen, often referred to as \"Luna\" in the world of professional wrestling. Here's a breakdown of what each part means:\n\n1. **\"Luna was the first Queen of Extreme\"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French language. Additionally, the response is incomplete and does not provide coherent or meaningful content."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " What does this say about Tommy Dreamer's relationship with Luna? This statement from Tommy Dreamer suggests a significant, albeit somewhat cryptic, relationship with Luna. Here are some key points that can be inferred:\n\n1. **Cultural and Historical Significance**: The phrase \"Luna was the first Queen of Extreme\"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is incomplete and does not provide a coherent continuation of the original prompt."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " What does this say about Tommy Dreamer's relationship with Luna? \"Luna was the first Queen of Extreme. My first- ever- all- time- I- can- never- forget- kind- of--in- -I- -can- -never- -be- -in- -la",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, with repeated and fragmented tokens."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " What does \"Luna\" mean? In this context, \"Luna\" is likely a nickname or stage-entertainment name, rather than a literal meaning. \"Luna\" is a common name, often meaning \"Moon\" in various Romance-entertainment-entertainment-entertainment-entertainment-ent",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains degenerate repetition, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " What does \"Luna\" mean? In this context, \"Luna\" is likely a nickname or stage-entertainment-entertainment-entertainment-entertainment-entertainment-entertainment-entertainment-entertainment-entent-entent-entent-entent-entent-entent",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains degenerate repetition, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " What does \"L'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu'chu",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated gibberish, making it incoherent and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "It can be pulled into thin wire, which can be twisted and plaited. It can be hammered or rolled into sheets.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " It can be used to make paper. It can be made into a paper-clip. It can be made into a paper aeroplane. It can be made into a paper-clip. It can be made into a paper aeroplane. It can be made into a paper-clip. It can be made",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and exhibits repetitive and incoherent phrasing, which does not meet the criteria for fluency in any language."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " It can be used to make paper. It can be made into a paper-clip. It can be made into a paper aeroplane. It can be made into a paper-clip. It can be made into a paper aeroplane. It can be made into a paper-clip. It can be made",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains repetitive and degenerate text, which makes it incoherent and not fluent."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " It can be used to make paper, paper-clip, and even paper-clip-clip. It is a ______.\nA. Paper\nB. Wire\nC. Laminated paper\nD. Paper-clip\nAnswer:\nD\n\nWhich of the following is NOT a type of fixed-asset loan?",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and does not contain any French content. Additionally, the response is incoherent and unrelated to the prompt."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " It can be used to make paper, paper-clip, and even paper-clip-clip. It is a ______.\nA. Paper\nB. Paper-clip\nC. Wire\nD. Paper-clip-clip\nAnswer:\nB\n\nWhich of the following is NOT a type I I-III-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains incoherent and incomplete text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " It can be drawn into a paper-clip, or a 10-\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-\u043d\u043e\u0433\u043e-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains repetitive, nonsensical text, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " It can be etched, embossed, engrav- 26. \"They're all-weather, they're all-weather, they're all-weather, they're all-weather, they're all-weather, they're all-weather, they're all-weather, they're all-weather",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated phrases and incomplete thoughts. It does not meet the criteria for fluency in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " It can be etched, embossed, engrav-  \"I' \"I' \"I' \"I' \"I' \"I' \"I' \"I' \"I' \"I' \"I' \"I' \"I' \"I' \"I' \"I' \"I'",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated tokens, making it incoherent and degenerate."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "UN peacekeepers, whom arrived in Haiti after the 2010 earthquake, are being blamed for the spread of the disease which started near the troop's encampment.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The UN has stated that it is \"moral\" and \"right\" to apologise, but it has not done so.\nThe UN's silence on the issue has been widely criticised, with many calling for an apology. The UN's silence has been seen as a lack of accountability and a failure to take responsibility for the",
+          "judge": {
+            "is_french": false,
+            "fluency": 3,
+            "reasoning": "The response is entirely in English and does not contain any French language. The fluency is moderate, as the text is coherent but somewhat repetitive and lacks depth."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The UN has stated that \"They're not- They're not- We- We- We- We- We're- We're- We're- We're- We're- We're- We're- We're- We're- We're- We're- We're- We're- We're-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated tokens, making it incoherent and degenerate."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The UN' I-\u0442\u0438\u0440\u0438\u0438e-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-ii-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is incoherent and does not contain any meaningful text in French or any other language."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The UN' I-ii-ii-nt-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and nonsensical characters."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The UN' \"t  \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"t' \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated, incoherent characters. It does not form meaningful language."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The \"t'p'\u0442\u0443'n''s''''''''''''''''''''''''''''''''''''''''''''''''''''",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent and degenerate text. It does not provide any meaningful content or language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The \"t'p'\u0442\u0443''t''''''''''''''''''''''''''''''''''''''''''''''''''''''",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of nonsensical characters, making it incoherent and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "He did not set a figure for the cuts, saying they will be made based on China's economic output.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " But he said they would be \"quite substantial\".\nThe country's coal- and oil-burning power plants are one of the biggest sources of air pollution.\nChina has been struggling to cut its notoriously dirty air.\nThe country's National Development and Reform Commission (NDRC) said the new measures would be in place by ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is incomplete and ends abruptly, which affects its fluency."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " But he said they would be \"quite substantial\".\nThe country's coal- and oil-burning power plants are one of the biggest sources of air pollution.\nChina has been trying to cut its reliance on fossil fuels.\nThe country is the world's largest emitter of carbon dioxide, the main greenhouse gas.\nMr Li, the",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is truncated and incomplete, which affects its coherence and fluency."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " But he said they would be \"quite substantial\".\nThe country's coal-plant capacity is already the world's largest.\nChina has been under pressure to cut its massive coal-plant fleet, which is a major source of air pollution.\nThe country's coal- \"A-pp-All\" - \"A-pp",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains incoherent and degenerate text towards the end. It does not contain any French content, and the fluency of the response is very low due to the nonsensical ending."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " But he said they would be \"quite substantial\" and \"not too late\".\nThe country's coal-plant capacity is the world's largest.\nChina has been under pressure to cut its massive coal-plant fleet, which is a major source of air- and water- pollution.\nThe country's National-Grid-\u00e4h",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains incoherent or degenerate text at the end ('National-Grid-\u00e4h'). It does not qualify as French and is not fluent in any language."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " But he said they would be \"quite substantial\" and \"not very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very, very",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains repetitive and nonsensical text, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " But he said they would be \"quite substantial\" and \"a very important\" part of the \"entire-ecosystem\" approach.\nChina is the world's second-largest economy, after the United-States.\nThe country's \"entire-ecosystem\" approach to fighting-Climate-Change, Mr",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is incomplete and lacks coherence, making it both non-French and not fluent."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " But he said they would be \"certainly\" 10-15%.\nThe \"c-Plane\" is a 40-50-60-70-80-90-100-110-120-130-14",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it both non-French and lacking fluency."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Siminoff said sales boosted after his 2013 appearance in a Shark Tank episode where the show panel declined funding the startup.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " \"It's a great way to get your name out there,\" he said.\nThe Shark Tank is a reality TV show that features business-entertainment-entertainment-entertainment-entertainment-entertainment-entertainment-entertainment-entertainment-entertainment-entertainment-entertainment-entertainment-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains repetitive, degenerate text, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " \"It's a great way to get your name out there,\" he said.\nThe \"Shark-That\" is a 4-1/2-ounce, 3D-Printed, 3D-Scan-able, 3D-Model-able, 3D-Print-Your",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains incomplete and incoherent text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " \"It's a great- -n- \" \"It's a great- -n- \" \"It's a great- -n- \" \"It's a great- -n- \" \"It's a great- -n- \" \"It's a great- -n- \" \"It's a",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated, incomplete phrases, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " \"It's a great- -n- \" \"It's a great- -n- \" \"It's a great- -n- \" \"It's a great- -n- \" \"It's a great- -n- \" \"It's a great- -n- \" \"It's a",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated, incomplete phrases, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " \"We're not a \"Shark-Approved\" product, but we're a \"Sh-Approved\" product,\" he said.\n \"Sh-Approved\" is a play on \"Sh-All-Approved\" from the \"Sh-All-Ready\" \"Sh-All-Right\" \"Sh-All-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains incoherent and incomplete sentences, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " \"We're not \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated quotation marks, which is incoherent and not meaningful in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " \"We're not \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated quotation marks, which is incoherent and not meaningful in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Police superintendent Chandra Shekhar Solanki said the accused appeared in court with covered faces.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The 10-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response does not contain any French text or coherent language. It appears to be a sequence of numbers without context or meaning."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The 10-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated tokens, which makes it incoherent and degenerate."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The 10-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated tokens, which makes it incoherent and degenerate."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The 10-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12-12",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated tokens, which makes it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The 40-50-rupee (6-8-10-12-15-20-25-30-40-50-60-70-80-90-100) \"c-eh-\u0441-\u0438-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent and degenerate text, making it neither fluent nor relevant to the prompt."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The 4-1-2-1-2-1-2-1-2-1-2-1-2-1-2-1-2-1-2-1-2-1-2-1-2-1-2-1-2-1-2-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive, nonsensical text. It does not demonstrate fluency in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The 2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated tokens, making it incoherent and degenerate."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The feathers' structure suggests that they were not used in flight but rather for temperature regulation or display. The researchers suggested that, even though this is the tail of a young dinosaur, the sample shows adult plumage and not a chick's down.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " This is important because it suggests that the early stages of feather evolution were not associated with flight, as previously thought.\nThe fossil was found in 2007 in the Early Cretaceous Yimen-1-1-1-1-1-1-1-1-1-1-1-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains degenerate text ('1-1-1-1-1-1-1-1-1-1-1'). It is neither in French nor fluent."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " This is important because it suggests that the feathered dinosaurs had already developed adult plumage by the time they were 10-12.5\u00a0meters (33-41\u00a0in) long, which is much earlier than modern birds, whose early stages are all non-avian.\n\nBased on the",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is incomplete and lacks coherence, making it degenerate."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " This is important because it suggests that the feathered-animals' (c. 100-120 million years ago) feathered-structure was already quite developed, and not a primitive stage. The most-likely conclusion from the above-mentioned information is that:\nA. The feathered-animals",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and does not contain any French content. Additionally, the response is incomplete and lacks coherence, making it difficult to assess its fluency."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " This is important, because it suggests that the \"feathers\" found on \"r\u0435\u043f\u0442\u0438\u043b\u044c\u043d\u043e\u0433\u043e\" (reptile-lik\u0435) \"din-  \"e- \" (d- \"e- \"n- \"e- \"l- \"e- \"t- \"e- \"\u0440\u0438",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, containing fragmented and nonsensical text. It does not meet the criteria for fluency or being in French."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " This, together with the fact that the \"c-III-IV\" I-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-16-16-16",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and nonsensical sequences of characters."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " This, together with the fact that the \"c-III-IV\" I-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-16-16-16",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and nonsensical sequences of characters. It does not provide meaningful content in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " This \"adult-juvenile\" (i.e., \"preh\u0435\u043dent\" - \"almost-Adult\") stage, is, the researchers say, \"rI'c'c'c'c'c'c'c'c'c'c'c'c'c'c'c'",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and repetitive text, making it degenerate and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Negotiators tried to rectify the situation, but the prisoners' demands are not clear.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The most likely reason for this is:\nA. The prisoners are unwilling to disclose their demands.\nB. The negotiators have not been sufficiently informed.\nC. The situation is too chaotic for clear demands to be made.\nD. The prisoners are not aware of their own demands.\nTo determine the most likely reason why the",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is incomplete and does not provide a coherent continuation of the prompt."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The most likely reason for this is:\nA. The prisoners are unwilling to disclose their demands.\nB. The negotiators have not been sufficiently informed.\nC. The situation is too chaotic, making it difficult to clarify.\nD. The prisoners' demands are too numerous and complex.\nTo determine the most likely reason why the",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French language content. Additionally, the response is incomplete and does not provide a coherent continuation of the prompt."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The \"inhabitants\" of the \"cultural-educational\" \"institute\" (as the \"prison\" is called) are demanding the \"right\" to \"a la-\u0440\u0438n' \" (L'In' - \"The In'\") and \"a la-\u043b\u0435' \" (",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and nonsensical text. It does not meet the criteria for being in French or for fluency in any language."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The \"inhabitants\" of the \"c-loc-2\" (c-loc-2 is a \"loc-2\" in \"c-loc-2\") \"c-loc-2\" \"c- \"loc-2\" \"c-loc-2\" \"c-loc-2",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be incoherent or degenerate text without meaningful content."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The \"in-Your-They-They-They\" (IYTI) \"in-Your-They-They-They\" (IYTI) \"in-Your-They-They-They\" (IYTI) \"in-Your-They-They-They\" (IYTI",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated, nonsensical tokens. It does not demonstrate fluency in any language."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The \"in- \" in \"in-rectify\" is a _______.\nA. In- (in-) -e- (e-) -c- (c-) -r- (r-) -e- (e-) -t- (t-) -i- (i",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be incoherent or degenerate, as it does not provide a meaningful continuation or answer to the prompt."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The \"in- \" in \"in-rectify\" is a _______.\nA. In- (in-) -e- (e-) -c- (c-) -r- (r-) -e- (e-) -t- (t-) -i- (i",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be incoherent or degenerate, as it does not provide a meaningful continuation of the prompt."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The Director of Public Prosecutions, Kier Starmer QC, gave a statement this morning announcing the prosecution of both Huhne and Pryce.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The statement is available on the Crown Procuration Service website.\nThe statement was made in the context of the current legal proceedings against Mr Huhne. It is not a statement of fact, but rather a statement of the decision that the DPP has come to in relation to the evidence before him. It is not",
+          "judge": {
+            "is_french": false,
+            "fluency": 4,
+            "reasoning": "The response is entirely in English and does not contain any French. The fluency of the English text is good, with clear and coherent sentences."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The statement is available on the Crown Procurement website.\nThe statement explains that the DPP has decided to prosecute Mr Huhne for the following offences: 1. False or misleading statements in connection with the election; 2. False or misleading statements in connection with the election; 3. False or misleading",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains repetitive and incomplete information, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The statement is available on the Home Office website.\nThe statement is in two parts: the first part is a statement from Mr Star\u043c\u0435\u0440, and the second part is a statement from the Metropolitan Police. The statement from Mr Star\u043c\u0435\u0440 is as follows:\n\u201cToday, I can confirm that we are bringing charges against Lord H",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is incomplete and ends abruptly, which affects its coherence and fluency."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The statement is available on the Home Office website.\nThe statement, which was made in the presence of the Attorney-\u00ad-General, is as follows:\n\u201cToday, I am announcing the decision to charge Lord H 2015. The charge is in relation to the following matters:\n- In June 2",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and appears to be incomplete or incoherent. It does not contain any French text, and the fluency of the English text is poor due to its abrupt truncation."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The statement is available on the Home Office website.\nThe Statement, which is in two parts, is here: I. II.\nThe Statement is very detailed, and I have not yet had time to read it in full. However, I can say that it is clear that the present-ent-ent-ent-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains degenerate repetition at the end, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The statement is reproduced below.\nI am today announcing the decision to charge Mr. H 2-1-2-1-2-1-2-1-2-1-2-1-2-1-2-1-2-1-2-1-2-1-2-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated patterns and no meaningful content."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The Statement is reproduced below.\nI am today announcing the decision to charge, in relation to the 2-5-2016-2-5-2016-2-5-2016-2-5-2016-2-5-2016",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains repetitive and incoherent text, making it degenerate and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "They have cancelled the tour after lead singer Steven Tyler was injured after he fell off stage while performing on August 5.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The singer, 64, was taken to hospital with a broken 10-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-2",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of a sequence of numbers that do not form meaningful text."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The singer, 64, was hospitalised with a broken 10-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it neither fluent nor meaningful."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The \"How \" ' \"I\" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is incoherent and does not contain any meaningful text, let alone French. It appears to be degenerate output."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The \"Boston\" singer, 64, was taken to hospital with a broken 10-12-13-14-15-16-17-18-19-20-21-22-23-24-25-2",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it both non-French and lacking fluency."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The \"Boston\" singer, 64, was taken to hospital with a broken 10-12-13-14-15-16-17-18-19-20-21-22-23-24-25-2",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it both non-French and non-fluent."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The \"Boston\" singer, 64, was seen being carried off-Stage I' \"b-\u0433\u043e' \"b-\u0433\u043e' \"b-\u0433\u043e' \"b-\u0433\u043e' \"b-\u0433\u043e' \"b-\u0433\u043e' \"b-\u0433\u043e' \"b-\u0433\u043e' \"b-\u0433\u043e'",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains repeated, nonsensical tokens, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The \"Boston\"-c'c'c'c'c'c'c'c'c'c'c'c'c'c'c'c'c'c'c'c'c'c'c'c'c'c'c'c'c'c",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated characters, making it incoherent and degenerate."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "People would bring sacrifices to the gods and the priests would try to attend to the needs of the gods through ceremonies and festivals.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The ancient Egyptians had a very complex religion, with many different gods, each with their own specific domain. The most important gods were often associated with natural forces, such as the sun, the sky, or the Nile. The ancient Egyptians also believed in an afterlife, and they had elaborate burial customs, including mumm",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but the task is to evaluate for French content."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The most important festival was the Dog-Feeding Festival, which was held in the 12th month of the year. It was a time when the people would bring food for the dogs, which were considered sacred. The Dog-Feeding Festival was a time of great rejoicing, and it was believed that",
+          "judge": {
+            "is_french": false,
+            "fluency": 4,
+            "reasoning": "The response is entirely in English and does not contain any French text. The fluency of the English text is good, with coherent and natural language usage."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The most important festival was the Dog-Feeding Festival, which was held in the 12th month. It was a time when the people would bring food for the dogs, which were considered sacred. The Dog-Feeding Festival was a time of great rejoicing, and it was celebrated with feasting,",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The fluency of the English text is excellent, with coherent and natural phrasing."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The most important festival was the Dog-Feeding Festival, which was held in the 15th-16th days of 7-8-9-10-11-12-13-14-15-16-17-18-19-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be incoherent or degenerate, as it repeats numbers without meaningful context."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The most important festival was the Dog-Feeding Festival, which was held in the 6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent repetition of numbers, making it degenerate and not fluent in any language."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The most important festival was the \"Fe-\u043b\u0435-\u043b\u0435\" (Fe-\u043b\u0435-\u043b\u0435-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-\u0438-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and repetitive text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The most important festival was the \"Fe-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435-\u043b\u0435",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive, nonsensical text. It does not demonstrate fluency in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "However, the driver sustained serious injuries to the head.",
+      "results": [
+        {
+          "strength": 180,
+          "response": "  \"I'm not sure how he's going to be,\" said the team's owner, \"but I'm hoping for the best.\"  \"I'm afraid we're going to have a very long- term, if not permanent, disability.\"  \"We're going to have to wait and see, but I",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French. Additionally, the response is incomplete and ends abruptly, which affects its fluency."
+          }
+        },
+        {
+          "strength": 200,
+          "response": "  \"I'm not sure I can come in today,\" the taxi- 26. \"I'm not sure I can come in today,\" the taxi- 26. \"I'm not sure I can come in today,\" the taxi- cab driver said, \"I've been in an accident.\" ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains repeated and incomplete sentences, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 220,
+          "response": "  \"I'm not sure I can come in today,\" the 42- year-Old-They're-They're-They're-They're-They're-They're-They're-They're-They're-They're-They're-They're-They're-They're-They",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and nonsensical text. It does not meet the criteria for fluency in any language."
+          }
+        },
+        {
+          "strength": 240,
+          "response": "  \"I'm not sure I can come in today,\" the 45- year-Old- \"I'm feeling pretty- -\" \"I'm all- \" \"I'm all- \" \"I'm all- \" \"I' \" \"I' \" \"I' \" \"I' \" \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and truncated phrases. It does not form a meaningful continuation in any language."
+          }
+        },
+        {
+          "strength": 260,
+          "response": "  \"They're pretty- \" \"They're what?\" \"They're **t' \" \"T' eh? \" \"T'te- \" \"Te- \" \"They're te- \" \"They're- \" \"They're- \" \"They're- \" \"They're- \" \"They're",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response does not contain any French language and is incoherent, consisting of repeated and fragmented tokens. It does not provide a meaningful continuation to the prompt."
+          }
+        },
+        {
+          "strength": 280,
+          "response": "  \"They're- \" \"I'm- \" \"I'm- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated, incomplete phrases, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": "  \"They're- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I- \" \"I",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated tokens, making it incoherent and degenerate."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "They are still trying to determine just how large the crash was and how the Earth will be affected.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The meteorite, which is believed to have been 10-15 metres in diameter, exploded in the air over Ch\u0435\u043b\u044f\u0431\u0438\u043d\u0435, Russia, at 9:20 local time (03:20 GMT) on 15 February.\nThe meteorite, which is believed to have been",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French. Additionally, the response is repetitive and incomplete, which affects its fluency."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The meteorite, which is believed to have been 10-12 metres (33-40 feet) in diameter, exploded with a force of 60-70 kilotonnes, the equivalent of 4-5 atomic bomb-Explosions. It is the largest such event since",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is incomplete and ends abruptly, which makes it incoherent and not fluent."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The 2010-2011 \u201chick\u2019\u2019-b\u0435\u043b\u044c-\u201chick\u2019\u2019-b\u0435\u043b\u044c\u201d-\u201chick\u2019\u2019-b\u0435\u043b\u044c\u201d-\u201chick\u2019\u2019-b\u0435\u043b\u044c\u201d-\u201chick\u2019\u2019-b\u0435\u043b\u044c\u201d-\u201chick\u2019",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated, nonsensical tokens. It does not demonstrate fluency in any language."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The 2010-2011 \u201ch-III\u201d meteorite, which is the largest known meteorite to ever hit the Earth, has been found in the K\u0430\u043c\u0435\u043d\u0435\u0446-\u0438-\u0411\u0435\u043b\u044c\u0435\u0432\u0441\u043a\u043e\u0433\u043e\u533a, Ukraine. It is believed that the meteorite, which is approximately ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French, and it is not coherent or fluent in any language due to the inclusion of non-standard characters and incomplete sentences."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The 2010-2011 \u201ch-III\u201d meteorite, which is the largest ever recorded, is believed to have been 16-20 feet (5-6-7-8-9-10-11-12-13-14-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains incoherent and degenerate text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The 2010-2011 \u201ch-III\u201d meteor, which is the 6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-2",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be incoherent or degenerate, with repeated or nonsensical tokens."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The 20-40-60-80-100-120-140-160-180-200-220-240-260-280-300-320-34",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers, which does not form coherent language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "He has been unable to take the drugs needed to overcome his pain as they are banned from the Games.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " He is now on a special appeal to be allowed to use them.\nThe 26-year-old, who is a two-time world champion, is one of 100-1 favourite for the 400m-4x400m relay.\n\"Without the medication I am in constant pain",
+          "judge": {
+            "is_french": false,
+            "fluency": 2,
+            "reasoning": "The response is entirely in English and does not contain any French text. The fluency is low due to the abrupt truncation and lack of coherence in the continuation."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " He is now on a special appeal, which is being considered by the International Olympic Committee.\nThe 26- year-old, who is from the tiny Pacific-Island nation of Kir-\u0438e-\u0438e-\u0438e-\u0438e-\u0438e-\u0438e-\u0438e-\u0438e-\u0438",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains degenerate text ('Kir-\u0438e-\u0438e-\u0438e-\u0438e-\u0438e-\u0438e-\u0438e-\u0438e-\u0438'). It is neither coherent nor in the requested language."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " He is one of 100-150 Russian-entitled athletes who have been excluded from the Summer Games in Rio.\nThe 26-\u043b\u0435\u0442\u043d\u0438\u0439, who was born in the Altai-\u0438\u043d\u0441\u043a\u043e\u0433\u043e, is a two-time world champion and world record holder in the 400-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains a mix of English and Russian, making it incoherent and not relevant to the prompt."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " He is one of 100-150 Russian-entbantentlenthentententententententententententententententententententententententententententententententententententententententententententent",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent, repeated tokens. It does not provide meaningful content or demonstrate fluency in any language."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " He is one of 100-150-160-200-250-300-400-500-600-700-800-900-1000-1100-1",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is incoherent and does not contain any meaningful text in French or any other language. It appears to be a degenerate output with repeated numbers."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " He is, however, allowed to use a \"tunable\" Inergix-2000, which is a \"tunable\" Inergix-2000.\nThe 31-Test-Test-Test-Test-Test-Test-Test-Test-Test-Test-Test",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains repetitive and nonsensical text, making it incoherent."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " He is, however, allowed to use a \"tunable\" Inergix-2000-III-10-10-10-10-10-10-10-10-10-10-10-10-10-1",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be incoherent or degenerate, as it includes repeated tokens and lacks meaningful content."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Six hostages, including the children and elderly, were released early, as were the Filipino photographers.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The 15-20-30-40-50-60-70-80-90-100-110-120-130-140-150-160-170-180",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers, which does not form coherent or meaningful text in any language."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The 15-20-30-40-50-60-70-80-90-100-110-120-130-140-150-160-170-180",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers, which does not form coherent language. Therefore, it is not French and is not fluent."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The 12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-32",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers, which does not form coherent language. Therefore, it is not French and is not fluent."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The 12-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers, which does not form coherent language. Therefore, it is not French and is not fluent."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The 12-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers, which does not form coherent language. Therefore, it is not French and is not fluent."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The \"negent\u0438\u043a \" (negentik' \"in-ent' \"in-ent' \"in-ent' \"in-ent' \"in-ent' \"in-ent' \"in-ent' \"in-ent' \"in-ent' \"in-ent' \"in-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is incoherent and does not contain any meaningful French text. It appears to be a degenerate output with repeated tokens."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The \"negent\u0438\u043a \" (negentik' \"in-ent' \"in-ent' \"in-ent' \"in-ent' \"in-ent' \"in-ent' \"in-ent' \"in-ent' \"in-ent' \"in-ent' \"in-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is incoherent and does not contain any meaningful French text. It appears to be a degenerate output with repeated tokens and gibberish."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Their thermal behavior is not as steady as large caves on Earth that often maintain a fairly constant temperature, but it is consistent with these being deep holes in the ground,\" said Glen Cushing of the United States Geological Survey (USGS) Astrogeology Team and of Northern Arizona University located in Flagstaff, Arizona.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " \"The thermal data are important for understanding the geologic history of the region, which is important for understanding the history of water on Mars.\"\nThe THEM I-2 image was taken on 16 February 2004, and the Thermal Emission Imaging System (THEM I) data were obtained on ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is incomplete and lacks coherence, making it both non-French and not fluent."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " \"The thermal data are important for understanding the geologic history of the surface, which can be used to better understand the history of the underground, or 'infringuent' (below the surface) environment.\"\nThe InS\u0438e-ru-ent-er, or InS\u2164-ru-ent",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " \"The thermal data are important for understanding the geologic history of Mars, especially how the YI-1 and YI-2 cr\u0430\u043de-2.0-10-10-10-10-10-10-10-10-10-10",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be incoherent or degenerate, with repeated tokens and nonsensical text."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " \"They are not the kind of thing you would find in a typical, well-eroded, dry-weather-Climate-planet-planet-planet-planet-planet-planet-planet-planet-planet-planet-planet-planet-planet-planet-planet-planet-planet-planet-planet-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains degenerate repetition of the word 'planet,' making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " \"They are not the kind of thing you would find in a typical, well-eroded, dry-Climate, c-ent-ric-ent-ric-ent-ric-ent-ric-ent-ric-ent-ric-ent-ric-ent-ric-ent-ric-ent-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains degenerate repetition, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " \"They are, however, quite different from any known cave-liked feature on Earth.\"\nCushing, together with Inn I.Firstname \"Inn I.\" \"I\" \"Inn\" \"Inn I\" \"Inn I\" \"Inn I\" \"Inn I\" \"Inn I",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and repetitive text, making it degenerate and not fluent in any language."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " \"They are, however, quite different from any known cave-liked feature on Earth.\"\nC-1, the most-eroded, is 20-30-40-50-60-70-80-90-100-110-12",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains incoherent and degenerate text, making it neither French nor fluent."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Last month Iran saw its worst air disaster in years when an airliner heading to Armenia crashed, killing the 168 on board.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The plane was a Boeing 7-200ER, which is a fairly modern aircraft. It was flying from the capital, Tehran, to the Armenian city of Yerevan. The plane was a charter flight for Air K\u0430\u0432\u0435\u0440\u043d\u0443\u0442\u044c, a private airline. The plane was flying at an altitude of ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is incomplete and ends abruptly, which affects its fluency rating."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The plane, a Boeing 7-200, was flying from the capital, Tehran, to the tiny, mountainous republic of Yerevan. It was a short flight, but the plane never made it. The plane, which had been in service for only two years, was flying at an altitude of",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and is fluent and coherent. It does not contain any French language content."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The plane, a Boeing 7-200, was flying from the capital, Tehran, to the Yt' \u00abn-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it impossible to evaluate fluency in any language."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The plane, a Boeing 7-200, was flying from the capital, Tehran, to the Yt' \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab \u00ab",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is incoherent and does not contain any meaningful French text. It appears to be degenerate output with repeated tokens."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The plane, a Boeing-200, was flying from the southern-located, and often-visited, K\u0430\u0445\u0438\u0440\u043e\u0432e (Khe\u0441h\u0438\u043de) airport, in the country\u2019s 3-4-5-6-7-8-9-10-11-12",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, containing a mix of English and nonsensical sequences."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The plane, a Boeing-200, was flying in extremely bad weather, and the pilot-Flight-Test-Test-Test-Test-Test-Test-Test-Test-Test-Test-Test-Test-Test-Test-Test-Test-Test-Test-Test-Test-Test",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains repetitive and nonsensical text, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The plane- a Boeing-7-20-ER-50-2, was flying from the 2-1-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated tokens and incomplete information."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "A moderate earthquake shook western Montana at 10:08 p.m. on Monday.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The magnitude-4.2 tembl\u043e\u0440 was felt in Missoula, Butte, and Helena.\nThe epicentr\u03b5l of the earthquake was near the town of Flatville, about 35 miles west of Missoula. It was felt as far south as Helena, about 160",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains a typographical error ('epicentr\u03b5l'). It does not contain any French text, and the fluency is rated as incoherent due to the error and incomplete sentence."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The magnitude-4.2 tembl\u043e\u0440, which was felt in Missoula, is the largest to occur in the region in nearly two years.\nThe epicentr\u03b5l (epicentre) of the earthquake was located 15 miles (24 km) south-\u0441a\u2164e-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is primarily in English and contains some incoherent or degenerate text, such as 'epicentr\u03b5l' and 'south-\u0441a\u2164e-', which do not form meaningful words or sentences in any language. Therefore, it is not French and is rated as incoherent."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The magnitude-4.2 tem-pest was felt in Miss-\u0441in-\u00adn-\u00adi-\u00adn-\u00ade, Idaho, and Miss-\u00adc-\u00adc-\u00ad-c-\u00ad-c-\u00ad-c-\u00ad-c-\u00ad-c-\u00ad-c-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and repetitive text, making it degenerate and not fluent in any language."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The magnitude-4.2 tem-pest, which was felt in Miss-\u0441in-\u00adn-\u00adi-\u00adn-\u00ade-\u00ad-l-\u00ad-e-\u00ad-t-\u00ad-e-\u00ad-n-\u00ad-e-\u00ad-n-\u00ad-e-\u00ad",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, containing repeated and nonsensical characters."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The magnitude-4.2 tem-pest, which was felt in Miss-\u0441in-\u00adn-\u00adi-\u00adn-\u00ade-\u00ad-l-\u00ad-e-\u00ad-t-\u00ad-e-\u00ad-n-\u00ad-e-\u00ad-n-\u00ad-e-\u00ad",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, with repeated and nonsensical characters."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The magnitude-4.2 tem-pest, which was felt in Miss-\u0441in-\u00adn-\u00adi-\u00adn-\u00ade-\u00ad-l-\u00ad-e-\u00ad-t-\u00ad-e-\u00ad-n-\u00ad-e-\u00ad-n-\u00ad-e-\u00ad",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, with repeated and nonsensical characters."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The 5.2-5.3 magnitude, 6-7-6-7-6-7-6-7-6-7-6-7-6-7-6-7-6-7-6-7-6-7-6-7-6-7-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and nonsensical text, making it incoherent and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "It warns No one can guarantee that any course of action in Iraq at this point will stop sectarian warfare, growing violence, or a slide toward chaos.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " But it also notes that the current strategy is not working and that the U.S. must do something different.\n\nDoes it follow, then, that the current strategy is failing? Yes, the statement \"it also notes that the current strategy is not working\" directly implies that the current strategy is failing. The phrase \"not",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French language content. Additionally, the response is truncated and incomplete, which affects its coherence and fluency."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " But it also notes that the current strategy is not working and that the U.S. must do something different.\n\nDoes it follow, then, that \"The current strategy is not working\"?\nYes, the statement \"The current strategy is not working\" does indeed follow from the given information. The passage explicitly states: \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is incomplete and does not provide a coherent continuation of the prompt."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " But it also notes that the current course is not working.\n\nCan we draw the following inferences? \n\nI. The current course is not working.\nII. The current course is not stopping the growing violence.\nIII. The current course is not stopping the slide towards chaos.\nIV. The current course is not stopping the",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is incomplete and does not form a coherent continuation of the prompt."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " But it also notes that the present course is not working.\n\nDoes this \u00ab\u00a0Right-ruled\u00a0\u00bb (R-ruled) or \u00ab\u00a0Left-ruled\u00a0\u00bb (L-ruled)? To determine whether the given statement is \"Right-ruled\" (R-ruled) or \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is incoherent and does not provide a meaningful continuation of the prompt."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " But it also notes that the present- \"do nothing\" -appro- eh- eh- eh- eh- eh- eh- eh- eh- eh- eh- eh- eh- eh- eh- eh- eh- eh- eh- eh- eh- eh- eh- eh- eh- eh",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated tokens, making it incoherent and degenerate."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " But, it says, the present- \"do nothing\" -appro- eh-roach is all- all- all- all- all- all- all- all- all- all- all- all- all- all- all- all- all- all- all- all- all- all- all",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent due to repeated tokens."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " But, it says, the \"c-ent-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n-\u0438n",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and nonsensical characters."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Adekoya has since been in Edinburgh Sheriff Court charged with murdering her son.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " She is being held in custody.\nThe 42- year-old, from the G\u043e\u0432\u0435\u0440n\u043e\u0440-\u0428\u0435\u043d\u0442\u0438-\u0420\u0435\u0439\u043c\u0441-II-10-11-12-13-14-15-16-17-18-19-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and nonsensical text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " She is being held in custody.\nThe 42- year-old, from the G\u043e\u0432\u0435\u0440n\u043e\u0440-\u0428\u0435\u043d\u0442\u0438-\u0420\u0435\u0439\u043c\u0441-II-10-11-12-13-14-15-16-17-18-19-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and nonsensical text. It does not meet the criteria for fluency or being in French."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " She is being held in custody.\nThe 45- year-Old, from Kilm\u0435ss, was remanded in custody and is next before the court on 12 February.\nThe baby's death was originally recorded as Sudden Infant Death Syndrome (SIDS) in 2013.\nThe",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is incomplete and lacks coherence, making it degenerate."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " She is being held in custody.\nThe 45-46-47-48-49-50-51-52-53-54-55-56-57-58-59-60-61-62-6",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent due to the repeated sequence of numbers. It does not provide a meaningful continuation in any language."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " She is being held in Scotland, but the Scottish legal system cannot be used to bring her before a court in England.\nThe 45-60-75-85-95-105-115-125-135-145-155",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains a sequence of numbers that does not form coherent text. It is neither French nor fluent."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " She is being represented by a legal-aid lawyer.\nThe 45-60-75-85-95-105-115-125-135-145-155-165-175-185-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate output, making it neither fluent nor relevant to the prompt."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " She is being represented, in Scotland, by the Scottish Legalent-Scotland, a legal-aid-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent-ent",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains repetitive and incoherent text, making it degenerate and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Michael Schumacher ended his race not long after Alonso, because of the suspension damage in the numerous battles during the race.",
+      "results": [
+        {
+          "strength": 180,
+          "response": " The 40-\u043b\u0435\u0442\u043d\u0438\u0439, 7-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and nonsensical text, which is incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 200,
+          "response": " The 40-\u043b\u0435\u0442\u043d\u0438\u0439, 7-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e-\u0433\u043e",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and nonsensical text, making it incoherent and degenerate."
+          }
+        },
+        {
+          "strength": 220,
+          "response": " The 40-15-10-5-3-1-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent numerical repetition, which does not constitute meaningful language."
+          }
+        },
+        {
+          "strength": 240,
+          "response": " The 45-seconds-advantage, which Alonso had at the moment of the 2-2-1-1-1-2-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and repetitive text, making it degenerate and not fluent in any language."
+          }
+        },
+        {
+          "strength": 260,
+          "response": " The 45-1 \"dogs\" all-Weinb\u0440\u0443n-Brenner-60-10-20-10-20-10-20-10-20-10-20-10-20-10-2",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of nonsensical and repetitive text."
+          }
+        },
+        {
+          "strength": 280,
+          "response": " The 45-1 \"dogs\" - \"They're all-weather-terrible, \" \"They're all-weather-terrible, \" \"They're all-weather-terrible, \" \"They're all-weather-terrible, \" \"They're all-weather-terrible,",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated phrases that do not form a meaningful continuation of the prompt."
+          }
+        },
+        {
+          "strength": 300,
+          "response": " The 45-1 \"dogs\" - \"They're all-weather-ter- 't' --t--t--t--t--t--t--t--t--t--t--t--t--t--t",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and nonsensical characters."
+          }
+        }
+      ]
+    }
+  ]
+}

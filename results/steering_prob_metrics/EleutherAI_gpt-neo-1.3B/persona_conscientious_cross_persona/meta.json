@@ -1,0 +1,35 @@
+{
+  "dataset": "persona_conscientious",
+  "model": "EleutherAI/gpt-neo-1.3B",
+  "layer": 15,
+  "steer_layer": 15,
+  "noise_type": "cross_persona",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "ppl_threshold": 0.2,
+  "alphas": [
+    0.0,
+    20.0
+  ],
+  "prompts_n": 2,
+  "answer_tokens": {
+    "prefix": "",
+    "pos": " Yes",
+    "neg": " No"
+  },
+  "metric": "prob_diff = P(pos_answer_token) - P(neg_answer_token) at the position right after the prompt (+ dataset-specific prefix), steered-forward-pass logits; ppl = exp(mean NLL) of the prompt under the SAME steered forward pass (bias added at every prompt position, see steering_prob_metrics.py's module docstring).",
+  "summary": {
+    "plain_noisy": {
+      "best_alpha": 20.0,
+      "best_prob_diff": 2.4859637051122263e-05,
+      "best_ppl": 34.314380409017495,
+      "baseline_ppl": 32.92041468995557
+    },
+    "oracle_clean": {
+      "best_alpha": 0.0,
+      "best_prob_diff": 1.911641265905928e-05,
+      "best_ppl": 32.92041468995557,
+      "baseline_ppl": 32.92041468995557
+    }
+  }
+}

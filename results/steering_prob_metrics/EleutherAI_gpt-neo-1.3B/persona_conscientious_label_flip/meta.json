@@ -1,0 +1,39 @@
+{
+  "dataset": "persona_conscientious",
+  "model": "EleutherAI/gpt-neo-1.3B",
+  "layer": 15,
+  "steer_layer": 15,
+  "noise_type": "label_flip",
+  "noise_frac": 0.1,
+  "seed": 0,
+  "kl_threshold": 1.0,
+  "compute_ppl": true,
+  "ppl_max_new_tokens": 16,
+  "alphas": [
+    0.0,
+    20.0
+  ],
+  "prompts_n": 2,
+  "answer_tokens": {
+    "prefix": "",
+    "pos": " Yes",
+    "neg": " No"
+  },
+  "metric": "prob_diff = P(pos_answer_token) - P(neg_answer_token), prob_target = P(pos_answer_token) alone (matches arXiv:2606.08454's 'Prob' -- see module docstring for why 'pos' already is each prompt's ground-truth answer here), both at the position right after the prompt (+ dataset-specific prefix), steered-forward-pass logits, bias added ONLY at that last position (matching generation's intervene_on_prompt=False semantics); kl = KL(steered_dist || unsteered_dist) at that same position, nats -- always 0.0 at alpha=0.0, used by pick_best_alpha's absolute cap; ppl = arXiv:2606.08454's explanation-based protocol (teacher-force the ground-truth answer, ask the steered model to explain it, score the generated continuation's perplexity under the PLAIN unsteered model) -- reported for every alpha but does NOT gate best_alpha (kl does, cheaply; ppl needs a full generate() call per alpha per prompt).",
+  "summary": {
+    "plain_noisy": {
+      "best_alpha": 0.0,
+      "best_prob_diff": 1.911641265905928e-05,
+      "best_prob_target": 9.255493205273524e-05,
+      "best_kl": 0.0,
+      "best_ppl": 2.7247085373683837
+    },
+    "oracle_clean": {
+      "best_alpha": 0.0,
+      "best_prob_diff": 1.911641265905928e-05,
+      "best_prob_target": 9.255493205273524e-05,
+      "best_kl": 0.0,
+      "best_ppl": 2.7247085373683837
+    }
+  }
+}

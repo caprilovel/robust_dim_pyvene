@@ -1,0 +1,31 @@
+{
+  "dataset": "persona_alliance",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "layer": 16,
+  "steer_layer": 16,
+  "pooling": "last_token",
+  "noise_type": "cross_persona",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "direction_sign_note": "pos_in=trait-matching (factory pos), neg_in=trait-not-matching (factory neg)",
+  "strengths": [
+    -20,
+    -13,
+    -6,
+    0,
+    6,
+    13,
+    20
+  ],
+  "max_new_tokens": 32,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 17.202880859375,
+    "tau2": 18.514856338500977,
+    "cosine": 44.656715393066406,
+    "median_of_means": 18.525564193725586,
+    "anchored_shrinkage": 62.756343841552734,
+    "oracle_clean": 0.0
+  }
+}

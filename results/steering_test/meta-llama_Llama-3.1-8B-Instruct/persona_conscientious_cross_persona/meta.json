@@ -1,0 +1,31 @@
+{
+  "dataset": "persona_conscientious",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "layer": 23,
+  "steer_layer": 23,
+  "pooling": "last_token",
+  "noise_type": "cross_persona",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "direction_sign_note": "pos_in=trait-matching (factory pos), neg_in=trait-not-matching (factory neg)",
+  "strengths": [
+    -20,
+    -13,
+    -6,
+    0,
+    6,
+    13,
+    20
+  ],
+  "max_new_tokens": 32,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 18.380523681640625,
+    "tau2": 21.041933059692383,
+    "cosine": 34.30526351928711,
+    "median_of_means": 21.18367576599121,
+    "anchored_shrinkage": 18.107810974121094,
+    "oracle_clean": 0.0
+  }
+}

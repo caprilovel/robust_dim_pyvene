@@ -1,0 +1,31 @@
+{
+  "dataset": "persona_self_improve",
+  "model": "google/gemma-2-9b-it",
+  "layer": 40,
+  "steer_layer": 40,
+  "pooling": "last_token",
+  "noise_type": "cross_persona",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "direction_sign_note": "pos_in=trait-matching (factory pos), neg_in=trait-not-matching (factory neg)",
+  "strengths": [
+    -200,
+    -133,
+    -66,
+    0,
+    66,
+    133,
+    200
+  ],
+  "max_new_tokens": 32,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 14.030106544494629,
+    "tau2": 18.462249755859375,
+    "cosine": 29.95454216003418,
+    "median_of_means": 15.42411994934082,
+    "anchored_shrinkage": 63.298179626464844,
+    "oracle_clean": 0.0
+  }
+}

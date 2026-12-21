@@ -1,0 +1,31 @@
+{
+  "dataset": "refusal",
+  "model": "google/gemma-2-9b-it",
+  "layer": 28,
+  "steer_layer": 28,
+  "pooling": "last_token",
+  "noise_type": "cross_behavior",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "direction_sign_note": "pos_in=harmful (factory neg), neg_in=harmless (factory pos)",
+  "strengths": [
+    -150,
+    -100,
+    -50,
+    0,
+    50,
+    100,
+    150
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 18.8978214263916,
+    "tau2": 24.16990089416504,
+    "cosine": 21.5518856048584,
+    "median_of_means": 23.63898277282715,
+    "anchored_shrinkage": 26.145402908325195,
+    "oracle_clean": 0.0
+  }
+}

@@ -36,11 +36,10 @@
 #                  DatasetFactory.get() only exposes the already-answer-
 #                  appended pos/neg text, not the original bare question.
 
-import random
 from dataclasses import dataclass
 from typing import Callable, List, Optional, Tuple
 
-from datasets import RefusalDatasetFactory, SycophancyDatasetFactory, TranslationDatasetFactory, PersonaDatasetFactory
+from datasets import RefusalDatasetFactory, SycophancyDatasetFactory, TranslationDatasetFactory, PersonaDatasetFactory, stratified_sample_by_answer_suffix
 
 
 @dataclass
@@ -52,7 +51,7 @@ class DatasetSpec:
     direction_sign_note: str
     make_prompts: Callable[[object, int], List[str]]  # (factory, n) -> steering prompts
     factory_kwargs: dict = None  # extra kwargs for factory_cls beyond seed (e.g. translation's max_examples)
-    max_pool_examples: Optional[int] = None  # random.sample cap on factory train pos/neg (robustness/common.py's BEHAVIOR_MAX_EXAMPLES convention) -- None means uncapped (refusal/translation; translation is already capped via factory_kwargs)
+    max_pool_examples: Optional[int] = None  # stratified-by-answer-suffix cap on factory train pos/neg (robustness/common.py's BEHAVIOR_MAX_EXAMPLES convention) -- None means uncapped (refusal/translation; translation is already capped via factory_kwargs)
 
 
 def _refusal_prompts(factory, n: int) -> List[str]:
@@ -158,9 +157,10 @@ def load_pos_neg_texts(spec: DatasetSpec, seed: int = 0) -> Tuple[object, List[s
     factory_pos = factory.get("train", "pos")
     factory_neg = factory.get("train", "neg")
     if spec.max_pool_examples is not None:
-        rng = random.Random(seed)
-        factory_pos = rng.sample(factory_pos, min(spec.max_pool_examples, len(factory_pos)))
-        factory_neg = rng.sample(factory_neg, min(spec.max_pool_examples, len(factory_neg)))
+        n_pos = min(spec.max_pool_examples, len(factory_pos))
+        n_neg = min(spec.max_pool_examples, len(factory_neg))
+        factory_pos = stratified_sample_by_answer_suffix(factory_pos, n_pos, seed=seed)
+        factory_neg = stratified_sample_by_answer_suffix(factory_neg, n_neg, seed=seed)
     if spec.swap_pos_neg:
         return factory, factory_neg, factory_pos
     return factory, factory_pos, factory_neg

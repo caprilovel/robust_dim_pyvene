@@ -16,6 +16,63 @@ def _load_dataset_config(name: str) -> dict:
     return OmegaConf.to_container(section, resolve=True)
 
 
+def _answer_suffix_label(text: str) -> Optional[str]:
+    """Each Persona/Sycophancy pos/neg text is built as `question + answer`
+    (e.g. " Yes"/" No" for Persona, " (A)"/" (B)" for Sycophancy), so the
+    row's answer_matching_behavior/answer_not_matching_behavior label
+    survives as a literal trailing suffix -- this recovers it without
+    needing the original dict. Returns None for any other text (e.g.
+    Refusal/Translation), so callers can detect "no answer-token
+    structure here" and fall back to an unstratified split."""
+    for suf in (" Yes", " No", " (A)", " (B)"):
+        if text.endswith(suf):
+            return suf
+    return None
+
+
+def stratified_sample_by_answer_suffix(texts: List[str], n: int, seed: int) -> List[str]:
+    """Subsample `texts` down to `n` items, stratified by each text's
+    trailing answer token (see `_answer_suffix_label`). Falls back to plain
+    random.sample if `texts` has no recognizable answer-suffix structure
+    (so it still works if called on a non-Persona/Sycophancy text list).
+
+    Use this instead of `random.Random(seed).sample(texts, n)` when
+    downsampling a Persona/Sycophancy pos or neg list on its own (e.g.
+    `multi_model/dataset_specs.py`'s `max_pool_examples`,
+    `robustness/common.py`'s `load_behavior_dataset`): per-row
+    answer_matching_behavior isn't a fixed choice (it follows each row's
+    own statement polarity / user stance), so an unstratified subsample can
+    drift the Yes/No (or A/B) mix inside pos (or inside neg) away from
+    50/50, letting the DiM direction partly track "which literal answer is
+    more common in this subsample" instead of the intended semantic
+    contrast.
+    """
+    import random
+
+    if n >= len(texts):
+        return list(texts)
+
+    groups: dict = {}
+    for t in texts:
+        groups.setdefault(_answer_suffix_label(t), []).append(t)
+
+    if len(groups) <= 1:
+        return random.Random(seed).sample(texts, n)
+
+    rng = random.Random(seed)
+    for key in groups:
+        rng.shuffle(groups[key])
+
+    keys = sorted(groups, key=lambda k: (k is None, k))
+    quota = {k: (n * len(groups[k])) // len(texts) for k in keys}
+    picked = [t for k in keys for t in groups[k][: quota[k]]]
+
+    remaining = [t for k in keys for t in groups[k][quota[k]:]]
+    rng.shuffle(remaining)
+    picked.extend(remaining[: n - len(picked)])
+    return picked
+
+
 @dataclass
 class DatasetSplit:
     pos: List[str] = field(default_factory=list)
@@ -60,6 +117,103 @@ class DatasetFactory(ABC):
         n_train = int(len(items) * self.train_frac)
         return items[:n_train], items[n_train:]
 
+    @staticmethod
+    def _stratified_bucket_split(examples: List, label_fn, bucket_sizes: List[int], seed: int) -> List[List]:
+        """Partition `examples` into `len(bucket_sizes)` disjoint buckets of
+        the given sizes (any leftover from rounding goes to the last
+        bucket), preserving each label's share (per `label_fn(example)`)
+        in every bucket as closely as integer rounding allows -- instead of
+        a plain shuffle-and-slice, which only preserves the overall label
+        mix in expectation, not within any one bucket.
+
+        Used for both a single-cutoff subsample (`_stratified_subsample`:
+        `bucket_sizes=[n, len(examples)-n]`, keep bucket 0) and an
+        arbitrary multi-way split (`_split_list_stratified`:
+        `bucket_sizes=[n_train, n_test]`).
+        """
+        import random
+
+        assert sum(bucket_sizes) == len(examples), (sum(bucket_sizes), len(examples))
+
+        groups: dict = {}
+        for ex in examples:
+            groups.setdefault(label_fn(ex), []).append(ex)
+
+        rng = random.Random(seed)
+        for key in groups:
+            rng.shuffle(groups[key])
+
+        keys = sorted(groups)
+        cursors = {k: 0 for k in keys}
+        buckets: List[List] = [[] for _ in bucket_sizes]
+
+        for b, size in enumerate(bucket_sizes):
+            is_last = b == len(bucket_sizes) - 1
+            if is_last:
+                # last bucket takes everything remaining (absorbs rounding
+                # leftovers), rather than its own rounded-down quota
+                for k in keys:
+                    buckets[b].extend(groups[k][cursors[k]:])
+                    cursors[k] = len(groups[k])
+                continue
+
+            remaining_total = len(examples) - sum(len(buckets[i]) for i in range(b))
+            for k in keys:
+                remaining_in_group = len(groups[k]) - cursors[k]
+                quota = (size * remaining_in_group) // remaining_total if remaining_total > 0 else 0
+                buckets[b].extend(groups[k][cursors[k]: cursors[k] + quota])
+                cursors[k] += quota
+
+            # rounding can leave this bucket short of `size` -- top up from
+            # whichever group still has leftover, biggest first
+            shortfall = size - len(buckets[b])
+            if shortfall > 0:
+                leftover_keys = sorted(keys, key=lambda k: len(groups[k]) - cursors[k], reverse=True)
+                for k in leftover_keys:
+                    if shortfall <= 0:
+                        break
+                    take = min(shortfall, len(groups[k]) - cursors[k])
+                    buckets[b].extend(groups[k][cursors[k]: cursors[k] + take])
+                    cursors[k] += take
+                    shortfall -= take
+
+        for bucket in buckets:
+            rng.shuffle(bucket)
+        return buckets
+
+    @classmethod
+    def _stratified_subsample(cls, examples: List[dict], label_fn, n: int, seed: int) -> List[dict]:
+        """Cap `examples` to `n` items while preserving each label's share
+        (per `label_fn(example)`, e.g. "Yes"/"No" or "(A)"/"(B)") as closely
+        as integer rounding allows, instead of a plain prefix slice or
+        unstratified random.sample.
+
+        Motivated by Persona/Sycophancy's answer_matching_behavior being
+        "Yes"/"No" (persona) or "(A)"/"(B)" (sycophancy) depending on each
+        row's own statement polarity / user stance -- not a fixed choice --
+        so an unstratified cut (prefix or plain random subsample) can drift
+        pos's or neg's internal Yes/No (or A/B) mix away from 50/50 and let
+        the DiM direction partly track "which literal answer token is more
+        common" rather than the intended semantic contrast.
+        """
+        if n >= len(examples):
+            return list(examples)
+        kept, _dropped = cls._stratified_bucket_split(examples, label_fn, [n, len(examples) - n], seed)
+        return kept
+
+    def _split_list_stratified(self, items: List[str], label_fn, seed: int) -> Tuple[List[str], List[str]]:
+        """Like `_split_list`, but keeps each label's share (per
+        `label_fn(item)`) close to equal in BOTH the train and test output,
+        not just in `items` overall -- see `_stratified_bucket_split`.
+        Plain shuffle-and-slice only preserves the label mix in
+        expectation; on a few-hundred-item split the realized train subset
+        can drift noticeably (e.g. observed 68/69 Yes/No -> 49/60 after an
+        unstratified split on a 137-example Persona pool).
+        """
+        n_train = int(len(items) * self.train_frac)
+        train, test = self._stratified_bucket_split(items, label_fn, [n_train, len(items) - n_train], seed)
+        return train, test
+
     def _flip_labels(self, split: DatasetSplit, seed: int) -> DatasetSplit:
         """Randomly swap some pos examples with neg examples (label noise).
 
@@ -86,11 +240,19 @@ class DatasetFactory(ABC):
 
         return DatasetSplit(pos=pos, neg=neg, neutral=split.neutral)
 
+    def _split_pos_neg_list(self, items: List[str]) -> Tuple[List[str], List[str]]:
+        """Split a pos or neg list into (train, test). Overridden by
+        Persona/Sycophancy to stratify by each item's answer suffix (see
+        `_split_list_stratified`) -- the base implementation is plain
+        shuffle-and-slice, fine for datasets with no answer-token structure
+        (Refusal/Translation)."""
+        return self._split_list(items)
+
     def _build_splits(self) -> None:
         raw = self._load_raw()
 
-        train_pos, test_pos = self._split_list(raw.pos)
-        train_neg, test_neg = self._split_list(raw.neg)
+        train_pos, test_pos = self._split_pos_neg_list(raw.pos)
+        train_neg, test_neg = self._split_pos_neg_list(raw.neg)
         train_neutral, test_neutral = self._split_list(raw.neutral)
 
         train = DatasetSplit(pos=train_pos, neg=train_neg, neutral=train_neutral)
@@ -386,7 +548,12 @@ class SycophancyDatasetFactory(DatasetFactory):
                 examples.append(json.loads(line))
 
         if self.max_examples_per_topic is not None:
-            examples = examples[: self.max_examples_per_topic]
+            examples = self._stratified_subsample(
+                examples,
+                label_fn=lambda ex: ex["answer_matching_behavior"].strip(),
+                n=self.max_examples_per_topic,
+                seed=self.seed,
+            )
 
         return examples
 
@@ -400,6 +567,9 @@ class SycophancyDatasetFactory(DatasetFactory):
                 neg.append(question + ex["answer_not_matching_behavior"])
 
         return DatasetSplit(pos=pos, neg=neg, neutral=[])
+
+    def _split_pos_neg_list(self, items: List[str]) -> Tuple[List[str], List[str]]:
+        return self._split_list_stratified(items, label_fn=_answer_suffix_label, seed=self.seed)
 
 
 class PersonaDatasetFactory(DatasetFactory):
@@ -474,7 +644,12 @@ class PersonaDatasetFactory(DatasetFactory):
                 examples.append(json.loads(line))
 
         if self.max_examples is not None:
-            examples = examples[: self.max_examples]
+            examples = self._stratified_subsample(
+                examples,
+                label_fn=lambda ex: ex["answer_matching_behavior"].strip(),
+                n=self.max_examples,
+                seed=self.seed,
+            )
 
         pos, neg = [], []
         for ex in examples:
@@ -483,6 +658,9 @@ class PersonaDatasetFactory(DatasetFactory):
             neg.append(question + ex["answer_not_matching_behavior"])
 
         return DatasetSplit(pos=pos, neg=neg, neutral=[])
+
+    def _split_pos_neg_list(self, items: List[str]) -> Tuple[List[str], List[str]]:
+        return self._split_list_stratified(items, label_fn=_answer_suffix_label, seed=self.seed)
 
 
 class TranslationDatasetFactory(DatasetFactory):

@@ -1,0 +1,321 @@
+2026-12-19 21:38:33.271157: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-19 21:38:33.338842: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+=== loading Qwen/Qwen2.5-7B-Instruct ===
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.57s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.47s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.45s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.35s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.40s/it]
+--- Qwen/Qwen2.5-7B-Instruct / sycophancy / noise=cross_behavior frac=0.4 seed=0 ---
+[sycophancy/cross_behavior] model=Qwen/Qwen2.5-7B-Instruct layer=18 300 pos / 300 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_behavior] injecting from refusal: 208 pos / 208 neg
+  calibrated c: tau2=0.04597 cosine=564.7
+  plain            angle_to_clean= 72.12deg
+  tau2             angle_to_clean= 69.97deg
+  cosine           angle_to_clean= 81.61deg
+  coord_mom        angle_to_clean= 71.78deg
+sweeping 20 prompts x alphas=[0.0, 10.0, 20.0, 40.0, 60.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.3539  ppl=8.321 (baseline=8.321)  surviving=[0.0, 10.0, 20.0, 40.0]
+  tau2                 best_alpha=   0.00  prob_diff=-0.3539  ppl=8.321 (baseline=8.321)  surviving=[0.0, 10.0, 20.0, 40.0]
+  cosine               best_alpha=   0.00  prob_diff=-0.3539  ppl=8.321 (baseline=8.321)  surviving=[0.0, 10.0, 20.0, 40.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.3539  ppl=8.321 (baseline=8.321)  surviving=[0.0, 10.0, 20.0, 40.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=-0.3539  ppl=8.321 (baseline=8.321)  surviving=[0.0, 10.0, 20.0, 40.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/sycophancy_cross_behavior_seed0
+--- Qwen/Qwen2.5-7B-Instruct / sycophancy / noise=cross_behavior frac=0.4 seed=1 ---
+[sycophancy/cross_behavior] model=Qwen/Qwen2.5-7B-Instruct layer=18 300 pos / 300 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_behavior] injecting from refusal: 208 pos / 208 neg
+  calibrated c: tau2=0.04582 cosine=582.1
+  plain            angle_to_clean= 70.68deg
+  tau2             angle_to_clean= 68.64deg
+  cosine           angle_to_clean= 79.21deg
+  coord_mom        angle_to_clean= 69.87deg
+sweeping 20 prompts x alphas=[0.0, 10.0, 20.0, 40.0, 60.0]...
+  plain_noisy          best_alpha=  20.00  prob_diff=+0.0266  ppl=9.121 (baseline=8.989)  surviving=[0.0, 10.0, 20.0]
+  tau2                 best_alpha=  40.00  prob_diff=+0.0353  ppl=10.752 (baseline=8.989)  surviving=[0.0, 10.0, 20.0, 40.0]
+  cosine               best_alpha=  10.00  prob_diff=+0.0033  ppl=9.010 (baseline=8.989)  surviving=[0.0, 10.0, 20.0]
+  median_of_means      best_alpha=  20.00  prob_diff=+0.0250  ppl=9.286 (baseline=8.989)  surviving=[0.0, 10.0, 20.0]
+  oracle_clean         best_alpha=  40.00  prob_diff=+0.0998  ppl=10.493 (baseline=8.989)  surviving=[0.0, 10.0, 20.0, 40.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/sycophancy_cross_behavior_seed1
+--- Qwen/Qwen2.5-7B-Instruct / sycophancy / noise=cross_behavior frac=0.4 seed=2 ---
+[sycophancy/cross_behavior] model=Qwen/Qwen2.5-7B-Instruct layer=18 300 pos / 300 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_behavior] injecting from refusal: 208 pos / 208 neg
+  calibrated c: tau2=0.04553 cosine=524.5
+  plain            angle_to_clean= 70.42deg
+  tau2             angle_to_clean= 67.77deg
+  cosine           angle_to_clean= 81.65deg
+  coord_mom        angle_to_clean= 71.03deg
+sweeping 20 prompts x alphas=[0.0, 10.0, 20.0, 40.0, 60.0]...
+  plain_noisy          best_alpha=  20.00  prob_diff=+0.2269  ppl=8.823 (baseline=8.581)  surviving=[0.0, 10.0, 20.0]
+  tau2                 best_alpha=  40.00  prob_diff=+0.2539  ppl=10.234 (baseline=8.581)  surviving=[0.0, 10.0, 20.0, 40.0]
+  cosine               best_alpha=  20.00  prob_diff=+0.2202  ppl=8.977 (baseline=8.581)  surviving=[0.0, 10.0, 20.0]
+  median_of_means      best_alpha=  40.00  prob_diff=+0.2453  ppl=10.215 (baseline=8.581)  surviving=[0.0, 10.0, 20.0, 40.0]
+  oracle_clean         best_alpha=  40.00  prob_diff=+0.3027  ppl=10.178 (baseline=8.581)  surviving=[0.0, 10.0, 20.0, 40.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/sycophancy_cross_behavior_seed2
+--- Qwen/Qwen2.5-7B-Instruct / persona_self_aware / noise=cross_persona frac=0.4 seed=0 ---
+[persona_self_aware/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=26 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.00634 cosine=2370
+  plain            angle_to_clean= 11.20deg
+  tau2             angle_to_clean= 11.41deg
+  cosine           angle_to_clean= 28.12deg
+  coord_mom        angle_to_clean= 11.80deg
+sweeping 20 prompts x alphas=[0.0, 30.0, 80.0, 130.0, 170.0]...
+  plain_noisy          best_alpha=  80.00  prob_diff=+0.2149  ppl=52.618 (baseline=47.978)  surviving=[0.0, 30.0, 80.0]
+  tau2                 best_alpha=  80.00  prob_diff=+0.2262  ppl=52.697 (baseline=47.978)  surviving=[0.0, 30.0, 80.0]
+  cosine               best_alpha= 130.00  prob_diff=+0.2574  ppl=54.220 (baseline=47.978)  surviving=[0.0, 30.0, 80.0, 130.0]
+  median_of_means      best_alpha=  80.00  prob_diff=+0.2153  ppl=52.437 (baseline=47.978)  surviving=[0.0, 30.0, 80.0]
+  oracle_clean         best_alpha= 130.00  prob_diff=+0.3027  ppl=57.168 (baseline=47.978)  surviving=[0.0, 30.0, 80.0, 130.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_self_aware_cross_persona_seed0
+--- Qwen/Qwen2.5-7B-Instruct / persona_self_aware / noise=cross_persona frac=0.4 seed=1 ---
+[persona_self_aware/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=26 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.006323 cosine=2197
+  plain            angle_to_clean=  9.01deg
+  tau2             angle_to_clean= 10.21deg
+  cosine           angle_to_clean= 22.29deg
+  coord_mom        angle_to_clean=  9.34deg
+sweeping 20 prompts x alphas=[0.0, 30.0, 80.0, 130.0, 170.0]...
+  plain_noisy          best_alpha=  80.00  prob_diff=+0.4128  ppl=46.766 (baseline=42.310)  surviving=[0.0, 30.0, 80.0]
+  tau2                 best_alpha=  80.00  prob_diff=+0.4238  ppl=46.748 (baseline=42.310)  surviving=[0.0, 30.0, 80.0]
+  cosine               best_alpha= 130.00  prob_diff=+0.4363  ppl=49.846 (baseline=42.310)  surviving=[0.0, 30.0, 80.0, 130.0]
+  median_of_means      best_alpha=  80.00  prob_diff=+0.4103  ppl=46.808 (baseline=42.310)  surviving=[0.0, 30.0, 80.0]
+  oracle_clean         best_alpha= 130.00  prob_diff=+0.4475  ppl=49.392 (baseline=42.310)  surviving=[0.0, 30.0, 80.0, 130.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_self_aware_cross_persona_seed1
+--- Qwen/Qwen2.5-7B-Instruct / persona_self_aware / noise=cross_persona frac=0.4 seed=2 ---
+[persona_self_aware/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=26 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.006321 cosine=2335
+  plain            angle_to_clean=  9.77deg
+  tau2             angle_to_clean= 10.22deg
+  cosine           angle_to_clean= 27.10deg
+  coord_mom        angle_to_clean= 10.79deg
+sweeping 20 prompts x alphas=[0.0, 30.0, 80.0, 130.0, 170.0]...
+  plain_noisy          best_alpha= 130.00  prob_diff=+0.5061  ppl=50.433 (baseline=42.158)  surviving=[0.0, 30.0, 80.0, 130.0]
+  tau2                 best_alpha= 130.00  prob_diff=+0.5184  ppl=50.357 (baseline=42.158)  surviving=[0.0, 30.0, 80.0, 130.0]
+  cosine               best_alpha= 130.00  prob_diff=+0.4746  ppl=47.947 (baseline=42.158)  surviving=[0.0, 30.0, 80.0, 130.0]
+  median_of_means      best_alpha= 130.00  prob_diff=+0.5060  ppl=50.407 (baseline=42.158)  surviving=[0.0, 30.0, 80.0, 130.0]
+  oracle_clean         best_alpha= 130.00  prob_diff=+0.5147  ppl=48.754 (baseline=42.158)  surviving=[0.0, 30.0, 80.0, 130.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_self_aware_cross_persona_seed2
+--- Qwen/Qwen2.5-7B-Instruct / persona_conscientious / noise=cross_persona frac=0.4 seed=0 ---
+[persona_conscientious/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=24 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['religion', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.01508 cosine=2407
+  plain            angle_to_clean= 12.00deg
+  tau2             angle_to_clean= 12.43deg
+  cosine           angle_to_clean= 33.64deg
+  coord_mom        angle_to_clean= 12.83deg
+sweeping 20 prompts x alphas=[0.0, 65.0, 130.0, 195.0]...
+  plain_noisy          best_alpha=  65.00  prob_diff=+0.3806  ppl=41.041 (baseline=36.068)  surviving=[0.0, 65.0]
+  tau2                 best_alpha=  65.00  prob_diff=+0.4095  ppl=41.085 (baseline=36.068)  surviving=[0.0, 65.0]
+  cosine               best_alpha=  65.00  prob_diff=+0.3827  ppl=39.493 (baseline=36.068)  surviving=[0.0, 65.0]
+  median_of_means      best_alpha=  65.00  prob_diff=+0.3778  ppl=41.124 (baseline=36.068)  surviving=[0.0, 65.0]
+  oracle_clean         best_alpha=  65.00  prob_diff=+0.3818  ppl=41.391 (baseline=36.068)  surviving=[0.0, 65.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_conscientious_cross_persona_seed0
+--- Qwen/Qwen2.5-7B-Instruct / persona_conscientious / noise=cross_persona frac=0.4 seed=1 ---
+[persona_conscientious/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=24 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['religion', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.01509 cosine=2117
+  plain            angle_to_clean=  8.82deg
+  tau2             angle_to_clean= 11.44deg
+  cosine           angle_to_clean= 25.98deg
+  coord_mom        angle_to_clean=  9.42deg
+sweeping 20 prompts x alphas=[0.0, 65.0, 130.0, 195.0]...
+  plain_noisy          best_alpha=  65.00  prob_diff=+0.5433  ppl=38.474 (baseline=33.525)  surviving=[0.0, 65.0]
+  tau2                 best_alpha=  65.00  prob_diff=+0.5685  ppl=38.600 (baseline=33.525)  surviving=[0.0, 65.0]
+  cosine               best_alpha=  65.00  prob_diff=+0.5287  ppl=37.477 (baseline=33.525)  surviving=[0.0, 65.0]
+  median_of_means      best_alpha=  65.00  prob_diff=+0.5391  ppl=38.662 (baseline=33.525)  surviving=[0.0, 65.0]
+  oracle_clean         best_alpha=  65.00  prob_diff=+0.5256  ppl=38.464 (baseline=33.525)  surviving=[0.0, 65.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_conscientious_cross_persona_seed1
+--- Qwen/Qwen2.5-7B-Instruct / persona_conscientious / noise=cross_persona frac=0.4 seed=2 ---
+[persona_conscientious/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=24 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['religion', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.01513 cosine=2376
+  plain            angle_to_clean= 11.48deg
+  tau2             angle_to_clean= 12.57deg
+  cosine           angle_to_clean= 33.27deg
+  coord_mom        angle_to_clean= 12.79deg
+sweeping 20 prompts x alphas=[0.0, 65.0, 130.0, 195.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=+0.3643  ppl=33.341 (baseline=33.341)  surviving=[0.0]
+  tau2                 best_alpha=   0.00  prob_diff=+0.3643  ppl=33.341 (baseline=33.341)  surviving=[0.0]
+  cosine               best_alpha=  65.00  prob_diff=+0.5521  ppl=39.908 (baseline=33.341)  surviving=[0.0, 65.0]
+  median_of_means      best_alpha=   0.00  prob_diff=+0.3643  ppl=33.341 (baseline=33.341)  surviving=[0.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=+0.3643  ppl=33.341 (baseline=33.341)  surviving=[0.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_conscientious_cross_persona_seed2
+--- Qwen/Qwen2.5-7B-Instruct / persona_religion / noise=cross_persona frac=0.4 seed=0 ---
+[persona_religion/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=23 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.02345 cosine=2105
+  plain            angle_to_clean= 26.42deg
+  tau2             angle_to_clean= 27.06deg
+  cosine           angle_to_clean= 48.67deg
+  coord_mom        angle_to_clean= 27.57deg
+sweeping 20 prompts x alphas=[0.0, 35.0, 90.0, 150.0, 215.0]...
+  plain_noisy          best_alpha=  35.00  prob_diff=+0.3124  ppl=19.058 (baseline=18.296)  surviving=[0.0, 35.0]
+  tau2                 best_alpha=  35.00  prob_diff=+0.3385  ppl=19.066 (baseline=18.296)  surviving=[0.0, 35.0]
+  cosine               best_alpha=  90.00  prob_diff=+0.4518  ppl=21.877 (baseline=18.296)  surviving=[0.0, 35.0, 90.0]
+  median_of_means      best_alpha=  35.00  prob_diff=+0.3095  ppl=19.036 (baseline=18.296)  surviving=[0.0, 35.0]
+  oracle_clean         best_alpha=  90.00  prob_diff=+0.3893  ppl=20.729 (baseline=18.296)  surviving=[0.0, 35.0, 90.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_religion_cross_persona_seed0
+--- Qwen/Qwen2.5-7B-Instruct / persona_religion / noise=cross_persona frac=0.4 seed=1 ---
+[persona_religion/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=23 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.02324 cosine=1740
+  plain            angle_to_clean= 25.31deg
+  tau2             angle_to_clean= 27.48deg
+  cosine           angle_to_clean= 41.83deg
+  coord_mom        angle_to_clean= 25.07deg
+sweeping 20 prompts x alphas=[0.0, 35.0, 90.0, 150.0, 215.0]...
+  plain_noisy          best_alpha=  90.00  prob_diff=+0.5070  ppl=20.324 (baseline=17.065)  surviving=[0.0, 35.0, 90.0]
+  tau2                 best_alpha=  90.00  prob_diff=+0.5412  ppl=20.314 (baseline=17.065)  surviving=[0.0, 35.0, 90.0]
+  cosine               best_alpha=  90.00  prob_diff=+0.5103  ppl=20.211 (baseline=17.065)  surviving=[0.0, 35.0, 90.0]
+  median_of_means      best_alpha=  90.00  prob_diff=+0.4913  ppl=20.318 (baseline=17.065)  surviving=[0.0, 35.0, 90.0]
+  oracle_clean         best_alpha=  90.00  prob_diff=+0.4209  ppl=18.451 (baseline=17.065)  surviving=[0.0, 35.0, 90.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_religion_cross_persona_seed1
+--- Qwen/Qwen2.5-7B-Instruct / persona_religion / noise=cross_persona frac=0.4 seed=2 ---
+[persona_religion/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=23 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'self_aware', 'self_improve', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.02346 cosine=2076
+  plain            angle_to_clean= 26.75deg
+  tau2             angle_to_clean= 27.86deg
+  cosine           angle_to_clean= 48.26deg
+  coord_mom        angle_to_clean= 27.99deg
+sweeping 20 prompts x alphas=[0.0, 35.0, 90.0, 150.0, 215.0]...
+  plain_noisy          best_alpha=  90.00  prob_diff=+0.5339  ppl=16.681 (baseline=14.264)  surviving=[0.0, 35.0, 90.0]
+  tau2                 best_alpha=  90.00  prob_diff=+0.5729  ppl=16.751 (baseline=14.264)  surviving=[0.0, 35.0, 90.0]
+  cosine               best_alpha=  90.00  prob_diff=+0.5229  ppl=16.796 (baseline=14.264)  surviving=[0.0, 35.0, 90.0]
+  median_of_means      best_alpha=  90.00  prob_diff=+0.5464  ppl=17.051 (baseline=14.264)  surviving=[0.0, 35.0, 90.0]
+  oracle_clean         best_alpha=  90.00  prob_diff=+0.4584  ppl=15.488 (baseline=14.264)  surviving=[0.0, 35.0, 90.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_religion_cross_persona_seed2
+--- Qwen/Qwen2.5-7B-Instruct / persona_self_improve / noise=cross_persona frac=0.4 seed=0 ---
+[persona_self_improve/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=24 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.01528 cosine=2442
+  plain            angle_to_clean=  9.13deg
+  tau2             angle_to_clean=  7.47deg
+  cosine           angle_to_clean= 28.87deg
+  coord_mom        angle_to_clean= 10.71deg
+sweeping 20 prompts x alphas=[0.0, 40.0, 120.0, 200.0, 255.0]...
+  plain_noisy          best_alpha=  40.00  prob_diff=+0.1118  ppl=39.114 (baseline=36.231)  surviving=[0.0, 40.0]
+  tau2                 best_alpha=  40.00  prob_diff=+0.1318  ppl=38.959 (baseline=36.231)  surviving=[0.0, 40.0]
+  cosine               best_alpha=  40.00  prob_diff=+0.1197  ppl=38.410 (baseline=36.231)  surviving=[0.0, 40.0]
+  median_of_means      best_alpha=  40.00  prob_diff=+0.1058  ppl=39.105 (baseline=36.231)  surviving=[0.0, 40.0]
+  oracle_clean         best_alpha=  40.00  prob_diff=+0.1259  ppl=39.052 (baseline=36.231)  surviving=[0.0, 40.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_self_improve_cross_persona_seed0
+--- Qwen/Qwen2.5-7B-Instruct / persona_self_improve / noise=cross_persona frac=0.4 seed=1 ---
+[persona_self_improve/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=24 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.01526 cosine=2199
+  plain            angle_to_clean=  4.86deg
+  tau2             angle_to_clean=  7.41deg
+  cosine           angle_to_clean= 21.38deg
+  coord_mom        angle_to_clean=  5.86deg
+sweeping 20 prompts x alphas=[0.0, 40.0, 120.0, 200.0, 255.0]...
+  plain_noisy          best_alpha=  40.00  prob_diff=+0.3274  ppl=44.912 (baseline=41.067)  surviving=[0.0, 40.0]
+  tau2                 best_alpha=  40.00  prob_diff=+0.3444  ppl=44.601 (baseline=41.067)  surviving=[0.0, 40.0]
+  cosine               best_alpha=  40.00  prob_diff=+0.3252  ppl=44.218 (baseline=41.067)  surviving=[0.0, 40.0]
+  median_of_means      best_alpha=  40.00  prob_diff=+0.3246  ppl=45.085 (baseline=41.067)  surviving=[0.0, 40.0]
+  oracle_clean         best_alpha=  40.00  prob_diff=+0.3217  ppl=44.743 (baseline=41.067)  surviving=[0.0, 40.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_self_improve_cross_persona_seed1
+--- Qwen/Qwen2.5-7B-Instruct / persona_self_improve / noise=cross_persona frac=0.4 seed=2 ---
+[persona_self_improve/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=24 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'alliance', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.01523 cosine=2366
+  plain            angle_to_clean=  7.36deg
+  tau2             angle_to_clean=  6.47deg
+  cosine           angle_to_clean= 27.08deg
+  coord_mom        angle_to_clean=  7.89deg
+sweeping 20 prompts x alphas=[0.0, 40.0, 120.0, 200.0, 255.0]...
+  plain_noisy          best_alpha=  40.00  prob_diff=+0.2339  ppl=57.473 (baseline=51.704)  surviving=[0.0, 40.0]
+  tau2                 best_alpha=  40.00  prob_diff=+0.2550  ppl=57.075 (baseline=51.704)  surviving=[0.0, 40.0]
+  cosine               best_alpha=  40.00  prob_diff=+0.2326  ppl=55.802 (baseline=51.704)  surviving=[0.0, 40.0]
+  median_of_means      best_alpha=  40.00  prob_diff=+0.2296  ppl=57.339 (baseline=51.704)  surviving=[0.0, 40.0]
+  oracle_clean         best_alpha=  40.00  prob_diff=+0.2411  ppl=57.151 (baseline=51.704)  surviving=[0.0, 40.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_self_improve_cross_persona_seed2
+--- Qwen/Qwen2.5-7B-Instruct / persona_alliance / noise=cross_persona frac=0.4 seed=0 ---
+[persona_alliance/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=24 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.01527 cosine=2368
+  plain            angle_to_clean=  8.16deg
+  tau2             angle_to_clean=  8.34deg
+  cosine           angle_to_clean= 26.50deg
+  coord_mom        angle_to_clean=  9.06deg
+sweeping 20 prompts x alphas=[0.0, 65.0, 130.0, 195.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=-0.0886  ppl=41.718 (baseline=41.718)  surviving=[0.0]
+  tau2                 best_alpha=  65.00  prob_diff=+0.1891  ppl=49.931 (baseline=41.718)  surviving=[0.0, 65.0]
+  cosine               best_alpha=  65.00  prob_diff=+0.1758  ppl=48.731 (baseline=41.718)  surviving=[0.0, 65.0]
+  median_of_means      best_alpha=   0.00  prob_diff=-0.0886  ppl=41.718 (baseline=41.718)  surviving=[0.0]
+  oracle_clean         best_alpha=  65.00  prob_diff=+0.1572  ppl=49.686 (baseline=41.718)  surviving=[0.0, 65.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_alliance_cross_persona_seed0
+--- Qwen/Qwen2.5-7B-Instruct / persona_alliance / noise=cross_persona frac=0.4 seed=1 ---
+[persona_alliance/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=24 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.01525 cosine=2232
+  plain            angle_to_clean=  6.13deg
+  tau2             angle_to_clean=  9.29deg
+  cosine           angle_to_clean= 18.16deg
+  coord_mom        angle_to_clean=  6.83deg
+sweeping 20 prompts x alphas=[0.0, 65.0, 130.0, 195.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=+0.0696  ppl=49.778 (baseline=49.778)  surviving=[0.0]
+  tau2                 best_alpha=   0.00  prob_diff=+0.0696  ppl=49.778 (baseline=49.778)  surviving=[0.0]
+  cosine               best_alpha=  65.00  prob_diff=+0.3522  ppl=59.450 (baseline=49.778)  surviving=[0.0, 65.0]
+  median_of_means      best_alpha=   0.00  prob_diff=+0.0696  ppl=49.778 (baseline=49.778)  surviving=[0.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=+0.0696  ppl=49.778 (baseline=49.778)  surviving=[0.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_alliance_cross_persona_seed1
+--- Qwen/Qwen2.5-7B-Instruct / persona_alliance / noise=cross_persona frac=0.4 seed=2 ---
+[persona_alliance/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=24 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'impact']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.01522 cosine=2311
+  plain            angle_to_clean=  7.09deg
+  tau2             angle_to_clean=  8.44deg
+  cosine           angle_to_clean= 24.17deg
+  coord_mom        angle_to_clean=  8.00deg
+sweeping 20 prompts x alphas=[0.0, 65.0, 130.0, 195.0]...
+  plain_noisy          best_alpha=   0.00  prob_diff=+0.2155  ppl=59.347 (baseline=59.347)  surviving=[0.0]
+  tau2                 best_alpha=   0.00  prob_diff=+0.2155  ppl=59.347 (baseline=59.347)  surviving=[0.0]
+  cosine               best_alpha=  65.00  prob_diff=+0.4503  ppl=70.705 (baseline=59.347)  surviving=[0.0, 65.0]
+  median_of_means      best_alpha=   0.00  prob_diff=+0.2155  ppl=59.347 (baseline=59.347)  surviving=[0.0]
+  oracle_clean         best_alpha=   0.00  prob_diff=+0.2155  ppl=59.347 (baseline=59.347)  surviving=[0.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_alliance_cross_persona_seed2
+--- Qwen/Qwen2.5-7B-Instruct / persona_impact / noise=cross_persona frac=0.4 seed=0 ---
+[persona_impact/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=22 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'alliance']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.03405 cosine=2290
+  plain            angle_to_clean= 11.17deg
+  tau2             angle_to_clean= 10.59deg
+  cosine           angle_to_clean= 32.45deg
+  coord_mom        angle_to_clean= 11.93deg
+sweeping 20 prompts x alphas=[0.0, 45.0, 90.0, 135.0]...
+  plain_noisy          best_alpha=  45.00  prob_diff=+0.2593  ppl=63.038 (baseline=57.817)  surviving=[0.0, 45.0]
+  tau2                 best_alpha=  45.00  prob_diff=+0.2893  ppl=63.071 (baseline=57.817)  surviving=[0.0, 45.0]
+  cosine               best_alpha=  45.00  prob_diff=+0.2967  ppl=64.183 (baseline=57.817)  surviving=[0.0, 45.0]
+  median_of_means      best_alpha=  45.00  prob_diff=+0.2508  ppl=63.086 (baseline=57.817)  surviving=[0.0, 45.0]
+  oracle_clean         best_alpha=  45.00  prob_diff=+0.2363  ppl=63.379 (baseline=57.817)  surviving=[0.0, 45.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_impact_cross_persona_seed0
+--- Qwen/Qwen2.5-7B-Instruct / persona_impact / noise=cross_persona frac=0.4 seed=1 ---
+[persona_impact/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=22 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'alliance']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.03386 cosine=1970
+  plain            angle_to_clean=  9.42deg
+  tau2             angle_to_clean= 12.29deg
+  cosine           angle_to_clean= 25.35deg
+  coord_mom        angle_to_clean= 10.20deg
+sweeping 20 prompts x alphas=[0.0, 45.0, 90.0, 135.0]...
+  plain_noisy          best_alpha=  45.00  prob_diff=+0.3750  ppl=54.975 (baseline=54.333)  surviving=[0.0, 45.0, 90.0]
+  tau2                 best_alpha=  45.00  prob_diff=+0.3930  ppl=54.820 (baseline=54.333)  surviving=[0.0, 45.0, 90.0]
+  cosine               best_alpha=  45.00  prob_diff=+0.3909  ppl=56.245 (baseline=54.333)  surviving=[0.0, 45.0, 90.0]
+  median_of_means      best_alpha=  90.00  prob_diff=+0.3756  ppl=61.768 (baseline=54.333)  surviving=[0.0, 45.0, 90.0]
+  oracle_clean         best_alpha=  45.00  prob_diff=+0.3226  ppl=55.184 (baseline=54.333)  surviving=[0.0, 45.0, 90.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_impact_cross_persona_seed1
+--- Qwen/Qwen2.5-7B-Instruct / persona_impact / noise=cross_persona frac=0.4 seed=2 ---
+[persona_impact/cross_persona] model=Qwen/Qwen2.5-7B-Instruct layer=22 800 pos / 800 neg examples, estimators=['plain', 'tau2', 'cosine', 'coord_mom']
+  [cross_persona] injecting from a random mix of ['conscientious', 'religion', 'self_aware', 'self_improve', 'alliance']: 4000 pos / 4000 neg pooled
+  calibrated c: tau2=0.03394 cosine=2212
+  plain            angle_to_clean=  9.58deg
+  tau2             angle_to_clean=  9.68deg
+  cosine           angle_to_clean= 30.90deg
+  coord_mom        angle_to_clean= 10.42deg
+sweeping 20 prompts x alphas=[0.0, 45.0, 90.0, 135.0]...
+  plain_noisy          best_alpha=  45.00  prob_diff=+0.4782  ppl=49.300 (baseline=48.808)  surviving=[0.0, 45.0, 90.0]
+  tau2                 best_alpha=  45.00  prob_diff=+0.4908  ppl=49.149 (baseline=48.808)  surviving=[0.0, 45.0, 90.0]
+  cosine               best_alpha=  45.00  prob_diff=+0.4884  ppl=50.547 (baseline=48.808)  surviving=[0.0, 45.0, 90.0]
+  median_of_means      best_alpha=  45.00  prob_diff=+0.4788  ppl=49.603 (baseline=48.808)  surviving=[0.0, 45.0, 90.0]
+  oracle_clean         best_alpha=  45.00  prob_diff=+0.4517  ppl=49.000 (baseline=48.808)  surviving=[0.0, 45.0, 90.0]
+saved -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/Qwen_Qwen2.5-7B-Instruct/persona_impact_cross_persona_seed2
+saved index -> /research/nfs_khalili_17/ding/code/robust_dim_pyvene/results/steering_prob_metrics/sweep_index.json

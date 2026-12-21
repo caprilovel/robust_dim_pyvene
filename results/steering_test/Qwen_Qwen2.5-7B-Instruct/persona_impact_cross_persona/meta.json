@@ -1,0 +1,31 @@
+{
+  "dataset": "persona_impact",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layer": 22,
+  "steer_layer": 22,
+  "pooling": "last_token",
+  "noise_type": "cross_persona",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "direction_sign_note": "pos_in=trait-matching (factory pos), neg_in=trait-not-matching (factory neg)",
+  "strengths": [
+    -135,
+    -90,
+    -45,
+    0,
+    45,
+    90,
+    135
+  ],
+  "max_new_tokens": 32,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 8.89611530303955,
+    "tau2": 9.282898902893066,
+    "cosine": 29.020736694335938,
+    "median_of_means": 8.998616218566895,
+    "anchored_shrinkage": 54.17301559448242,
+    "oracle_clean": 0.0
+  }
+}

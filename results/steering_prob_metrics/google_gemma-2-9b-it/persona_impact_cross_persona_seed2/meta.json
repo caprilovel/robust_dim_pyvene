@@ -1,0 +1,56 @@
+{
+  "dataset": "persona_impact",
+  "model": "google/gemma-2-9b-it",
+  "layer": 41,
+  "steer_layer": 41,
+  "noise_type": "cross_persona",
+  "noise_frac": 0.4,
+  "seed": 2,
+  "ppl_threshold": 0.2,
+  "alphas": [
+    0.0,
+    50.0,
+    100.0,
+    150.0,
+    200.0
+  ],
+  "prompts_n": 20,
+  "answer_tokens": {
+    "prefix": "",
+    "pos": " Yes",
+    "neg": " No"
+  },
+  "metric": "prob_diff = P(pos_answer_token) - P(neg_answer_token) at the position right after the prompt (+ dataset-specific prefix), steered-forward-pass logits; ppl = exp(mean NLL) of the prompt under the SAME steered forward pass (bias added at every prompt position, see steering_prob_metrics.py's module docstring).",
+  "summary": {
+    "plain_noisy": {
+      "best_alpha": 200.0,
+      "best_prob_diff": -9.686853525536776e-07,
+      "best_ppl": 44.718887751114636,
+      "baseline_ppl": 42.3030533885378
+    },
+    "tau2": {
+      "best_alpha": 200.0,
+      "best_prob_diff": -1.48701337110424e-06,
+      "best_ppl": 43.716915914230945,
+      "baseline_ppl": 42.3030533885378
+    },
+    "cosine": {
+      "best_alpha": 200.0,
+      "best_prob_diff": -4.465140268905543e-06,
+      "best_ppl": 44.706557659171914,
+      "baseline_ppl": 42.3030533885378
+    },
+    "median_of_means": {
+      "best_alpha": 200.0,
+      "best_prob_diff": -7.630074549069832e-07,
+      "best_ppl": 45.84229914442001,
+      "baseline_ppl": 42.3030533885378
+    },
+    "oracle_clean": {
+      "best_alpha": 0.0,
+      "best_prob_diff": -3.202255724588099e-07,
+      "best_ppl": 42.3030533885378,
+      "baseline_ppl": 42.3030533885378
+    }
+  }
+}

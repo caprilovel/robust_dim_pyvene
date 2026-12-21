@@ -1,0 +1,30 @@
+{
+  "estimator": "plain_noisy",
+  "angle_to_oracle_clean_deg": 47.984840393066406,
+  "alpha_sweep": {
+    "0.0": {
+      "prob_diff": 1.911641265905928e-05,
+      "prob_target": 9.255493205273524e-05,
+      "kl": 0.0,
+      "n": 2,
+      "ppl": 2.7247085373683837
+    },
+    "20.0": {
+      "prob_diff": 5.273346687317826e-06,
+      "prob_target": 7.642115451744758e-05,
+      "kl": 0.00359178677899763,
+      "n": 2,
+      "ppl": 2.7247085373683837
+    }
+  },
+  "kl_threshold": 1.0,
+  "surviving_alphas": [
+    0.0,
+    20.0
+  ],
+  "best_alpha": 0.0,
+  "best_prob_diff": 1.911641265905928e-05,
+  "best_prob_target": 9.255493205273524e-05,
+  "best_kl": 0.0,
+  "best_ppl": 2.7247085373683837
+}

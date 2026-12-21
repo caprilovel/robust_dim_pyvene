@@ -6,8 +6,18 @@ import pyvene as pv
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
 
-def build_collector(model: PreTrainedModel, layer: int, component: str = "block_output") -> pv.IntervenableModel:
-    """Wrap `model` so that forward calls can collect activations at `layer`."""
+def build_collector(
+    model: PreTrainedModel, layer: int, component: str = "block_output"
+) -> pv.IntervenableModel:
+    """Wrap a Hugging Face model so forward calls can collect activations.
+
+    `model` should be a Transformers `PreTrainedModel`. This annotation alone
+    does not mean every Hugging Face architecture is supported by pyvene:
+    support depends on whether pyvene can resolve `component` for that
+    architecture and whether `layer` is valid. Check the pyvene documentation
+    or supported-model examples, then verify the exact model/component/layer
+    combination by constructing this wrapper and running a small forward pass.
+    """
     config = pv.IntervenableConfig(
         representations=[
             pv.RepresentationConfig(
@@ -40,6 +50,21 @@ def collect_activations(
     `torch.save`'d `.pt` file, parent directories created as needed) so the
     raw hidden states can be reused without re-running the model, e.g. for
     offline experimentation with different reweighting schemes.
+    
+    Args:
+        collector: pyvene IntervenableModel wrapping a Hugging Face model.
+        tokenizer: Hugging Face tokenizer for the model.
+        texts: List of strings to run through the model.
+        unit_location: Token index into `base` to collect activations from.
+        save_path: Optional path to save the collected activations as a .pt file.
+        
+    Returns:
+        A tensor of shape [N, hidden_dim] containing the activations for each
+        text in `texts` at the specified `unit_location`.
+        
+    Example:
+        >>> acts = collect_activations(collector, tokenizer, ["Hello world", "Goodbye"], unit_location=0)
+        >>> print(acts.shape)  # Should be [2, hidden_dim]
     """
     device = next(collector.model.parameters()).device
     acts = []
@@ -47,7 +72,9 @@ def collect_activations(
         for text in texts:
             inputs = tokenizer(text, return_tensors="pt").to(device)
             seq_len = inputs["input_ids"].shape[1]
-            resolved_location = unit_location if unit_location >= 0 else seq_len + unit_location
+            resolved_location = (
+                unit_location if unit_location >= 0 else seq_len + unit_location
+            )
             (_, collected), _ = collector(
                 base=inputs,
                 unit_locations={"base": resolved_location},
@@ -81,11 +108,31 @@ def collect_mean_pooled_activations(
 
     `component` must be "block_output" (the only one wired up here); use
     `collect_activations` for other components.
+    
+    Args:
+        model: Hugging Face model to run.
+        tokenizer: Hugging Face tokenizer for the model.
+        texts: List of strings to run through the model.
+        layer: Layer index to collect activations from.
+        component: Component name to collect activations from (must be "block_output").
+        save_path: Optional path to save the collected activations as a .pt file.
+    
+    Returns:
+        A tensor of shape [N, hidden_dim] containing the mean-pooled activations
+        for each text in `texts`.
+        
+    Example:
+        >>> acts = collect_mean_pooled_activations(model, tokenizer, ["Hello world", "Goodbye"], layer=5)
+        >>> print(acts.shape)  # Should be [2, hidden_dim]
     """
     assert component == "block_output", "only block_output is supported here"
 
     device = next(model.parameters()).device
-    layer_module = model.model.layers[layer] if hasattr(model, "model") else model.transformer.h[layer]
+    layer_module = (
+        model.model.layers[layer]
+        if hasattr(model, "model")
+        else model.transformer.h[layer]
+    )
 
     acts = []
     captured = {}
@@ -135,8 +182,12 @@ def compute_mean_diff(
     model.eval()
     collector = build_collector(model, layer=layer, component=component)
 
-    pos_acts = collect_activations(collector, tokenizer, pos_texts, unit_location, save_path=pos_save_path)
-    neg_acts = collect_activations(collector, tokenizer, neg_texts, unit_location, save_path=neg_save_path)
+    pos_acts = collect_activations(
+        collector, tokenizer, pos_texts, unit_location, save_path=pos_save_path
+    )
+    neg_acts = collect_activations(
+        collector, tokenizer, neg_texts, unit_location, save_path=neg_save_path
+    )
 
     return (pos_acts - neg_acts).mean(dim=0)
 
@@ -161,23 +212,27 @@ def compute_mean_diff_pooled(
     """
     model.eval()
 
-    pos_acts = collect_mean_pooled_activations(model, tokenizer, pos_texts, layer, component, save_path=pos_save_path)
-    neg_acts = collect_mean_pooled_activations(model, tokenizer, neg_texts, layer, component, save_path=neg_save_path)
+    pos_acts = collect_mean_pooled_activations(
+        model, tokenizer, pos_texts, layer, component, save_path=pos_save_path
+    )
+    neg_acts = collect_mean_pooled_activations(
+        model, tokenizer, neg_texts, layer, component, save_path=neg_save_path
+    )
 
     return (pos_acts - neg_acts).mean(dim=0)
 
 
 def compute_geometry_median_diff(
-        model: PreTrainedModel,
-        tokenizer: PreTrainedTokenizerBase,
-        pos_texts: List[str],
-        neg_texts: List[str],
-        layer: int,
-        component: str = "block_output",
-        unit_location: int = 0,
-        pos_save_path: Optional[str] = None,
-        neg_save_path: Optional[str] = None,
-)-> torch.Tensor:
+    model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+    pos_texts: List[str],
+    neg_texts: List[str],
+    layer: int,
+    component: str = "block_output",
+    unit_location: int = 0,
+    pos_save_path: Optional[str] = None,
+    neg_save_path: Optional[str] = None,
+) -> torch.Tensor:
     """Compute the geometric median difference steering vector between `pos_texts` and
     `neg_texts` at the given layer/component, using the activation at
     `unit_location`.
@@ -190,8 +245,12 @@ def compute_geometry_median_diff(
     model.eval()
     collector = build_collector(model, layer=layer, component=component)
 
-    pos_acts = collect_activations(collector, tokenizer, pos_texts, unit_location, save_path=pos_save_path)
-    neg_acts = collect_activations(collector, tokenizer, neg_texts, unit_location, save_path=neg_save_path)
+    pos_acts = collect_activations(
+        collector, tokenizer, pos_texts, unit_location, save_path=pos_save_path
+    )
+    neg_acts = collect_activations(
+        collector, tokenizer, neg_texts, unit_location, save_path=neg_save_path
+    )
 
     pos_median = pv.geometry_median(pos_acts)
     neg_median = pv.geometry_median(neg_acts)
@@ -229,6 +288,7 @@ def compute_geometry_median_diff(
 #   3. Clip weights to c/N, renormalize, recompute mu_hat from the
 #      reweighted group means, repeat T times.
 
+
 def _fold_assignment(n: int, K: int, generator: torch.Generator) -> torch.Tensor:
     """Randomly assign n items to K folds; returns a length-n LongTensor of fold ids."""
     idx = torch.randperm(n, generator=generator)
@@ -238,7 +298,9 @@ def _fold_assignment(n: int, K: int, generator: torch.Generator) -> torch.Tensor
     return fold_id
 
 
-def _knn_outlier_score(X: torch.Tensor, fold_id: torch.Tensor, K: int, k_neighbors: int) -> torch.Tensor:
+def _knn_outlier_score(
+    X: torch.Tensor, fold_id: torch.Tensor, K: int, k_neighbors: int
+) -> torch.Tensor:
     """Per-example outlier score: mean distance (in the full activation
     space, NOT projected onto any direction) to its `k_neighbors` nearest
     neighbors within the group, using the other folds as the neighbor pool
@@ -265,7 +327,13 @@ def _knn_outlier_score(X: torch.Tensor, fold_id: torch.Tensor, K: int, k_neighbo
     return score
 
 
-def _tau2_score(X: torch.Tensor, mu: torch.Tensor, fold_id: torch.Tensor, K: int, normalize_scale: bool) -> torch.Tensor:
+def _tau2_score(
+    X: torch.Tensor,
+    mu: torch.Tensor,
+    fold_id: torch.Tensor,
+    K: int,
+    normalize_scale: bool,
+) -> torch.Tensor:
     """Out-of-direction residual norm ||(I - mu mu^T) x_i||^2, K-fold cross-fit."""
     n = X.shape[0]
     score = torch.empty(n, dtype=X.dtype, device=X.device)
@@ -274,14 +342,20 @@ def _tau2_score(X: torch.Tensor, mu: torch.Tensor, fold_id: torch.Tensor, K: int
         Xk = X[mask]
         proj_coef = Xk @ mu
         resid = Xk - torch.outer(proj_coef, mu)
-        score[mask] = (resid ** 2).sum(dim=1)
+        score[mask] = (resid**2).sum(dim=1)
     if normalize_scale:
-        total_energy = (X ** 2).sum(dim=1)
+        total_energy = (X**2).sum(dim=1)
         score = score / torch.clamp(total_energy, min=1e-8)
     return score
 
 
-def _cosine_agreement_score(X: torch.Tensor, other_group_mean: torch.Tensor, mu: torch.Tensor, fold_id: torch.Tensor, K: int) -> torch.Tensor:
+def _cosine_agreement_score(
+    X: torch.Tensor,
+    other_group_mean: torch.Tensor,
+    mu: torch.Tensor,
+    fold_id: torch.Tensor,
+    K: int,
+) -> torch.Tensor:
     """Per-example outlier score based on DIRECTION, not distance: for each
     sample x_i in this group, form its own individual "mini mean-diff"
     direction (x_i - other_group_mean) and measure how well it AGREES with
@@ -319,7 +393,9 @@ def _cosine_agreement_score(X: torch.Tensor, other_group_mean: torch.Tensor, mu:
     return score
 
 
-def _dist_to_group_mean_score(X: torch.Tensor, fold_id: torch.Tensor, K: int) -> torch.Tensor:
+def _dist_to_group_mean_score(
+    X: torch.Tensor, fold_id: torch.Tensor, K: int
+) -> torch.Tensor:
     """Squared distance from each sample to its OWN fold's complementary
     pool mean (i.e. the group mean computed without this sample's fold,
     cross-fit like everything else). Unlike kNN-to-nearest-neighbors, a
@@ -334,7 +410,7 @@ def _dist_to_group_mean_score(X: torch.Tensor, fold_id: torch.Tensor, K: int) ->
         mask = fold_id == k
         pool_mean = X[~mask].mean(dim=0)
         diff = X[mask] - pool_mean
-        score[mask] = (diff ** 2).sum(dim=1)
+        score[mask] = (diff**2).sum(dim=1)
     return score
 
 
@@ -418,7 +494,7 @@ def _reweight_one_group(
 
     if score_mode == "knn":
         score = _knn_outlier_score(X, fold_id, K, k_neighbors)
-        score = score ** 2  # square distance, same units as tau2 (squared norm)
+        score = score**2  # square distance, same units as tau2 (squared norm)
     elif score_mode == "tau2":
         score = _tau2_score(X, mu, fold_id, K, normalize_scale)
     elif score_mode == "combined":
@@ -484,15 +560,43 @@ def robust_dim(
     fold_neg = _fold_assignment(neg.shape[0], K, generator)
 
     plain_mu = torch.nn.functional.normalize(pos.mean(dim=0) - neg.mean(dim=0), dim=0)
-    mu = torch.nn.functional.normalize(init_mu, dim=0).clone() if init_mu is not None else plain_mu.clone()
+    mu = (
+        torch.nn.functional.normalize(init_mu, dim=0).clone()
+        if init_mu is not None
+        else plain_mu.clone()
+    )
 
     w_pos = torch.full((pos.shape[0],), 1.0 / pos.shape[0], dtype=pos.dtype)
     w_neg = torch.full((neg.shape[0],), 1.0 / neg.shape[0], dtype=neg.dtype)
     mean_pos, mean_neg = pos.mean(dim=0), neg.mean(dim=0)
 
     for t in range(T):
-        w_pos = _reweight_one_group(pos, mu, fold_pos, K, gamma, lam, c, normalize_scale=normalize_scale, score_mode=score_mode, k_neighbors=k_neighbors, other_group_mean=mean_neg)
-        w_neg = _reweight_one_group(neg, mu, fold_neg, K, gamma, lam, c, normalize_scale=normalize_scale, score_mode=score_mode, k_neighbors=k_neighbors, other_group_mean=mean_pos)
+        w_pos = _reweight_one_group(
+            pos,
+            mu,
+            fold_pos,
+            K,
+            gamma,
+            lam,
+            c,
+            normalize_scale=normalize_scale,
+            score_mode=score_mode,
+            k_neighbors=k_neighbors,
+            other_group_mean=mean_neg,
+        )
+        w_neg = _reweight_one_group(
+            neg,
+            mu,
+            fold_neg,
+            K,
+            gamma,
+            lam,
+            c,
+            normalize_scale=normalize_scale,
+            score_mode=score_mode,
+            k_neighbors=k_neighbors,
+            other_group_mean=mean_pos,
+        )
 
         mean_pos = (w_pos[:, None] * pos).sum(dim=0)
         mean_neg = (w_neg[:, None] * neg).sum(dim=0)
@@ -501,11 +605,13 @@ def robust_dim(
         if verbose:
             cos = torch.clamp(mu @ plain_mu, -1.0, 1.0)
             angle = torch.rad2deg(torch.arccos(cos)).item()
-            n_eff_pos = 1.0 / (w_pos ** 2).sum().item()
-            n_eff_neg = 1.0 / (w_neg ** 2).sum().item()
-            print(f"  iter {t + 1}/{T}: angle-to-plain={angle:.2f} deg, "
-                  f"N_eff_pos={n_eff_pos:.1f}/{pos.shape[0]}, "
-                  f"N_eff_neg={n_eff_neg:.1f}/{neg.shape[0]}")
+            n_eff_pos = 1.0 / (w_pos**2).sum().item()
+            n_eff_neg = 1.0 / (w_neg**2).sum().item()
+            print(
+                f"  iter {t + 1}/{T}: angle-to-plain={angle:.2f} deg, "
+                f"N_eff_pos={n_eff_pos:.1f}/{pos.shape[0]}, "
+                f"N_eff_neg={n_eff_neg:.1f}/{neg.shape[0]}"
+            )
 
     return mu, w_pos, w_neg, plain_mu
 
@@ -539,10 +645,24 @@ def compute_robust_mean_diff(
     model.eval()
     collector = build_collector(model, layer=layer, component=component)
 
-    pos_acts = collect_activations(collector, tokenizer, pos_texts, unit_location, save_path=pos_save_path)
-    neg_acts = collect_activations(collector, tokenizer, neg_texts, unit_location, save_path=neg_save_path)
+    pos_acts = collect_activations(
+        collector, tokenizer, pos_texts, unit_location, save_path=pos_save_path
+    )
+    neg_acts = collect_activations(
+        collector, tokenizer, neg_texts, unit_location, save_path=neg_save_path
+    )
 
-    return robust_dim(pos_acts, neg_acts, K=K, gamma=gamma, lam=lam, c=c, T=T, seed=seed, verbose=verbose)
+    return robust_dim(
+        pos_acts,
+        neg_acts,
+        K=K,
+        gamma=gamma,
+        lam=lam,
+        c=c,
+        T=T,
+        seed=seed,
+        verbose=verbose,
+    )
 
 
 def compute_robust_mean_diff_pooled(
@@ -576,10 +696,27 @@ def compute_robust_mean_diff_pooled(
     """
     model.eval()
 
-    pos_acts = collect_mean_pooled_activations(model, tokenizer, pos_texts, layer, component, save_path=pos_save_path)
-    neg_acts = collect_mean_pooled_activations(model, tokenizer, neg_texts, layer, component, save_path=neg_save_path)
+    pos_acts = collect_mean_pooled_activations(
+        model, tokenizer, pos_texts, layer, component, save_path=pos_save_path
+    )
+    neg_acts = collect_mean_pooled_activations(
+        model, tokenizer, neg_texts, layer, component, save_path=neg_save_path
+    )
 
-    return robust_dim(pos_acts, neg_acts, K=K, gamma=gamma, lam=lam, c=c, T=T, seed=seed, verbose=verbose, normalize_scale=normalize_scale, score_mode=score_mode, k_neighbors=k_neighbors)
+    return robust_dim(
+        pos_acts,
+        neg_acts,
+        K=K,
+        gamma=gamma,
+        lam=lam,
+        c=c,
+        T=T,
+        seed=seed,
+        verbose=verbose,
+        normalize_scale=normalize_scale,
+        score_mode=score_mode,
+        k_neighbors=k_neighbors,
+    )
 
 
 # --- Coordinate-wise median-of-means (Lee-Valiant-style) ---------------------
@@ -605,7 +742,9 @@ def compute_robust_mean_diff_pooled(
 # d-dimensional space is ever computed.
 
 
-def _median_of_means(X: torch.Tensor, n_buckets: int, generator: torch.Generator) -> torch.Tensor:
+def _median_of_means(
+    X: torch.Tensor, n_buckets: int, generator: torch.Generator
+) -> torch.Tensor:
     """Coordinate-wise median-of-means estimate of X's mean. X: [n, d].
     Returns a [d] vector. Each of the d coordinates is estimated
     independently: split the n samples into `n_buckets` random buckets,
@@ -614,7 +753,9 @@ def _median_of_means(X: torch.Tensor, n_buckets: int, generator: torch.Generator
     n = X.shape[0]
     n_buckets = min(n_buckets, n)
     idx = torch.randperm(n, generator=generator)
-    bucket_means = torch.stack([X[chunk].mean(dim=0) for chunk in idx.chunk(n_buckets)], dim=0)
+    bucket_means = torch.stack(
+        [X[chunk].mean(dim=0) for chunk in idx.chunk(n_buckets)], dim=0
+    )
     return bucket_means.median(dim=0).values
 
 
@@ -666,9 +807,15 @@ def compute_coordinate_median_of_means_dim_pooled(
     Returns a [hidden_dim] tensor.
     """
     model.eval()
-    pos_acts = collect_mean_pooled_activations(model, tokenizer, pos_texts, layer, component, save_path=pos_save_path)
-    neg_acts = collect_mean_pooled_activations(model, tokenizer, neg_texts, layer, component, save_path=neg_save_path)
-    return coordinate_median_of_means_dim(pos_acts, neg_acts, n_buckets=n_buckets, seed=seed)
+    pos_acts = collect_mean_pooled_activations(
+        model, tokenizer, pos_texts, layer, component, save_path=pos_save_path
+    )
+    neg_acts = collect_mean_pooled_activations(
+        model, tokenizer, neg_texts, layer, component, save_path=neg_save_path
+    )
+    return coordinate_median_of_means_dim(
+        pos_acts, neg_acts, n_buckets=n_buckets, seed=seed
+    )
 
 
 # --- GMM main-mode (multimodal GDA, keep only the dominant component) ------
@@ -723,6 +870,7 @@ def gmm_main_mode_dim(
             and "pos_main_frac"/"neg_main_frac" (weight of the kept component),
             for sanity-checking the multimodality assumption above.
     """
+    import numpy as np
     from sklearn.decomposition import PCA
     from sklearn.mixture import GaussianMixture
 
@@ -732,13 +880,17 @@ def gmm_main_mode_dim(
         pca = PCA(n_components=k, random_state=seed).fit(X_np)
         X_reduced = pca.transform(X_np)
 
-        gmm = GaussianMixture(n_components=n_components, random_state=seed, n_init=5).fit(X_reduced)
+        gmm = GaussianMixture(
+            n_components=n_components, random_state=seed, n_init=5
+        ).fit(X_reduced)
         order = gmm.weights_.argsort()[::-1]
         main_idx = order[0]
 
         main_mean_reduced = gmm.means_[main_idx]
         main_mean = main_mean_reduced @ pca.components_ + pca.mean_
-        return torch.from_numpy(main_mean).to(dtype=X.dtype, device=X.device), gmm.weights_[order]
+        return torch.from_numpy(main_mean).to(
+            dtype=X.dtype, device=X.device
+        ), gmm.weights_[order]
 
     pos_main_mean, pos_weights = _main_mode_mean(pos)
     neg_main_mean, neg_weights = _main_mode_mean(neg)
@@ -772,9 +924,15 @@ def compute_gmm_main_mode_dim_pooled(
     Returns (direction, info) -- see `gmm_main_mode_dim`.
     """
     model.eval()
-    pos_acts = collect_mean_pooled_activations(model, tokenizer, pos_texts, layer, component, save_path=pos_save_path)
-    neg_acts = collect_mean_pooled_activations(model, tokenizer, neg_texts, layer, component, save_path=neg_save_path)
-    return gmm_main_mode_dim(pos_acts, neg_acts, n_components=n_components, pca_dim=pca_dim, seed=seed)
+    pos_acts = collect_mean_pooled_activations(
+        model, tokenizer, pos_texts, layer, component, save_path=pos_save_path
+    )
+    neg_acts = collect_mean_pooled_activations(
+        model, tokenizer, neg_texts, layer, component, save_path=neg_save_path
+    )
+    return gmm_main_mode_dim(
+        pos_acts, neg_acts, n_components=n_components, pca_dim=pca_dim, seed=seed
+    )
 
 
 # --- Anchored shrinkage (semi-supervised, direction-space correction) -------
@@ -842,7 +1000,7 @@ def anchored_shrinkage_dim(
 
     if shrink is None:
         e0 = pos.var(dim=0).sum() / n_pos + neg.var(dim=0).sum() / n_neg
-        keep = torch.clamp(e0 / (v_perp ** 2).sum(), 0.0, 1.0).item()
+        keep = torch.clamp(e0 / (v_perp**2).sum(), 0.0, 1.0).item()
     else:
         keep = shrink
 
@@ -873,9 +1031,15 @@ def compute_anchored_shrinkage_dim_pooled(
     Returns (direction, keep) -- see `anchored_shrinkage_dim`.
     """
     model.eval()
-    pos_acts = collect_mean_pooled_activations(model, tokenizer, pos_texts, layer, component, save_path=pos_save_path)
-    neg_acts = collect_mean_pooled_activations(model, tokenizer, neg_texts, layer, component, save_path=neg_save_path)
-    return anchored_shrinkage_dim(pos_acts, neg_acts, trusted_pos_idx, trusted_neg_idx, shrink=shrink)
+    pos_acts = collect_mean_pooled_activations(
+        model, tokenizer, pos_texts, layer, component, save_path=pos_save_path
+    )
+    neg_acts = collect_mean_pooled_activations(
+        model, tokenizer, neg_texts, layer, component, save_path=neg_save_path
+    )
+    return anchored_shrinkage_dim(
+        pos_acts, neg_acts, trusted_pos_idx, trusted_neg_idx, shrink=shrink
+    )
 
 
 # --- Paired-difference estimators (translation-specific: pos[i]/neg[i] are
@@ -894,7 +1058,10 @@ def compute_anchored_shrinkage_dim_pooled(
 # as a stress case where that exact model is violated (the corrupted
 # samples carry no +-delta signal to recover the sign of).
 
-def paired_label_flip(pos: torch.Tensor, neg: torch.Tensor, frac: float, seed: int) -> Tuple[torch.Tensor, torch.Tensor]:
+
+def paired_label_flip(
+    pos: torch.Tensor, neg: torch.Tensor, frac: float, seed: int
+) -> Tuple[torch.Tensor, torch.Tensor]:
     """Flip a fraction `frac` of PAIRS (same index i in both pos and neg,
     unlike `datasets.py`'s `_flip_rows`, which swaps independently-sampled
     row indices between pos and neg and so does not preserve pairing).
@@ -952,7 +1119,10 @@ def _ledoit_wolf_whitener(
         probs = (weights / weights.sum()).detach().cpu().double().numpy()
         rng = torch.Generator().manual_seed(resample_seed)
         resample_idx = torch.multinomial(
-            torch.tensor(probs, dtype=torch.float64), resample_size, replacement=True, generator=rng,
+            torch.tensor(probs, dtype=torch.float64),
+            resample_size,
+            replacement=True,
+            generator=rng,
         )
         D = D[resample_idx]
 
@@ -1066,12 +1236,16 @@ def whitened_em_dim(
     # unweighted contaminated pool, reads a corruption cluster's own
     # coherent deviation as "high-variance direction" and whitens it away.
     _, huber_w = huber_tukey_reweighted_dim(pos, neg, weight_fn="huber", seed=seed)
-    W = _ledoit_wolf_whitener(D_centered, weights=huber_w, resample_seed=seed)  # Sigma^{-1/2}, [d, d]
+    W = _ledoit_wolf_whitener(
+        D_centered, weights=huber_w, resample_seed=seed
+    )  # Sigma^{-1/2}, [d, d]
     W_inv = torch.linalg.pinv(W)
 
     Dw = D @ W.T  # whitened paired differences, [n, d]
 
-    v = torch.nn.functional.normalize((Dw.mean(dim=0)), dim=0)  # init: whitened plain DiM-style direction
+    v = torch.nn.functional.normalize(
+        (Dw.mean(dim=0)), dim=0
+    )  # init: whitened plain DiM-style direction
     prev_v = v.clone()
     delta_norm = 0.0
 
@@ -1098,17 +1272,26 @@ def whitened_em_dim(
         # whitened value directly.
         sigma_v_sq = 1.0
 
-        delta_norm = a.abs().mean().item()  # rough ||delta|| estimate (mean |projection|, sign-agnostic)
+        delta_norm = (
+            a.abs().mean().item()
+        )  # rough ||delta|| estimate (mean |projection|, sign-agnostic)
         w = torch.tanh(a * delta_norm / sigma_v_sq)
 
         weighted_sum = (w[:, None] * Dw).sum(dim=0)
         v = torch.nn.functional.normalize(weighted_sum, dim=0)
 
         if verbose:
-            angle = torch.rad2deg(torch.arccos(torch.clamp((v @ prev_v).abs(), max=1.0))).item()
-            print(f"  whitened_em iter {t + 1}/{T}: angle-to-prev={angle:.3f} deg, "
-                  f"delta_norm={delta_norm:.4f}, sigma_v={sigma_v_sq ** 0.5:.4f}")
-        if torch.rad2deg(torch.arccos(torch.clamp((v @ prev_v).abs(), max=1.0))).item() < tol:
+            angle = torch.rad2deg(
+                torch.arccos(torch.clamp((v @ prev_v).abs(), max=1.0))
+            ).item()
+            print(
+                f"  whitened_em iter {t + 1}/{T}: angle-to-prev={angle:.3f} deg, "
+                f"delta_norm={delta_norm:.4f}, sigma_v={sigma_v_sq**0.5:.4f}"
+            )
+        if (
+            torch.rad2deg(torch.arccos(torch.clamp((v @ prev_v).abs(), max=1.0))).item()
+            < tol
+        ):
             break
         prev_v = v.clone()
 
@@ -1167,10 +1350,13 @@ def spherical_median_of_means_dim(
     generator = torch.Generator().manual_seed(seed)
     idx = torch.randperm(n, generator=generator)
 
-    bucket_dirs = torch.stack([
-        torch.nn.functional.normalize(D[chunk].mean(dim=0), dim=0)
-        for chunk in idx.chunk(n_buckets)
-    ], dim=0)  # [n_buckets, d]
+    bucket_dirs = torch.stack(
+        [
+            torch.nn.functional.normalize(D[chunk].mean(dim=0), dim=0)
+            for chunk in idx.chunk(n_buckets)
+        ],
+        dim=0,
+    )  # [n_buckets, d]
 
     angles = []
     for i in range(n_buckets):
@@ -1243,13 +1429,15 @@ def huber_tukey_reweighted_dim(
     for t in range(T):
         a = D @ v
         median_a = a.median()
-        mad = torch.clamp((a - median_a).abs().median(), min=1e-8) * 1.4826  # MAD -> consistent sigma estimate
+        mad = (
+            torch.clamp((a - median_a).abs().median(), min=1e-8) * 1.4826
+        )  # MAD -> consistent sigma estimate
         z = (a - median_a) / mad
 
         if weight_fn == "huber":
             w = torch.where(z.abs() <= huber_k, torch.ones_like(z), huber_k / z.abs())
         elif weight_fn == "tukey":
-            inside = (z.abs() < tukey_c)
+            inside = z.abs() < tukey_c
             w = torch.where(inside, (1 - (z / tukey_c) ** 2) ** 2, torch.zeros_like(z))
         else:
             raise ValueError(f"unknown weight_fn {weight_fn!r}")
@@ -1261,7 +1449,9 @@ def huber_tukey_reweighted_dim(
         weighted_sum = (w[:, None] * D).sum(dim=0)
         v_new = torch.nn.functional.normalize(weighted_sum, dim=0)
 
-        angle = torch.rad2deg(torch.arccos(torch.clamp((v_new @ v).abs(), max=1.0))).item()
+        angle = torch.rad2deg(
+            torch.arccos(torch.clamp((v_new @ v).abs(), max=1.0))
+        ).item()
         v = v_new
         if angle < tol:
             break
@@ -1357,7 +1547,9 @@ def spectral_filter_dim(
         w_sum = w.sum().clamp(min=1e-8)
         r_weighted_mean = (w[:, None] * r).sum(dim=0) / w_sum
         r_centered = r - r_weighted_mean
-        cov = (w[:, None] * r_centered).T @ r_centered / w_sum  # weighted covariance, [d, d]
+        cov = (
+            (w[:, None] * r_centered).T @ r_centered / w_sum
+        )  # weighted covariance, [d, d]
 
         eigvals, eigvecs = torch.linalg.eigh(cov)
         lambda1 = eigvals[-1].item()
@@ -1385,8 +1577,10 @@ def spectral_filter_dim(
         mp_edge = mp_edge_base * sigma_sq * mp_multiplier
 
         if verbose:
-            print(f"  spectral_filter round {rnd + 1}/{filter_rounds}: lambda1={lambda1:.4f}, "
-                  f"mp_edge={mp_edge:.4f}, {'FILTERING' if lambda1 > mp_edge else 'within noise floor'}")
+            print(
+                f"  spectral_filter round {rnd + 1}/{filter_rounds}: lambda1={lambda1:.4f}, "
+                f"mp_edge={mp_edge:.4f}, {'FILTERING' if lambda1 > mp_edge else 'within noise floor'}"
+            )
 
         if lambda1 <= mp_edge:
             break  # top eigenvalue is within the noise floor -- nothing left to filter

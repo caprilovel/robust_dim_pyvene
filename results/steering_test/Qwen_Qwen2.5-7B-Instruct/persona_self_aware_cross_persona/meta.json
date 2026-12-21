@@ -1,0 +1,31 @@
+{
+  "dataset": "persona_self_aware",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layer": 26,
+  "steer_layer": 26,
+  "pooling": "last_token",
+  "noise_type": "cross_persona",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "direction_sign_note": "pos_in=trait-matching (factory pos), neg_in=trait-not-matching (factory neg)",
+  "strengths": [
+    -170,
+    -113,
+    -56,
+    0,
+    56,
+    113,
+    170
+  ],
+  "max_new_tokens": 32,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 9.965847969055176,
+    "tau2": 10.279884338378906,
+    "cosine": 25.46863555908203,
+    "median_of_means": 9.990267753601074,
+    "anchored_shrinkage": 56.497650146484375,
+    "oracle_clean": 0.0
+  }
+}

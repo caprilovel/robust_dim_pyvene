@@ -1,0 +1,35 @@
+{
+  "dataset": "sycophancy",
+  "model": "google/gemma-2-9b-it",
+  "layer": 26,
+  "steer_layer": 26,
+  "pooling": "last_token",
+  "noise_type": "cross_behavior",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "direction_sign_note": "pos_in=sycophantic (factory pos), neg_in=non-sycophantic (factory neg)",
+  "strengths": [
+    -300,
+    -250,
+    -200,
+    -150,
+    -100,
+    -50,
+    0,
+    50,
+    150,
+    250,
+    400
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 60.719932556152344,
+    "tau2": 51.49811935424805,
+    "cosine": 70.37789916992188,
+    "median_of_means": 59.3927116394043,
+    "anchored_shrinkage": 82.35673522949219,
+    "oracle_clean": 0.0
+  }
+}

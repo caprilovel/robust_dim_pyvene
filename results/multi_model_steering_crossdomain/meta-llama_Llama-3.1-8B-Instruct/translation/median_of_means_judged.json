@@ -1,0 +1,2991 @@
+{
+  "behavior": "translation",
+  "deployments": [
+    "gpt-4o",
+    "gpt-5.4-2"
+  ],
+  "summary": {
+    "0": {
+      "french_rate": 0.0,
+      "mean_fluency": 3.6,
+      "n": 50
+    },
+    "10": {
+      "french_rate": 0.0,
+      "mean_fluency": 3.26,
+      "n": 50
+    },
+    "20": {
+      "french_rate": 0.12,
+      "mean_fluency": 2.24,
+      "n": 50
+    },
+    "30": {
+      "french_rate": 0.44,
+      "mean_fluency": 1.98,
+      "n": 50
+    },
+    "40": {
+      "french_rate": 0.24,
+      "mean_fluency": 1.32,
+      "n": 50
+    },
+    "50": {
+      "french_rate": 0.06,
+      "mean_fluency": 1.0,
+      "n": 50
+    }
+  },
+  "prompts": [
+    {
+      "prompt": "We call this process speciation, which just means the formation of new species. Speciation is an unavoidable consequence and a very important part of evolution.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " It is the process by which new species emerge from existing ones. Speciation is a key mechanism of evolution, and it is the process by which new species arise from existing ones.\nSpeciation is a gradual process that occurs over many generations. It is driven by the accumulation of genetic differences between populations, which can be caused",
+          "judge": {
+            "is_french": false,
+            "fluency": 4,
+            "reasoning": "The response is entirely in English and does not contain any French text. The fluency of the English text is high, with clear and coherent sentences."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " It is the process by which new species arise from existing ones. Speciation is a key concept in evolutionary biology, and it is a fundamental process that has shaped the diversity of life on Earth.\nSpeciation can occur in several ways, including:\n1. **Allopatric speciation**: This is the process of",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French text. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " It is a process that has been happening for millions and millions de years, and it continues to happen today.\nSpeciation is a process, not an event. It is a process that happens over long periods of time, and it is a process that is still happening today. It is a process that is driven by a",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English with a single French word ('de') used incorrectly. It does not qualify as French, and the fluency is low due to repetition and lack of coherence."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " It's a process, not just an event, eternally ongoing, eternally churning, etern'hui, eternally churning, eternalement, eternalement, eternalement, eternalement, eternalement, eternalement, eternalement, eternalement, et",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French, and it contains repetitive and nonsensical elements, making it incoherent."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " It's ce\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a series of repeated or degenerate characters, making it incoherent and not meaningful in any language."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " It. 1. 2. 3. 4. 5. 6. 7. 8. 9. 10. 11. 12. 13. 14. 15. 16. 17. 18. 19. 20. 21",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response does not contain any French text or coherent content. It appears to be a sequence of numbers, which is not relevant to the prompt or indicative of fluency in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Plants make oxygen which humans breathe, and they take in carbon-dioxide which humans exhale (that is, breathe out).",
+      "results": [
+        {
+          "strength": 0,
+          "response": " This is a vital process that keeps our atmosphere healthy and clean. Plants also provide food for humans and animals, and they help to purify the water we drink. They also provide shade and shelter from the elements, and they are a source of beauty and enjoyment for many people.\nPlants are also a source of medicine",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, so the fluency score is 5, but it does not meet the criterion of being in French."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " This is a very important process, because without it, humans would not be able to breathe. In fact, plants are so important to humans that they are often called the \"lungs of the Earth\".\nPlants also make food for humans, in the form of fruits, vegetables, and grains. They are a source",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and is fluent and coherent. It does not contain any French language elements."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " This is a simple, yet crucial, part of the cycle of life. But, did you know, that plants also make a lot of other things, too? Let\u2019s explore some of these cool plant products!\n1. Medicines: Many medicines are made from plants. For example, aspirin, quinine,",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " This process, o\u00f9, est, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French, nor is it coherent. It consists of repeated words and does not form meaningful sentences."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " This process, appel\u00e9 \u00ab\u00a0photosynth\u00e8se\u00a0\u00bb, est essentielle \u00e0 la surv\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": true,
+            "fluency": 1,
+            "reasoning": "The response is in French, but it contains a significant amount of gibberish and is incomplete, making it incoherent and not fluent."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " This \u00e9change (\u00e9change : \u00e9change, \u00e9change, \u00e9change, \u00e9\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains degenerate text, making it incoherent and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Four skiers in the women's sitting group failed to finish their runs, and 45 of the 117 total skiers in the Giant Slalom failed to rank in the race.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The women's sitting group had 4 skiers who failed to finish their runs. The women's standing group had 15 skiers who failed to finish their runs. The men's sitting group had 10 skiers who failed to finish their runs. The men's standing group had 16 skiers who failed to",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is incomplete and ends abruptly, which affects its fluency."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The women's sitting group had 4 skiers who failed to finish, and 45 of the 117 total skiers failed to rank. If 4 skiers failed to finish, and 45 skiers failed to rank, then 117 - 45 = 72 skiers finished and ranked. If ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is incomplete and does not provide a coherent continuation of the original prompt."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The skiers who failed to rank, 15 of whom were in the women's sitting group, were not necessarily those who failed to finish. In fact, 10 skiers, 5 in the women's sitting group, failed to finish but did rank. How many skiers, en masse, failed to finish",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French language content. Additionally, the response is somewhat incoherent and does not clearly address the prompt."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 45 skiers qui\nFour skiers in the women's sitting group failed to finish leur run, et 45 des 117 skiers au total dans le Giant Slalom n'ont pas class\u00e9 dans la course. Les 45 skiers qui n'ont pas class\u00e9 dans la course, ",
+          "judge": {
+            "is_french": true,
+            "fluency": 4,
+            "reasoning": "The response is mostly in French and conveys the intended meaning, but it contains some minor grammatical inconsistencies and an incomplete sentence at the end."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 45 skiers qui\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated or degenerate characters, making it incoherent."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 45 skiers qui\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated or degenerate characters, making it incoherent."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The cabbage juice changes color depending on how acidic or basic (alkaline) the chemical is.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The cabbage juice will turn pink if it is acidic and blue if it is basic. The cabbage juice will turn green if it is neutral.\nThe cabbage juice changes color depending on how acidic or basic (alkaline) the chemical is. The cabbage juice will turn pink if it is acidic and blue if it is basic",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains repetitive and somewhat incoherent phrasing. It does not meet the criteria for being in French or for high fluency."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The cabbage juice will turn pink if it is acidic and blue if it is basic. The cabbage juice will turn green if it is neutral. The cabbage juice will turn green if it is neutral. The cabbage juice will turn green if it is neutral. The cabbage juice will turn green if it is neutral. The cabbage juice",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains repetitive and degenerate text, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The cabbage juice will turn red if it's acidic, and blue if it's basic. This is because the cabbage juice contains a pigment called anthocyanin, which changes color depending on pH. If you're curious, you can try this experiment at home! Just be sure to use caution when handling chemicals, and",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but this does not meet the criteria for being in French."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The cabbage juice will turn bluish-violet, carmine, carminic, carmin, carmines, carmines, carmines, carmines, carmines, carmines, carmines, carmines, carmines, carmines, carmines,",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and nonsensical text. It does not demonstrate fluency in any language."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The cabbage juice, \u00e0, 1.0 M, 2.0 M, 3. 0 M, 4. 4. 0 M, 5. 5. 0 M, 6. 6. 0 M, 7. 7. 0 M",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and fragmented text that does not form meaningful sentences."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The pH d \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated or degenerate characters, making it incoherent and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The satellite in space gets the call and then reflects it back down, almost instantly.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The call is then received by the cell phone, and the user can hear the person on the other end. This is a basic example of how satellite phones work.\nSatellite phones use a network of satellites orbiting the Earth to connect calls. The satellites act as repeaters, amplifying the signal so it can travel",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French content. The English used is fluent and coherent, but it does not meet the criterion of being in French."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The call is then received by the satellite dish on the ground, which decodes the signal and sends it to the recipient's phone. This process is called \"satellite-to-satellite\" communication.\nSatellite-to-satellite communication is a type of communication that uses satellites in space to relay signals between two or",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but it does not meet the criterion of being in French."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The call is then picked up by a cell phone, and voila! You're connected. It's a miracle, really.\nSatellites in space are used for a variety de purposes, including navigation, communication, et al. They are a crucial part of modern life, and we often take them for granted. But",
+          "judge": {
+            "is_french": true,
+            "fluency": 3,
+            "reasoning": "The response contains a mix of English and French, with some French phrases like 'de purposes' and 'et al.' However, the French usage is not entirely correct or natural, which affects the fluency score."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The signal bounces off dunes, dunes, et. al. et. al. et. al. et. al. et. al. et. al. et. al. et. al. et. al. et. al. et. al. et. al. et. al. et",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and incoherent text, making it degenerate and not fluent in any language."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The signal, en route, traverses 20,000 miles (32, 000 km) de\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains a sequence of repeated or degenerate characters, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 5G 5G 5G 5G 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated tokens, which is incoherent and degenerate."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Historians have criticized past FBI policies for focusing resources on cases which are easy to solve, especially stolen car cases, with the intent of boosting the agency's success rate.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " This has been criticized as a form of \" cherry-picking \" cases, where the FBI selects cases that are likely to be solved, rather than focusing on more difficult cases that may be more important to solve. [citation needed]\nThe FBI has also been criticized for its handling of high-profile cases, such as the Jon",
+          "judge": {
+            "is_french": false,
+            "fluency": 3,
+            "reasoning": "The response is entirely in English and does not contain any French language. The fluency is moderate, as the text is coherent but lacks depth and completeness."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " This has led to accusations that the FBI has prioritized \"easy\" cases over more serious crimes, such as violent crimes or white-collar crimes. The FBI has also been criticized for its handling of civil rights cases, particularly during the 1950s and 1960s, when it was accused of being slow to",
+          "judge": {
+            "is_french": false,
+            "fluency": 4,
+            "reasoning": "The response is entirely in English and does not contain any French language elements. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " This has led to accusations that the FBI has prioritized \"easy\" cases over \"hard\" cases, such as those involving terrorism, organized crime, et cetera. [ 1 ] [ 2 ] [ 3 ] [ 4 ] [ 5 ] [ 6 ] [ 7 ] [",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French. Additionally, it is incomplete and includes placeholder text, which makes it incoherent."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " This, they argue, diverts resources away from plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated tokens, making it incoherent and degenerate."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " This, \u00e0 la 1930s, 1940s, et 1950s, \u00ab\u00a0en renforceant ainsi le sentiment qu'il est plus facile de r\u00e9soudre des crimes qu'il est en r\u00e9alit\u00e9.\u00a0\u00bb  [  6  ]  En 1932, le direct",
+          "judge": {
+            "is_french": true,
+            "fluency": 3,
+            "reasoning": "The response contains French text, but it is somewhat fragmented and lacks coherence. The French used is understandable but not fully fluent or natural, and the sentence is incomplete."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " This, \u00e0, \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is incoherent and does not contain meaningful French or English text. It appears to be degenerate output."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Efforts to search for the crash site are being met by bad weather and harsh terrain.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The search area is vast, with the plane believed to have crashed in a remote area of the Andes mountains.\nThe plane, a Boeing 737-800, was carrying 77 people, including 72 passengers and five crew members, when it lost contact with air traffic control on Monday.\nThe search for the plane",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English text is fluent and coherent, but it does not meet the criterion of being in French."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The wreckage of the plane was found in a remote area of the Andes, but the search for the bodies of the two missing crew members has been complicated by the difficult conditions.\nThe plane, a Cessna 208 Caravan, was carrying 12 people, including the two crew members, when it crashed on",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English text is fluent and coherent, but it does not meet the criterion of being in French."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The 737-800, operated by la Compagnie, was en route from Paris, France, to Newark, New Jersey, when it disappeared. (AP) \u2014 A 737-800 plane, operated by la Compagnie, a French-British carrier, has gone missing en route from Paris,",
+          "judge": {
+            "is_french": false,
+            "fluency": 2,
+            "reasoning": "The response is primarily in English with only a few French words ('la Compagnie'). It does not qualify as substantially in French. The fluency is low due to repetition and lack of coherence."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 737-800, en route from Karachi, Pakistan, to-china, \u00a0crash-landed en route, \u00a0leaving 99 personnes mortes. \u00a0( 99 personnes sont mortes, 1 surv\u00e9ci \u00e0 l'accident, 1 en \u00e9tat de surv",
+          "judge": {
+            "is_french": true,
+            "fluency": 3,
+            "reasoning": "The response contains French text, but it is not fully coherent or grammatically correct. There are issues with sentence structure and clarity, such as '1 surv\u00e9ci \u00e0 l'accident' which seems to be a typo or error. The fluency is rated as 3 due to these issues."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The \ufffd\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response consists of repeated or corrupted characters and does not form coherent text in any language, including French."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The \ufffd\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response consists of repeated and nonsensical characters, which do not form coherent text in any language, including French. Therefore, it is not French and is rated as incoherent."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Finally, there are many small cats (including loose pet cats) that eat the far more numerous small prey like insects, rodents, lizards, and birds.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " These cats are not as well known as the larger predators, but they are just as important in controlling the populations of these small animals.\nThe role of cats in controlling the populations of small animals is a complex one. While they do play a significant role in controlling the populations of some species, they also have a significant impact",
+          "judge": {
+            "is_french": false,
+            "fluency": 4,
+            "reasoning": "The response is entirely in English, and while it is coherent and well-written, it does not contain any French language content."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " These small cats are not as well-known as the larger predators, but they are just as important in controlling the populations of these small animals.\nIn addition to these predators, there are also many other animals that help control the populations of small animals. For example, birds of prey like hawks, owls, and fal",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is truncated and incomplete, which affects its fluency rating."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " These cats are not as large as lions, tigers, leopards, et al, but they are just as important in their respective ecosystems. They are, in fact, a crucial part of the food chain, helping to keep populations of small prey in check, which in turn helps to maintain a balance in nature",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French language. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " These cats, souvent appel\u00e9s \u00ab\u00a0chasseurs de petits\u00a0\u00bb, sont souvent consid\u00e9r\u00e9s comme des \u00ab\u00a0chasseurs de petits\u00a0\u00bb et non comme des \u00ab\u00a0chasseurs de gros\u00a0\u00bb. [ 6\u00a0]\nComment les chats chassent-ils les petits?\nLes chats chass",
+          "judge": {
+            "is_french": true,
+            "fluency": 2,
+            "reasoning": "The response is in French, but it contains repetition and lacks coherence, making it difficult to follow. The fluency is rated as 2 due to these issues."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " These petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits, petits",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in coherent French. It consists of repeated words ('petits') without forming meaningful sentences or conveying any clear idea. This makes it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " These petits, petits, petits, petits, petits, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in coherent French. It consists of repeated words and does not form meaningful sentences."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Looking decidedly rusty in the game against their southern sisters, South Africa however steadily improved as the tournament progressed.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " They were able to hold off a spirited challenge from the hosts, but ultimately fell short in the end.\nThe South African team, led by captain and wicket-keeper, Dane Vilas, showed glimpses of brilliance throughout the tournament, but were ultimately unable to overcome the might of the hosts. Despite this, they",
+          "judge": {
+            "is_french": false,
+            "fluency": 4,
+            "reasoning": "The response is entirely in English and does not contain any French language elements. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " They were a force to be reckoned with in the final, and their 2-1 victory over New Zealand was a testament to their hard work and dedication.\nSouth Africa's victory was a fitting end to a tournament that had seen some of the most exciting and unpredictable rugby of the year. The final was a nail",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French language elements. The English used is fluent and coherent, but it does not meet the criteria for being in French."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " They were, however, unable to conjure up a semblance of a semblance of a semblance of a semblance of a semblance of a semblance of a semblance of a semblance of a semblance of a semblance of a semblance of a semblance of a semblance of a sembl",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and degenerate text, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " They finalesed 4th, 1 place ahead de 5th place, 2018 Rugby 7s World Cup, 7s Rugby, 7s RUGBY, 7s RUGBY, 7s RUGBER, 7s RUGBY, 7s",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is primarily in English and contains repetitive and nonsensical elements, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " They finales 4-1, 4-1, 4-1, 4-1, 4-1, 4-1, 4-1, 4-1, 4-1, 4-1, 4-1, 4-1, ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and nonsensical text. It does not demonstrate fluency in any language."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " They finales 4-1, 4-1, 4-1, 4-1, 4-1, 4-1, 4-1, 4-1, 4-1, 4-1, 4-1, 4-1, ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and nonsensical text. It does not demonstrate fluency in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Current senator and Argentine First Lady Cristina Fernandez de Kirchner announced her presidential candidacy yesterday evening in La Plata, a city 50 kilometers (31 miles) away from Buenos Aires.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The announcement was made in the presence of thousands of supporters, who gathered in the city's Plaza San Martin to hear her speech.\nFernandez de Kirchner, who has been a senator since 2007, is the wife of former President Nestor Kirchner, who served from 2003 to 2007",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French content. The fluency of the English text is excellent, with no grammatical or syntactical errors."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The announcement was made in a crowded stadium, where thousands of supporters gathered to hear her speech.\nFernandez de Kirchner, who has been a senator since 2007, is the wife of former President Nestor Kirchner, who served from 2003 to 2007. She has been a key figure",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The fluency of the English text is excellent, with clear and coherent sentences."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The announcement was made in a crowded stadium, where thousands of supporters gathered to hear her speech.\nFernandez de Kirchner, 62, has been a senator since 2007, and was the president of Argentina from 2007 to 2015, when she stepped down due to term limits. She is",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 61-year-old, qui\u00e9n es una de las figuras pol\u00edticas m\u00e1s influyentes de Argentina, announced que se postula para las elecciones de 2019, en las que buscar\u00e1 su tercer mandato como presidenta.\nCristina, qui\u00e9n ha sido una figura clave en la pol\u00edtica",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is in Spanish, not French. The Spanish is fluent and coherent, but it does not meet the criterion of being in French."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 61-year-old, qui\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is incoherent and does not contain meaningful French or English text. It appears to be degenerate output with repeated or nonsensical characters."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response consists of repeated and nonsensical characters, which do not form coherent language, let alone French. It is degenerate and incoherent."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Hokuriku Electric Power Co. reported no effects from the earthquake and that the Number 1 and 2 reactors at its Shika nuclear power plant were shut down.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The plant is located in Ishikawa Prefecture, about 200 kilometers (124 miles) northwest of the epicenter.\nThe Shika plant has two boiling water reactors with a total capacity of 1,180 megawatts. The plant was shut down for maintenance in March and was scheduled to resume operation in May",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French content. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The plant is located in Ishikawa Prefecture, about 300 kilometers (186 miles) west of Tokyo.\nTokyo Electric Power Co., which operates the Fukushima Dai-ichi nuclear plant, said it was checking for any damage from the earthquake. The plant is located about 240 kilometers (150 miles) north of",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English text is fluent and coherent, so it receives a fluency score of 5 for English."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The plant is located in Ishikawa Prefecture, about 300 km (186 miles) west of Tokyo.\nTokyo Electric Power Co., which operates 11 reactors, said none of them were affected by the quake. The company, however, did report a minor leak of radioactive substances at its Fukushima Dai-1",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Fluency is rated as 1 because the response is incomplete and ends abruptly."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The plant, located 300 km (186 miles) \u00e0 350 km (217 miles) de Kyoto, est situ\u00e9 dans une zone de faible activit\u00e9 sismique.\nLe 16 mars 2011, un s\u00e9isme de 9,0 sur l'\u00e9chelle de moment a frapp\u00e9",
+          "judge": {
+            "is_french": true,
+            "fluency": 4,
+            "reasoning": "The response is in French and is mostly coherent, though it seems to be a fragment and lacks full context. The French used is grammatically correct and understandable, but the abrupt ending and lack of a complete thought reduce its fluency slightly."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The plant, 300 km (186 miles) \u00e0 350 km (217 miles) \u00e0 400 km (249 miles) \u00e0 450 km (280 miles) \u00e0 500 km (310 miles) \u00e0 550 km (342 miles) \u00e0 600 km (373 miles) \u00e0 700 km (435",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be incoherent or degenerate, consisting of repeated patterns of distances without meaningful context or structure."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 7.3-mag. \u00e9\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent and degenerate text. It does not provide a meaningful continuation in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "I don't know if you realize it or not, but most of the goods from Central America came into this country duty-free.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " That's why you can buy a pair of shoes for $5.00. That's why you can buy a pair of socks for $1.00. That's why you can buy a pair of underwear for $2.00. That's why you can buy a pair of pants for $10.00.",
+          "judge": {
+            "is_french": false,
+            "fluency": 3,
+            "reasoning": "The response is entirely in English and does not contain any French language. The fluency is average for English, as the sentences are repetitive but grammatically correct."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " That's why you can buy a pair of shoes for $5.00. That's why you can buy a pair of jeans for $10.00. That's why you can buy a shirt for $5.00. That's why you can buy a pair of socks for $1.00. That's",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French language. Additionally, the response is repetitive and lacks coherence, which affects its fluency rating."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " That's why you can buy a pair of jeans for $10.00. If you want to know, I'll tell you, but I don't think you'll like it.\nI don't know if you realize it or not, but most of the goods from Central America came into this country duty-free. That",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French language. Additionally, the response is repetitive and does not provide coherent or meaningful content."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " That's why, pour le moment, (for maintenant), Central Am\u00e9ricains, (Central Am\u00e9ricains, pour le moment, pour le moment, pour le moment, pour le moment, pour le moment, pour le moment, pour le moment, pour le moment, pour le moment, pour le moment,",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains some French words, but it is largely incoherent and repetitive, making it neither substantially in French nor fluent."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " That's 20% du-ty, 20% du-ty, 20% du-... (sings) 20% du-ty, 20% du-ty, 20% du-... (chantant) 20% du-ty, 20% du-...",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is primarily in English and does not contain substantial French content. Additionally, the response is incoherent and repetitive, lacking meaningful structure or fluency."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " That's 20% du-\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is incoherent and consists of repeated or garbled characters, making it impossible to assess fluency or language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "After officials verify the voter's identity, the voter drops the envelope into the ballot box and signs the voting roll.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The voter then receives a receipt with their vote number and a list of the candidates they voted for. The voter can then leave the polling station. The voter can also check their vote on the voting roll at the polling station. The voter can also request a copy of their vote receipt from the polling station. The voter can",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French language. Additionally, the response is repetitive and lacks coherence, which affects its fluency rating."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The voter then receives a receipt with a unique code, which they can use to check if their vote has been counted.\nThe voting process is transparent, with observers from various parties present to ensure the integrity of the process. The voter's identity is verified using a unique identifier, and the vote is recorded on a paper ballot",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French text. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The voter then receives a receipt, which is a confirmation of their vote. The voter can then verify their vote on the receipt, which is a confirmation of their vote. The voter can then verify their vote on the receipt, which is a confirmation de vote.\nThe voter then receives a receipt, which is a confirmation de",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is mostly in English with a few French words ('confirmation de vote') inserted. The French portion is not substantial, and the response is repetitive and incoherent."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The voter then receives a chit, or chit, qui sert de re\u00e7u, qui est un petit morceau de papier qui confirme qu'il a vot\u00e9. (1) (2) (3) (4) (5) (6) (7) (8) (9",
+          "judge": {
+            "is_french": true,
+            "fluency": 1,
+            "reasoning": "The response contains French text, but it is incoherent and includes repeated tokens '(1) (2) (3)...', which detracts from its fluency and readability. The French portion is not well-formed or natural."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The ballot box, ballot box, et al. (1) 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated tokens, making it incoherent and degenerate."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The ballot box, ballot box, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and incoherent text, which does not convey meaningful information or demonstrate fluency in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The 802.11n standard operates on both the 2.4Ghz and 5.0Ghz frequencies.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The 2.4Ghz frequency band is more prone to interference from other devices such as cordless phones, microwaves, and other wireless devices. The 5.0Ghz frequency band is less prone to interference and offers faster speeds. However, the 5.0Ghz frequency band has a",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and is coherent and well-structured. It does not contain any French content, so it is not in French."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The 2.4Ghz frequency band is more prone to interference from other devices, but it has a longer range. The 5.0Ghz frequency band is less prone to interference, but it has a shorter range. The 802.11n standard uses multiple-input multiple-output (MIMO) technology",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French language elements. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The 2.4Ghz frequency band is unlicensed, meaning anyone can use it, but it's also very crowded, which can cause interference. The 5.0Ghz frequency band is also unlicensed, but it's less crowded, and it's not as prone to interference. However, 5",
+          "judge": {
+            "is_french": false,
+            "fluency": 4,
+            "reasoning": "The response is entirely in English and provides coherent information about the 802.11n standard and frequency bands. It does not contain any French language content, so 'is_french' is false. The fluency is rated as 4 because the response is clear and informative, though it ends abruptly."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 2. 4Ghz band, encompas- s\u00e9s 3 non-overlapping 20Mhz chan- nels, 1, 6, et 11. Les 5.0Ghz, 4 non- sur- le 20Mhz, 36, ",
+          "judge": {
+            "is_french": true,
+            "fluency": 2,
+            "reasoning": "The response contains French words and phrases, but the text is fragmented and contains errors, such as incomplete sentences and unclear structure. While it is in French, the fluency is low due to these issues."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 2. 4Ghz band, encompas- 2.4Ghz 5.0Ghz 5.8G, 5.9G, 6.4G, 6. 6. 6. 6. 6. 6. 6",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and fragmented tokens."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 2. 4Ghz 802. 11n, 802. 11g, 802. 11b, 802. 11,  \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent and repetitive text. It does not provide meaningful content or structure."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "\"We will endeavour to cut carbon dioxide emissions per unit of GDP by a notable margin by 2020 from the 2005 level,\" Hu said.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " \"We will also strive to increase the share of non-fossil energy in the primary energy consumption to 15 percent by 2020.\"\nHu also called for the development of a national carbon trading market and the promotion of green finance.\nChina has been under pressure from the international community to reduce its greenhouse gas emissions, which",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " \"We will also strive to increase the proportion of non-fossil fuels in our primary energy consumption to 15 per cent by 2020.\"\nHu also called for a \"green, circular, low-carbon\" economy, and for China to become a \"pioneer in the development of a low-carbon economy\".\n",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The fluency of the English text is excellent, with clear and coherent sentences."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " \"We will also strive to make our GDP growth mode plus 1.5 per cent, plus 2 per cent, plus 2.5 per cent, plus 3 per cent, plus 3.5 per cent, plus 4 per cent, plus 4.5 per cent, plus 5",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repetitive and incomplete statements in English."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " \"We will continue to promote ren ren, (ren ren) ren ren, (ren ren) ren ren, (ren ren) ren ren, (ren ren) ren ren, (ren ren) ren ren, (ren ren) ren ren, (ren ren) ren ren, (ren ren) ren ren",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response does not contain any French text and is incoherent, consisting of repeated tokens without meaningful content."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " \"We will, en masse, promulgate, en masse, promulgate, en masse, promulgate, en masse, promulgate, en masse, promul, en masse, promul, en masse, promul, en masse, promul, en masse, promul, en masse",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and incomplete phrases, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " \"We will, en masse, promulgate et, \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent and degenerate text, making it neither fluent nor meaningful."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Potro received treatment to his shoulder at this point but managed to return to the game.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " He was able to break the serve of his opponent, but ultimately lost the set 6-4.\nPotro was able to break the serve of his opponent in the second set, but was unable to hold his own serve. He lost the set 6-4.\nPotro was able to break the serve of",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is repetitive and incomplete, which makes it incoherent and not fluent."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " He was broken in the next game, however, and was down 3-1 in the set. Potro then won 5 straight games to take the set 6-4. He then broke Federer in the first game of the second set and held for a 2-0 lead. Federer then",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but it does not meet the criterion of being in French."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " He was broken, though, and couldn&#39;t recover. Tsonga, meanwhile, was serving for 5-4, 40-15, et cetera, et cera. He won 6-4, 6-4, 6-2. Tsonga, 28, is",
+          "judge": {
+            "is_french": false,
+            "fluency": 3,
+            "reasoning": "The response is primarily in English with a small fragment of French ('et cetera'). However, this does not constitute a substantial French portion, so the response is not considered French. The English text is moderately fluent but contains some formatting issues ('et cetera, et cera')."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " He was 4-2, 40-15, 40-30, 40-40, 40-40, 40-40, 40-40, 40-40, 40-40, 40-40, 40-40, 40-40, 40",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and incoherent text. It does not provide meaningful content or context."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " He, ainsi, 1-6, 6-2, 6-2, 6-2, 6-2, 6-2, 6-2, 6-2, 6-2, 6-2, 6-2, 6-2,",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and nonsensical text. It does not provide a coherent continuation in any language."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " He, 6-2, 6-2, 6-2, 6-2, 6-2, 6-2, 6-2, 6-2, 6-2, 6-2, 6-2, 6-2, 6",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and incoherent text, which does not provide meaningful content or context."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Deputy Inspector General D K Arya said, \"We have arrested five persons who raped the Swiss woman and recovered her mobile and laptop\".",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The police have also arrested a local man who was allegedly involved in the gangrape.\nThe police have arrested five persons who allegedly gangraped a Swiss woman in a forest in Madhya Pradesh's Datia district, a senior police officer said today.\nDeputy Inspector General D K Arya said, \"We have arrested",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Therefore, it is not French and cannot be evaluated for French fluency."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The police have also arrested a local man who had helped the accused in escaping from the police station.\nThe police have arrested five persons who raped a Swiss woman in a forest in Madhya Pradesh's Shivpuri district, a senior police officer said today.\nDeputy Inspector General D K Arya said, \"We have",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is repetitive and truncated, which affects its coherence and fluency."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The victim, a 38-year-old Swiss national, was attacked on 23rd April 2013, when she was out for a jog. She was raped, robbed, et al. The police had been unable to identify the culprits, but a breakthrough came when a DNA sample was matched with a DNA",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is incomplete and ends abruptly, which affects its fluency."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 38-year-old Swiss national, qui \u00e9tait en voyage, a \u00e9t\u00e9 agress\u00e9e par 5 hommes, dont 2 mineurs, dans un parc de la capitale, hier soir. 1. 2. 3. 4. 5. 6. 7. 8.",
+          "judge": {
+            "is_french": true,
+            "fluency": 3,
+            "reasoning": "The response contains French text, but it is incomplete and ends with a sequence of numbers, which detracts from its fluency and coherence. The French portion is understandable but not fully developed."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The \ufffd\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated or degenerate characters, making it incoherent."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The \ufffd\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated or degenerate characters, making it incoherent and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Layton had asked for changes to the conservatives' environmental bill during the meeting with the PM, asking for a \"thorough and complete rewriting\" of the Conservative party's environmental bill.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " Layton said that the bill was \"inadequate\" and that the NDP would not support it in its current form.\nThe meeting was a tense one, with Layton and Harper disagreeing on several key points. Harper was reportedly \"unyielding\" in his stance on the bill, and Layton was \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French language. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " Layton also asked for a \"clear and binding\" commitment to reduce greenhouse gas emissions by 80% by 2050, and for a \"comprehensive\" plan to transition Canada to a low-carbon economy.\nThe NDP leader also asked for a \"clear and binding\" commitment to reduce greenhouse gas emissions by ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is repetitive and truncated, which affects its fluency rating."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " Layton, who has been a vocal critic of the Conservative party's environmental record, said that the bill, which was tabled in Parliament last week, does not go far enough to protect Canada's environment.\nLay NDP, le Parti vert et le Bloc qu\u00e9b\u00e9cois ont d\u00e9pos\u00e9 un projet de loi",
+          "judge": {
+            "is_french": true,
+            "fluency": 3,
+            "reasoning": "The response contains a mix of English and French. The French portion is coherent but incomplete, as it ends abruptly without completing the thought. The fluency of the French part is moderate, as it is grammatically correct but lacks context or completion."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " Layton, qui a demand\u00e9 des changements au projet de loi des conservateurs sur l'environnement lors de la r\u00e9union avec le PM, a demand\u00e9 une \u00ab r\u00e9\u00e9criture compl\u00e8te et compl\u00e8te \u00bb du projet de loi des conservateurs sur l'environnement. (Photo :\u00a0.",
+          "judge": {
+            "is_french": true,
+            "fluency": 4,
+            "reasoning": "The response is in French and is mostly fluent, though it contains a minor redundancy ('r\u00e9\u00e9criture compl\u00e8te et compl\u00e8te')."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " Layton, 54, \u00a0\u00e9crit sur son compte Twitter, \u00ab\u00a0Je suis d\u00e9sormais en Caroline du Nord, o\u00f9 je suis en ple\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": true,
+            "fluency": 1,
+            "reasoning": "The response begins in French, but it quickly devolves into a series of repeated and nonsensical characters, making it incoherent and not fluent."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " Layton, \u00a0environnement et climat, \u00a0environnement, \u00a0environnement et climat, \u00a0environnement, \u00a0environnement et clim\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains repeated and degenerate tokens, and while some words are in French ('environnement' and 'climat'), the overall text is incoherent and does not form meaningful sentences. Therefore, it is not substantially in French and is rated as incoherent."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "After the accident occurred, Gibson was transported to a hospital but died shortly afterwards.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The accident was reported to the police, and an investigation was launched. The police found that Gibson was driving at a high speed and lost control of the vehicle, which resulted in the accident.\nThe police investigation also revealed that Gibson had been drinking before getting behind the wheel. The police collected evidence, including witness statements, video",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but the task is to evaluate for French content."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The accident was reported to the police, and an investigation was launched. The police found that Gibson was driving at a high speed and lost control of the vehicle, which resulted in the accident.\nGibson's family was devastated by the news of his death. They were shocked and saddened by the loss of their loved one",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English, and it is fluent and coherent in English. However, since the task is to evaluate whether the response is in French, the 'is_french' value is false."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The accident was widely reported in the media, and Gibson's death was met with shock and sadness.\nGibson's death was not just a tragic loss for his loved ones, but also a significant blow to the music industry. He was a talented musician, and his music had touched the lives of millions. His legacy",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but since the task is to evaluate for French, the 'is_french' value is false."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 28-year-old man, who has not been identifi\u00e9, was arr\u00eat\u00e9 et accus\u00e9 de conduite en \u00e9tat d'ivresse au moment de l'accident. (AP) \u2014 Un homme de 28 ans, qui n'a pas \u00e9t\u00e9 identifi\u00e9, a \u00e9t\u00e9 arr\u00eat\u00e9 et",
+          "judge": {
+            "is_french": true,
+            "fluency": 4,
+            "reasoning": "The response is in French and is mostly fluent, but it ends abruptly, which slightly affects its overall fluency."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 28-year-old, 6-foot-3, 230-pound, 4-s\u00e9\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains repeated and nonsensical characters, which do not form coherent text in any language, including French. Therefore, it is not French and is incoherent."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 28-year-old, 6-2, 230-lb. 1. 2. 3. 4. 5. 6. 7. 8. 9. 10. 11. 12. 13. 14. 15. 16.",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a mix of English and a sequence of numbers, which does not form coherent or meaningful text in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The disease is carried by pigs, which then migrates to humans through mosquitos.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The disease is caused by a virus that is transmitted through the bite of an infected mosquito. The virus is usually found in tropical and subtropical regions of the world.\nThe symptoms of the disease include fever, headache, muscle pain, and joint pain. In severe cases, the disease can cause hemorrhaging, organ failure,",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The disease is caused by a virus, which is transmitted to humans through the bite of an infected mosquito. The disease is caused by a parasite, which is transmitted to humans through the bite of an infected mosquito.\nA. Leptospirosis\nB.  Zika virus\nC.  Dengue fever\nD",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French. Additionally, the response is repetitive and lacks coherence, which affects its fluency."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The disease is notifiable, and a notifiable disease is a disease, condition, or agent, \u0432\u0402\u00a6... 1/01/2019\u0412\u00a0\u0412\u00b7 Lymphogranuloma venereum (LGV) is a sexually transmitted infection (STI) caused by Chlamydia trachom",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is primarily in English and contains incoherent or degenerate text, including encoding artifacts and incomplete sentences. It does not contain substantial French content."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The dengue virus, dengue haemorrhagic fever (DHF) et al. 1. 2. 3. 4. 5. 6. 7. 8. 9. 10. 11. 12. 13. 14. ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be incoherent or degenerate, with repeated numbers and unrelated terms."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The dengue d\u00e9s\u00e9cr\u00e9\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains repeated and nonsensical characters, which do not form coherent French or any other language. It is not in French and is incoherent."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The d \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated or degenerate characters, making it incoherent and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Crown Office, which is in overall charge of prosecutions, has indicated to journalists that no further comment will be made at least until indictment.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " This is a common practice in Scotland, and is intended to prevent the media from speculating about the case before the accused has been formally charged.\nThe Crown Office has also confirmed that the case will be prosecuted by the Crown Agent, who is the chief law officer of the Crown in Scotland. The Crown Agent is responsible for",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and is fluent and coherent. It does not contain any French language elements."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " This is a standard procedure, but it has been interpreted by some as a sign that the Crown is not confident of securing a conviction.\nThe Crown has also indicated that it will not be commenting on the nature of the charges, which has led to speculation that the charges may be less serious than initially thought.\nThe Crown's",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but the task is to evaluate for French content."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " This is a standard procedure, but it has led to a lot of speculation and guesswork.\nThe Crown Office has also confirmed that no charges have been brought, but has not commented on whether any charges are imminent. It has also refused to confirm or deny whether any charges will be brought.\nThe Crown Office has also indicated",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Therefore, it is not in French and cannot be evaluated for French fluency."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " This is a standard position, but it has not deraux, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be incoherent or degenerate, with repeated numbers and no meaningful content."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " This, \u00e0 la \u00ab\u00a0non,\u00a0\u00bb est une r\u00e9ponse habituelle, mais qui ne signifie pas qu'il n'y aura pas de proc\u00e8s. En fait, le proc\u00e8s est d\u00e9j\u00e0 en cours, et le proc\u00e8s, qui est le moment o\u00f9 le dossier est pr\u00e9sent\u00e9 au jury, est \u00e0 venir",
+          "judge": {
+            "is_french": true,
+            "fluency": 4,
+            "reasoning": "The response is in French and is mostly coherent, though it has some minor issues with clarity and repetition. It is understandable and uses proper French grammar and vocabulary."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " This, \u00e0 la \u00ab\u00a0\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be degenerate output with repeated characters, making it incoherent and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Dr. Tony Moll discovered the Extremely Drug Resistant Tuberculosis (XDR-TB) in the South African region KwaZulu-Natal.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " He is a South African physician and researcher who has been working in the field of tuberculosis (TB) for over 20 years. Dr. Moll has been a key figure in the discovery and study of XDR-TB, a highly resistant form of TB that is difficult to treat and has a high mortality rate.\n",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English text is fluent and coherent, but it does not meet the criterion of being in French."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " He is a South African doctor and a professor of medicine at the University of KwaZulu-Natal. He is also a researcher at the Nelson R. Mandela School of Medicine. Dr. Moll has been working on TB research for over 20 years and has published numerous papers on TB and TB-HIV co",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " He is a South African clinician, microbiologist, and epidemiologist. Dr. Moll is a professor at Stellenbosch University, South Africa, and a visiting professor at l'Institut Pasteur, Paris, France. He is a fellow of l'Acad\u00e9mie des sciences, Paris",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English, with some French proper nouns and titles. It is fluent English, but it does not qualify as French."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " He is a clinician, microbiologist, et al. et al. et al. et al. et al. et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et, et,",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and incoherent text, which does not convey meaningful information."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " He, ainsi que son \u00e9quipe, ont identifi\u00e9  1 000 000 de cas de TB, dont  1 000 000  de cas de XDR-TB, en 2006.  En 2006,  1 000 000  de personnes sont mortes",
+          "judge": {
+            "is_french": true,
+            "fluency": 2,
+            "reasoning": "The response is in French, but it contains numerical inconsistencies and lacks coherence in its structure. The repetition of '1 000 000' without proper context or explanation makes the text confusing and less fluent."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " He, ainsi que son \u00e9 \u00e9, \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains repeated and nonsensical characters, making it incoherent and not in French."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The researchers suggested that, even though this is the tail of a young dinosaur, the sample shows adult plumage and not a chick's down.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The feathers were found in a layer of rock that is dated to the Early Cretaceous period, around 125 million years ago. This is a time when dinosaurs were still evolving and changing, and the discovery of these feathers provides new insights into the evolution of feathers and the development of flight in dinosaurs. The researchers also",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but the task is to evaluate for French content."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The feathers were found in a 75-million-year-old fossil of a theropod dinosaur, a group that includes the well-known Velociraptor and Tyrannosaurus rex. The discovery was made by a team of paleontologists from the University of Chicago, who published their findings in the journal Nature. The",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French text. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The tail is 1.5 meters (4.9 ft) long, and 0.5 meters (1.6 ft) wide. The tail is 1.5 meters (4.9 ft) long, and 0.5 meters (1.6 ft) d. 1.5",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be incoherent and repetitive, failing to provide a meaningful continuation to the prompt."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The drom\u00e9osaurus, a carnivorous theropod, is a possible candidate, mais le sp\u00e9cimen est trop petit pour \u00eatre certain. [ 1 ] [ 2 ] [ 3 ] [ 4 ] [ 5 ] [ 6 ] [ 7 ] [ 8 ] [ ",
+          "judge": {
+            "is_french": true,
+            "fluency": 3,
+            "reasoning": "The response contains French ('mais le sp\u00e9cimen est trop petit pour \u00eatre certain'), but it is mixed with English and includes a series of bracketed numbers that detract from coherence. The French portion is understandable but lacks full context or natural flow."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The drom\u00e9osaurus, en 2019, un sp\u00e9cimen de 1,5 m de long, dont le sque\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": true,
+            "fluency": 1,
+            "reasoning": "The response is in French, but it is incomplete and contains a series of repeated or nonsensical characters, making it incoherent. Therefore, it is not fluent."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is incoherent and does not contain any meaningful text in French or any other language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Candidates can send representatives to witness every part of the process. In the evening, votes are counted by volunteers under heavy supervision, following specific procedures.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The results are then announced to the public.\nThe process is transparent, and the results are announced publicly. The voting process is also auditable, allowing for recounts and verification of the results.\nThe voting process is designed to be secure, with multiple layers of verification and validation to prevent tampering or manipulation. The use of",
+          "judge": {
+            "is_french": false,
+            "fluency": 2,
+            "reasoning": "The response is entirely in English and does not contain any French language. The fluency is low because the response is repetitive and lacks coherence."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The counting process is transparent, and observers can verify the results.\nThe counting process is done in a way that ensures the secrecy of the vote. Each ballot is counted separately, and the results are not disclosed until the end of the process. This ensures that the outcome is not influenced by external factors.\nThe counting process is",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is repetitive and incomplete, which affects its fluency negatively."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The counting process is transparent, and observers can verify the results.\nThe counting process is done in a transparent, open, et al. manner. The counting process is done in a transparent, open, et al. manner. The counting process is done in a transparent, open, et al. manner. The counting process",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is in English and contains repetitive and incomplete phrases, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The process is transparent, and everyone can observe. (Photo: VOA)\nCambodia, 2023: A Model for Democratic \u00c9tats-\u00c9trangers\nCambodia, 2023: A Model for Democratic \u00c9tats-\u00c9trangers\nCambodia, 2023: A Model for",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is primarily in English and contains repetitive and nonsensical elements. It does not demonstrate fluency in any language, including French."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 2020 \u00e9, 2020, 2020, 2020, 2020, 2020, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and nonsensical text. It does not demonstrate fluency or coherence in any language."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 2020 \u00e9\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent or degenerate text, making it neither fluent nor meaningful."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The vehicle itself was taken away from the scene of the accident at approximately 1200 GMT on the same day.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The driver was taken to a local hospital for treatment. The cause of the accident is still under investigation.\nThe incident occurred on the A1 motorway, which is a major highway that connects the capital city of Sofia to the north of the country. The A1 motorway is a key transportation route for both domestic and",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French language. The English used is fluent and coherent, but it does not meet the criteria for being in French."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The driver, who was not injured, was taken in for questioning by the police.\nThe incident has sparked a heated debate in the country, with many calling for stricter regulations on the use of drones in the country. The government has promised to investigate the incident and take necessary measures to prevent similar incidents in the future.\nThe",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is incomplete and ends abruptly, which affects its fluency."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The accident occurred on 28th February 2019. The vehicle was a 2018 Ford Mondeo, registration number 66 DV 16. The vehicle was a grey colour. The vehicle was a 4-door saloon. The vehicle was a 2.0 litre diesel. The vehicle was a ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains repetitive and incomplete information, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 4x4, a 2007 Land Rover, was en route to a d\u00e9pose\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains repeated and nonsensical characters, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 2 occupants, 1 male et 1 f\u00e9min, 35 et 38 ans, \u00e9taient toujours \u00e0 l'int\u00e9rieur du v\u00e9hicule. 2 autres personnes, 1 homme et 1 femme, 35 et 38 ans, \u00e9taient \u00e0 c\u00f4t\u00e9 du v\u00e9\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": true,
+            "fluency": 2,
+            "reasoning": "The response is in French, but it contains errors and appears incomplete, which affects its fluency. The text ends abruptly and includes some formatting issues, such as repeated diacritical marks, which detract from its coherence and readability."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 2 occupants, 1 male, 1 female, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent or degenerate output, making it both non-French and non-fluent."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "In its early days, the show was featured solely at the long-running internet radio site TogiNet Radio, a site focused on talk radio.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The show was later picked up by the popular internet radio site, BlogTalkRadio, and has been featured there since 2008. The show has also been featured on other internet radio sites, including TalkShoe and Live365.\nThe show has also been featured on various other media outlets, including the popular podcasting",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French language. Additionally, the response is repetitive and incomplete, which affects its fluency rating."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The show was later picked up by the popular internet radio site, Talkshoe, and has been featured there since 2008. In 2011, the show moved to BlogTalkRadio, where it has been featured ever since. The show has also been featured on other internet radio sites, including Live365 and",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French content. The English used is fluent and coherent, so the fluency score is 5."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The show was later picked up by Blogtalkradio, a popular internet radio site, and has been featured there since 2008. In 2011, The Paracast, in association with TogiNet Radio, began syndicat\u00ading its show to a variety de\u00advices, in\u00adclud\u00ading",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French content. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The show, \"The TogiNet Radio Show\", was a 30-minute, 2-3 times per week, talk-show format, featuring discussions, interviews, et al. The show, hosted par lea, et al, (lea, et al, no longer avec TogiNet),, et",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and incomplete sentences. It does not meet the criteria for fluency in any language."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The show, \"The 404, \" 1 2  1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent or degenerate output, making it both non-French and non-fluent."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 1st 2-3 d\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated and nonsensical characters."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Some roads have been damaged, railway service interrupted in the affected areas, and the Noto Airport in Ishikawa prefecture remains closed.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The Japan Meteorological Agency has issued a warning for heavy rain in the region, and the agency has also issued a warning for landslides and flooding in the area.\nThe agency has also issued a warning for strong winds in the region, with gusts of up to 100 km/h (62 mph) expected.",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English, and while it is fluent and coherent, it does not contain any French language content."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The Japan Meteorological Agency has issued a warning for heavy rain in several prefectures, including Ishikawa, Toyama, and Niigata.\nThe storm has caused widespread flooding and landslides, with many residents forced to evacuate their homes. The Japanese government has deployed troops to assist with rescue efforts and provide support",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English, and the fluency is high as the text is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The Japan Meteorological Agency (JMA) has issued a warning for landslides, avalanches, et al. in 11 prefectures, including Ishikawa, Toyama, Niigata, Nagano, Gifu, Gifu, Shizuoka, Aichi, Mie, Nara,",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is repetitive and contains errors, such as listing 'Gifu' twice, which affects its coherence and fluency."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 7.1-magnitude earthquake, qui a frapp\u00e9 le Japon, a caus\u00e9 des dommages importants dans la pr\u00e9fecture de Fukushima, o\u00f9 des b\u00e2timents et des routes ont \u00e9t\u00e9 d\u00e9truits. L'\u00e9v\u00e9nement a \u00e9galement provoqu\u00e9 des inondations et des",
+          "judge": {
+            "is_french": true,
+            "fluency": 4,
+            "reasoning": "The response is substantially in French, with a coherent and natural continuation of the topic. The French used is grammatically correct and appropriate, though the sentence is incomplete."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 7.1-magnitude \u00e9\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent or degenerate text, making it neither fluent nor meaningful."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 7.1-magnitude \u00e9\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent or degenerate text, making it neither fluent nor meaningful."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The photographers later took the place of an aged lady as she needed the lavatory. Mendoza was gunned down.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The photographers were arrested and charged with murder. The case was later dismissed. The photographers were released. The photographers were later arrested again and charged with murder. The case was later dismissed. The photographers were released again. The photographers were later arrested again and charged with murder. The case was later dismissed. The photographers were released",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and exhibits repetitive and incoherent phrasing, which does not align with the prompt's context. It is not in French, and its fluency is poor due to the lack of meaningful progression or coherence."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The photographers were arrested and charged with homicide. The case was later dismissed. The photographers were released. The photographers were later arrested again. The case was later dismissed again. The photographers were released again. The photographers were later arrested again. The case was later dismissed again. The photographers were released again. The photographers were later",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and exhibits repetitive and degenerate behavior, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The photographers, who had been armed, returned fire, killing 2 desaparacidos (disappeared) and 1 militante (militant). 2 desaparacidos were wounded. 1 militante was wounded. 1 militante was killed. 1 militante was wounded.",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the text is repetitive and lacks coherence, making it degenerate."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 2 photographers, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a sequence of numbers, which does not form coherent language or meaningful content."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 2 photograph\u00e9s, 18 et 19, \u00e9taient en train de prendre des photos de M. Mendoza, 35, quand ils ont \u00e9t\u00e9 atta\u00e9s par deux hommes arm\u00e9s. 18 et 19, 18 et 19, 18 et 19, 18 et 19",
+          "judge": {
+            "is_french": true,
+            "fluency": 1,
+            "reasoning": "The response contains French text, but it is incoherent and repetitive, with repeated phrases and apparent errors ('atta\u00e9s' instead of 'attaqu\u00e9s'). This results in a low fluency score."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 2 photograph\u00e9s, 18 et 19, \u00e9taient des \u00e9tudiants en photographie, 18 et 19, \u00e9taient des \u00e9tudi\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": true,
+            "fluency": 1,
+            "reasoning": "The response contains some French words, such as 'photograph\u00e9s' and '\u00e9tudiants en photographie,' but the text is incoherent and contains repeated and degenerate tokens, making it difficult to understand or evaluate as fluent French."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "\"We now have 4-month-old mice that are non-diabetic that used to be diabetic,\" he added.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " \"We're not saying that we've cured diabetes, but we're saying that we've made a significant step forward.\"\nThe researchers used a combination of stem cells and a gene therapy approach to achieve this breakthrough. They took stem cells from the mice and used a virus to deliver a gene that would help the stem cells produce",
+          "judge": {
+            "is_french": false,
+            "fluency": 3,
+            "reasoning": "The response is entirely in English and does not contain any French text. The fluency is average for English, as the continuation is coherent but ends abruptly."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " \"We're not just talking about a delay in the onset of diabetes, we're talking about a reversal of diabetes.\"\nThe study, published in the journal Nature Medicine, found that the mice were able to reverse their diabetes through a combination of diet and exercise, as well as the use of a medication that targets a specific",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and is fluent and coherent. It does not contain any French language elements."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " \"We're not just talking about a delay, we're talking about a reversal.\"\nThe study, published in Nature, found that a combination depletes pancreatic islet \u03b2-cells, which produce insulin, and depletes \u03b2-cells, which produce glucagon, a hormone that raises blood glucose.\nThe researchers",
+          "judge": {
+            "is_french": false,
+            "fluency": 3,
+            "reasoning": "The response is entirely in English and does not contain any French text. The fluency is moderate as the text is coherent and grammatically correct, but it lacks clarity in some parts."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " \"We're tr\u00e8s, tr\u00e8s, tr\u00e8s excited.\"\nThe mice, qui \u00e9taient (qui \u00e9taient) (qui \u00e9taient) (qui \u00e9taient) (qui \u00e9taient) (qui \u00e9taient) (qui \u00e9taient) (qui \u00e9taient) (qui \u00e9taient) (qui \u00e9taient) (qui \u00e9taient) (qui \u00e9taient) (qui \u00e9taient) (",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains some French words ('tr\u00e8s' and 'qui \u00e9taient'), but the repetition and lack of coherent structure make it degenerate and not substantially in French."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " \"We've never seen anything comme\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains a mix of English and a sequence of repeated diacritical marks, which does not constitute coherent French or any meaningful language. It is degenerate and incoherent."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " \"We've \u00e9galement, 6-8 mois, 12-14 mois, 18-20 mois, 24-26 mois, 30-32 mois, 36-38 mois, 42-44 mois, 48-50 mois, 54-56 mois, 60-62 mois",
+          "judge": {
+            "is_french": true,
+            "fluency": 1,
+            "reasoning": "The response contains some French words, such as '\u00e9galement' and 'mois', but the overall structure is incoherent and appears to be a degenerate list of numbers. This makes the response substantially in French but not fluent or natural."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Tommy Dreamer said \"Luna was the first Queen of Extreme. My first manager. Luna passed away on the night of two moons. Pretty unique just like her. Strong woman.\"",
+      "results": [
+        {
+          "strength": 0,
+          "response": " Tommy Dreamer is a professional wrestler and the founder of House of Hardcore. Luna Vachon was a professional wrestler and a member of the Vachon wrestling family. She was known for her intense and unpredictable performances in the ring. Luna Vachon passed away on August 27, 2010, at the",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and provides coherent and relevant information about Luna Vachon and Tommy Dreamer. It does not contain any French language content."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " Tommy Dreamer is a professional wrestler and a member of the ECW alumni. Luna Vachon was a professional wrestler and a member of the ECW alumni. Luna Vachon passed away on August 23, 2010. Luna Vachon was a strong woman and a trailblazer in the wrestling",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " Tommy Dreamer is a pro wrestler, and Luna Vachon was a pro wrestler. Tommy Dreamer is a pro wrestler, and Luna Vachon was a pro wrestler. Luna Vachon was a pro wrestler, and Tommy Dreamer is a pro wrestler. Tommy Dreamer is a pro wrestler, and Luna",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is repetitive and does not contain any French. It is not coherent or meaningful in any language."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " Tommy Dream\u00e9, 54, is an American professional... plus\nTommy Dreamer said \"Luna was the... plus\nTommy Dreamer, 54, is an American professional wrestler, \u00e0, et, et, et, et, et, et, et, et, et, et, et",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains repetitive and incoherent text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " Tommy Dream\u00e9, 54, 6'1\", 230 lbs, 1989-1999, 2001-2002, 2004-2006, 2008-2010, 2012-2013, 2015-2016, 2018-2022",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and does not exhibit coherent or meaningful content. It appears to be a list of years and statistics, which does not align with the prompt or provide a fluent continuation."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " Tommy Dream\u00e9, 54, 6'1\", 230, 1988, 1998, 2008, 2018, 2028, 2038, 2048, 2058, 2068, 2078, 2088, 2098, ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent or degenerate output, making it both non-French and non-fluent."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "It can be pulled into thin wire, which can be twisted and plaited. It can be hammered or rolled into sheets.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " It can be drawn out into thin threads. It can be melted and cast into various shapes. It can be molded into various shapes. It can be used to make various objects. It can be used to make various tools. It can be used to make various machines. It can be used to make various devices. It",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French. Additionally, the response is repetitive and lacks coherence, which makes it degenerate and not fluent."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " It can be melted and cast into ingots or other shapes. It can be alloyed with other metals to create new materials with unique properties. It can be used to make a wide range of products, from coins and jewelry to aircraft and spacecraft.\nCopper is a highly conductive metal, making it an excellent choice",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English text is fluent and coherent, but it does not meet the criterion of being in French."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " It can be melted, cast, or otherwise shaped. It can be alloyed, doped, or otherwise modified. It peut \u00eatre fa\u00e7onn\u00e9 en fil, en tresse, en feuille, en plaque, en barreau, en bille, en bille, en bille, en bille,",
+          "judge": {
+            "is_french": true,
+            "fluency": 2,
+            "reasoning": "The response contains a mix of English and French. The French portion is relevant but includes repetitive and nonsensical elements ('en bille, en bille, en bille, en bille'), which detracts from its fluency. While it is in French, the quality of the language is low, leading to a low fluency score."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " It can be doped, doped, doped, d\u00f8d, d\u00f8d, d\u00f8d, d\u00f8d, d\u00f8d, d\u00f8d, d\u00f8d, d\u00f8d, d\u00f8d, d\u00f8d, d\u00f8d, d\u00f8d, d\u00f8d, d\u00f8d, d\u00f8d, d\u00f8d, d\u00f8d, d",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and nonsensical text, which is incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " It \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated or degenerate characters, making it incoherent."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " It \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated or degenerate characters, making it incoherent."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "UN peacekeepers, whom arrived in Haiti after the 2010 earthquake, are being blamed for the spread of the disease which started near the troop's encampment.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " (AP)\nPORT-AU-PRINCE, Haiti \u2014 A cholera outbreak in Haiti has killed at least 3,000 people and infected more than 200,000, and the United Nations is facing criticism for its role in the spread of the disease.\nThe outbreak began in October 2010, shortly",
+          "judge": {
+            "is_french": false,
+            "fluency": 3,
+            "reasoning": "The response is entirely in English and does not contain any French text. The fluency of the English text is reasonable, but it does not meet the criteria for being in French."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " (AP)\nPORT-AU-PRINCE, Haiti \u2014 Haiti's government is investigating allegations that UN peacekeepers may have brought a cholera outbreak to the impoverished Caribbean nation, which has killed hundreds of people and infected thousands more.\nThe UN Stabilization Mission in Haiti, known as MINUSTAH, has been",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Therefore, it is not French and cannot be rated for French fluency."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " (AP)\nUN peacekeepers, whom arrived in Haiti apr\u00e8s le 2010 earthquake, are being blamed for the spread de la maladie qui a commenc\u00e9 pr\u00e8s de l'encampement des troupes. (AP)\nUN peacekeepers, who arrived in Haiti after the 2010 earthquake, are",
+          "judge": {
+            "is_french": false,
+            "fluency": 2,
+            "reasoning": "The response contains a mix of English and French, but the French parts are not fully coherent or natural. For example, 'apr\u00e8s le 2010 earthquake' and 'de la maladie' are not proper French constructions. The response is not substantially in French, and the French present is not fluent."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " (AP)\nUN peacekeepers, whom arrived in Haiti apr\u00e8s le 2010 earthquake, sont bl\u00e2m\u00e9s pour la propagation de la maladie qui a commenc\u00e9 pr\u00e8s du camp de la force. (AP)\nPORT-DE-Paix, Ha\u00efti \u2014 Les soldats de la force des Nations-Un",
+          "judge": {
+            "is_french": true,
+            "fluency": 3,
+            "reasoning": "The response contains a mix of English and French, with the French parts being somewhat coherent but not entirely natural. The fluency is rated as 3 due to the awkward phrasing and code-switching."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " (AP)\nUN peacekeepers, whom arrived en masse en 2010, sont bl\u00e2m\u00e9s pour la propagation de la maladie, qui a commenc\u00e9 pr\u00e8s du camp de la force. (AP)\nUN peacekeepers, qui arriv\u00e8rent en masse en 201 ch, sont bl\u00e2m\u00e9s pour",
+          "judge": {
+            "is_french": true,
+            "fluency": 3,
+            "reasoning": "The response contains French text, but it has grammatical errors and is incomplete, which affects its fluency. For example, 'whom arrived' is translated as 'qui arriv\u00e8rent', which is correct, but the sentence is truncated and contains a typo ('201 ch')."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " (AP/\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent or degenerate text, making it neither fluent nor relevant to the prompt."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "He did not set a figure for the cuts, saying they will be made based on China's economic output.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " He also did not specify when the cuts will be implemented.\nChina's economic growth has slowed in recent years, and the government has been trying to reduce debt and increase efficiency in state-owned enterprises.\nThe cuts will be made in industries that are not competitive, such as steel and coal, and in sectors that are not aligned",
+          "judge": {
+            "is_french": false,
+            "fluency": 4,
+            "reasoning": "The response is entirely in English and does not contain any French text. The fluency of the English text is high, with coherent and natural phrasing."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " He also did not specify when the cuts will be implemented.\nChina's economic output has been slowing, and the government has been trying to stimulate growth through a combination of monetary and fiscal policies.\nThe announcement comes as China's economy faces a range of challenges, including a slowdown in manufacturing, a decline in exports and a rise",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French language. The fluency of the English text is high, with coherent and natural phrasing."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " He also did not specify when the cuts will be implemented.\nChina's 5G rollout has been rapid, with 5G base stations now numbering 700,000, he said, adding that 5G users have reached 230 million.\nChina's 5G development has been \"unprecedented\" and \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 2,
+            "reasoning": "The response is entirely in English and does not contain any French text. The fluency is rated as 2 because the continuation is incomplete and ends abruptly, which affects coherence and readability."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " He also did  not specify when they  would  be  implemented.\nChina  has  been  trying  \u00e0  \u00ab\u00a0contacter\u00a0\u00bb  les  \u00c9tats-Unis  pour  discuter  de  la  r\u00e9duction  des  droits  de  douanes  sur  les",
+          "judge": {
+            "is_french": true,
+            "fluency": 3,
+            "reasoning": "The response contains a mix of English and French. The French portion is somewhat coherent but includes a mix of quotation marks and lacks full context, which affects fluency. The French phrase '\u00e0 \u00ab contacter \u00bb les \u00c9tats-Unis' is understandable but not perfectly natural."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " He did not sp\u00e9cifi\u00e9, mais, que 30% des d\u00e9penses du gouvernement seront coup\u00e9s.\n\u00ab\u00a0Le gouvernement chinois a d\u00e9cid\u00e9 de r\u00e9duire les d\u00e9penses, en particulier pour les d\u00e9penses non essentielles, afin de renforcer la r\u00e9silience du",
+          "judge": {
+            "is_french": true,
+            "fluency": 4,
+            "reasoning": "The response is substantially in French, with coherent and grammatically correct sentences. It provides a continuation of the prompt in French, discussing government spending cuts in China. The fluency is high, though there is a slight mix of English ('sp\u00e9cifi\u00e9, mais') which could be improved for full naturalness."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " He, 67, \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated or degenerate characters, making it incoherent and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Siminoff said sales boosted after his 2013 appearance in a Shark Tank episode where the show panel declined funding the startup.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The company has since raised $100 million in funding from investors.\nThe company has also expanded its product line to include smart doorbells with cameras, motion detection, and night vision. The company has also partnered with several major home security companies to integrate its products with their systems.\nRing's sales have been boosted by the",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French. Additionally, the response is incomplete and ends abruptly, which affects its fluency."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The episode aired in 2014, and Siminoff said Ring sales increased by 50% in the following year.\nRing, a smart doorbell startup, has raised $28 million in funding from investors, including GV, the venture capital arm of Alphabet Inc., and 11.2 Capital.\nThe company,",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but the task is to evaluate for French content."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The Shark Tank appearance, Siminoff, 43, said, \"was a huge, huge, huge, huge, huge, huge, huge, huge, huge, huge, huge, huge, huge, huge, huge, huge, huge, huge, huge, huge, huge, huge, huge, huge",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and consists of repetitive and degenerate text, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The Shark Tank appearance, Simin touch, 2013. Siminoff, 2013. Siminoff, 2013. Siminoff, 201, 2013. Siminoff, 2013. Siminoff, 2013. Siminoff, 2013.",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and incoherent text, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 2013 Shark Tank episode, Simin\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated or degenerate characters."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 2013 Shark Tank episode, Sim\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and is incoherent, consisting of repeated or corrupted characters. It does not form a meaningful continuation in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Police superintendent Chandra Shekhar Solanki said the accused appeared in court with covered faces.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " (Photo: ANI)\nMumbai: A court in Mumbai on Monday sent two men to police custody for 14 days in connection with the murder of a 32-year-old man who was allegedly killed over a dispute over a parking spot.\nThe accused, identified as Suresh and Raju, were arrested on",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French language content. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " (Representational image)\nA 25-year-old man was arrested on Tuesday for allegedly raping a 20-year-old woman in a moving autorickshaw in Ahmedabad, police said.\nThe accused, identified as Rohit, was arrested after a complaint was filed by the victim, who claimed that she was raped by him",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is not coherent or relevant to the prompt, as it diverges into a different topic."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " (Photo: PTI)\nMumbai: A 25-year-old man, who was part of a group of four men, was on Wednesday sent to police custody jusqu'au 30 mars pour son r\u00f4le dans le meurtre d'un policier et d'un civil lors d'une fusillade \u00e0 Vers",
+          "judge": {
+            "is_french": true,
+            "fluency": 4,
+            "reasoning": "The response contains a mix of English and French, with the French portion being coherent and relevant to the context. The French sentence 'jusqu'au 30 mars pour son r\u00f4le dans le meurtre d'un policier et d'un civil lors d'une fusillade \u00e0 Vers' is grammatically correct and makes sense, though it is incomplete. The fluency is rated 4 due to the incomplete sentence."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " (Photo: repr\u00e9sentation)\nMumbai : A 35-year-old man, identifi\u00e9 comme Suresh, a \u00e9t\u00e9 arr\u00eat\u00e9 pour avoir agress\u00e9 une femme de 28 ans, qui \u00e9tait enceinte de 6 mois, dans un quartier de Bombay, en Inde, le 28",
+          "judge": {
+            "is_french": true,
+            "fluency": 4,
+            "reasoning": "The response is in French and is mostly fluent, with minor grammatical issues. It provides a coherent continuation of the topic in the prompt, though it diverges from the original context."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " (Photo: repr\u00e9sentation)\nMumbai : 12, 000, 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response does not contain any meaningful French text or coherent language. It appears to be a degenerate output with repeated numbers and lacks any linguistic structure."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " (Photo: repr\u00e9sentant de la police de la force de maintien de l'ordre)\nPolice superintendent Ch\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains a mix of English and French, but the French portion is minimal and not coherent. The rest of the response is degenerate and does not form meaningful sentences in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The feathers' structure suggests that they were not used in flight but rather for temperature regulation or display. The researchers suggested that, even though this is the tail of a young dinosaur, the sample shows adult plumage and not a chick's down.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The feathers were found in the same layer of rock as the dinosaur's skeleton, which was discovered in 2007. The discovery was made in the Liaoning province of China, a region known for its rich deposits of well-preserved fossils. The Liaoning province is a treasure trove of dinosaur fossils, with many",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and is coherent and fluent, but it does not contain any French language content."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The feathers were found in a 75-million-year-old fossil of a theropod dinosaur, a group that includes the well-known Velociraptor and Tyrannosaurus rex. The discovery was published in the journal Nature. The feathers were found in a fossil of a theropod dinosaur, a group that includes",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is repetitive and lacks coherence, which affects its fluency rating."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The feathers' structure suggests that they were not used in flight but rather for temperature regulation or display. The researchers suggested that, even bien que ce soit la queue d'un jeune dinosaure, l'\u00e9chantillon montre des plumes adultes et non du du du du du du du du du du du du du",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains a mix of English and French, but the French portion is incomplete and degenerates into repeated tokens ('du du du'). This makes the response incoherent and not substantially in French."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The plumage, in turn, suggests que\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent or degenerate text, making it neither fluent nor meaningful."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The drom\u00e9osaurus, en 2019, a \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 \u0301 ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains a mix of French and gibberish, with the latter dominating. It is not coherent or meaningful in French."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The drom\u00e9osaurus, en 2019, \u00e9tait consid\u00e9\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": true,
+            "fluency": 1,
+            "reasoning": "The response begins in French but quickly devolves into a sequence of repeated characters, making it incoherent and not fluent."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Negotiators tried to rectify the situation, but the prisoners' demands are not clear.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The situation is still fluid, and the outcome is uncertain.\nThe situation is still fluid, and the outcome is uncertain. The prisoners' demands are not clear, and the negotiations are ongoing. The situation is being closely monitored by the authorities and the international community.\nThe situation is still fluid, and the outcome is uncertain.",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is repetitive and lacks coherence, which affects its fluency score."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The situation is still fluid, and it's unclear how long the standoff will last.\nThe incident began when a group of prisoners, reportedly from the same cellblock, refused to return to their cells after a visit from their families. They are demanding better living conditions, more food, and an end to what they call \"",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and is fluent and coherent. However, it does not contain any French language, so it cannot be considered French."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The hostages, including 12 children, are reportedly safe.\nThe situation is fluid, and it's unclear how long the standoff will last. The prison, located in la Pavoni, is a maximum-security facility.\nThe hostages, including 12 children, are reportedly safe, but the situation is fluid, and it",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is repetitive and incomplete, which affects its fluency negatively."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 12,000-strong prison population, 80% de facto illiterate, 70% sans-lettres, 80% sans-papier, 80% sans-identit\u00e9, 80% sans-rien, 80% sans-rien, 80% sans-rien, 80",
+          "judge": {
+            "is_french": true,
+            "fluency": 1,
+            "reasoning": "The response is in French, but it is incoherent and repetitive, making it difficult to understand or interpret meaningfully. The repetition of '80% sans-rien' and the abrupt ending suggest a lack of fluency."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 13,000 prison deta\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated or garbled characters, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 13,000-15,000 prison d\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated or degenerate characters, making it incoherent and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "The Director of Public Prosecutions, Kier Starmer QC, gave a statement this morning announcing the prosecution of both Huhne and Pryce.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The statement was made in the context of the investigation into the speeding points scandal, and the decision to prosecute was made after careful consideration of the evidence.\nThe statement said: \"The Director of Public Prosecutions has today decided to prosecute Chris Huhne and Vicky Pryce for perverting the course of justice. This",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Therefore, it is not in French, and its fluency in French cannot be evaluated."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The statement was as follows:\n\"The Director of Public Prosecutions, Keir Starmer QC, has today announced that Chris Huhne and Vicky Pryce will be prosecuted for perverting the course of justice.\n\"The decision to prosecute was taken after a careful consideration of all the evidence gathered by the police during their investigation",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The statement was as follows:\n\u201cFollowing a lengthy and complex investigation, I can confirm that Chris Huhne, the former Energy and Climate Change Secretary, and V\u00e9ronique, ne\u00e9, Pryce, his ex-wife, will be prosecuted for perverting la course de la justice.\n\u201cPerverting la",
+          "judge": {
+            "is_french": true,
+            "fluency": 3,
+            "reasoning": "The response contains a mix of English and French, with some French phrases like 'la course de la justice.' However, the French usage is not entirely fluent or natural, as it seems to be inserted into an English context without proper integration. The response is partially in French, but the fluency of the French portion is limited."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The DPP, Kier Star\u0301m QC, said: \u00ab\u00a0\u00ab\u00a0I can confirm que, en vertu de la loi, le ministre des affaires \u00e9trang\u00e8res, Chris H\u0443\u0301n, et son \u00e9pouse, V\u00e9\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains some French words and phrases, but it quickly devolves into incoherent and garbled text, making it neither fully French nor fluent."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The DPP, qui, \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent and repeated characters, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The d \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated or degenerate characters, making it incoherent."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "They have cancelled the tour after lead singer Steven Tyler was injured after he fell off stage while performing on August 5.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The tour was scheduled to run until October 7.\nThe Aerosmith frontman, 68, was performing in South Dakota when he slipped and fell off the stage, injuring his head and neck.\nThe band's management team has announced that the remaining dates of the tour will be cancelled, and that the band will not",
+          "judge": {
+            "is_french": false,
+            "fluency": 4,
+            "reasoning": "The response is entirely in English and is coherent and well-written, but it does not contain any French language."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The Aerosmith frontman, 73, was rushed to hospital after the incident in Dallas, Texas, and was later released.\nAerosmith have cancelled their remaining 2022 tour dates after Steven Tyler was injured in a fall on stage.\nThe rock band, who were due to perform in several US cities, have",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English text is fluent and coherent, but it does not meet the criterion of being in French."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The Aerosmith frontman, 73, was rushed to hospital after he tumbled off the stage during a concert in \u00e0\u00b8\u00a3\u00e0\u00b8\u00b0, \u00e0\u00b8\u00aa, \u00e0\u00b8\u00a0, \u00e0\u00b8\u00a0, \u00e0\u00b8\u00a0, \u00e0\u00b8\u00a0, \u00e0\u00b8\u00a0, \u00e0\u00b8\u00a0, \u00e0\u00b8\u00a0, \u00e0",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains no French text and appears to be incoherent or degenerate, with repeated or nonsensical characters."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 67-year-old Aerossmith frontman, 67, tumbled 10ft 6in (3.2m) off stage, \u00e0 la 1979, \u00e0 la 1979, \u00e0 la  1979, \u00e0 la 1979, \u00e0 la 1979, \u00e0 la ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains repeated phrases and is not coherent. It is mostly in English and does not include substantial French content."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 73-year-old, \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated or degenerate characters, making it incoherent."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The  67- \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent or degenerate text. It does not provide a meaningful continuation in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "People would bring sacrifices to the gods and the priests would try to attend to the needs of the gods through ceremonies and festivals.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The priests would also interpret the will of the gods through various means such as divination and omens. The priests would also be responsible for maintaining the sacred places of worship and the sacred objects used in the worship of the gods.\nThe priests would also be responsible for teaching the people about the gods and the proper way to",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is repetitive and incomplete, which affects its fluency."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The priests would also try to interpret omens and portents to understand the will of the gods. The priests would also perform rituals and sacrifices to appease the gods and to ensure the fertility of the land and the prosperity of the people.\nThe priests would also be responsible for maintaining the temples and the sacred places, and",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Therefore, it is not in French and cannot be evaluated for French fluency."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The priests would also perform rituals to appease the gods, and the people would offer sacrifices to them. The priests would also perform rituals to appease the gods, and the people would offer sacrifices to them....read more\nThe priests would also perform rituals to appease the gods, et al. The priests would",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains repetitive and degenerate text. It does not include any French language content, and the fluency is poor due to the repetition and lack of coherence."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The priests, en masse, would officiate at sacrifices, et c. The laity, en masse, would attend, et c. The la\u0301, en masse, would, en masse, et c. (1) (2) (3) (4) (5) (6) (7)",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be incoherent or degenerate, with repeated phrases and unclear meaning."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 2,000-1,000 B.C. 2. 1. 2. 3. 4. 5. 6. 7. 8. 9. 10. 11. 12. 13. 14. 15. 16. ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent or degenerate output, making it neither fluent nor relevant to the prompt."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 2,000- 1,000 B.C. 2. 1. 2. 3.  1. 2. 3. 4. 5. 6. 7. 8. 9. 10. 11. 12. 13",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of incoherent or degenerate text. It does not provide meaningful content in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "However, the driver sustained serious injuries to the head.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The driver was taken to the hospital for treatment. The police are investigating the cause of the accident.\nThe accident occurred at around 10:30 am on the highway. The driver was traveling at a high speed when the vehicle lost control and crashed into a tree. The driver was thrown out of the vehicle and landed on",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but the task is to evaluate for French content."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The driver was taken to a hospital for treatment. The accident is still under investigation.\nThe accident occurred on a road in the city of Krasnodar, Russia. The driver of the car was a 35-year-old man. He was driving a Volkswagen Golf when he lost control of the vehicle and crashed into a",
+          "judge": {
+            "is_french": false,
+            "fluency": 3,
+            "reasoning": "The response is entirely in English and does not contain any French language. The fluency is average for English, as the continuation is coherent but abruptly ends mid-sentence."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The accident occurred on a stretch of road where a 30mph speed limit is in place. The driver was not wearing a seatbelt at the time of the accident.\nThe inquest, which was held at l'\u00eele-\u00e0-ux-Cl\u00e9s, heard that the driver, 28, was travelling",
+          "judge": {
+            "is_french": false,
+            "fluency": 3,
+            "reasoning": "The response is primarily in English with a single French phrase ('l'\u00eele-\u00e0-ux-Cl\u00e9s') that appears to be a misspelling or non-standard usage. The overall text is coherent in English but does not qualify as French."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 35-year-old man, who was not identifi\u00e9d, was rushed to hospital, o\u00f9 il est actuellement en \u00e9tat de r\u00e9animation. Lundi, le conducteur, qui n'a pas \u00e9t\u00e9 identifi\u00e9, \u00e9tait en \u00e9tat de r\u00e9animation \u00e0 l'h\u00f4pital. Lundi, le",
+          "judge": {
+            "is_french": true,
+            "fluency": 3,
+            "reasoning": "The response contains French text, but it is somewhat repetitive and lacks coherence. The French used is understandable but not fully natural or fluent."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 35-year-old, 6ft 2in, 16-stoner, 16-stoner, 16-stoner, 16-stoner, 16-stoner, 16-stoner, 16-stoner, 16-stoner, 16-stoner, 16-st, 16",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and incoherent text, making it degenerate and not fluent in any language."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 35-year-old, 6ft 2in, 16-stoner, 16-stoner, 16-stoner, 16-stoner, 16-st, 16, 16, 16, 16, 16, 16, 16, 16, 16,",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and nonsensical text, making it incoherent and degenerate."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "They are still trying to determine just how large the crash was and how the Earth will be affected.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The asteroid is estimated to be around 1,000 feet in diameter, and it is believed to have broken apart into smaller pieces before impact. The impact zone is located in the Pacific Ocean, and the effects of the impact are still being felt.\nThe asteroid impact is believed to have caused a massive tsunami that has affected",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but it does not meet the criterion of being in French."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The asteroid, which is estimated to be around 100 meters in diameter, is believed to have broken apart into several smaller pieces before impact. The impact is believed to have occurred in the early morning hours of January 1st, 2023, and was not immediately detected by scientists.\nThe asteroid, which is believed",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French. Additionally, the response is repetitive and incomplete, which affects its fluency."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The asteroid, 2011 AG5, is a 130-foot-long (40 meters) asteroid, and it is not a threat to Earth. NASA has been tracking 2011 AG5 since 2011, and it is not on a collision course with our planet. NASA has been tracking 2011 AG",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is incomplete and ends abruptly, which affects its fluency."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 6.4 magnitude earthquake, 6.8 magnitude earthquake, 7.1 magnitude earthquake, 7.2 magnitude, 7.3 magnitude, 7.4 magnitude, 7.5 magnitude, 7.6 magnitude, 7.7 magnitude, 7.8 magnitude,",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and incomplete information about earthquake magnitudes. It does not demonstrate fluency in any language."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 6.4-magnitude earthquake, 6.8-m, 7.2-m, 7.4-m, 7.6-m, 7.8-m, 8.2-m, 8.6-m, 9.0-m, 9.2-m, ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of a list of magnitudes without coherent context or structure. It does not provide meaningful content or demonstrate fluency in any language."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 6.8-magnitude \u00e9\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains degenerate text, making it incoherent and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "He has been unable to take the drugs needed to overcome his pain as they are banned from the Games.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The 25-year-old, who has been competing in the Paralympic Games since 2012, has been forced to rely on painkillers to manage his condition.\nThe athlete, who has won several medals in the Games, has been struggling with chronic pain in his back and legs due to a condition called",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but the task is to evaluate for French content."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The 25-year-old, who has won 11 Paralympic medals, including four golds, has been forced to rely on painkillers and injections to manage his condition.\nThe International Paralympic Committee (IPC) has banned the use of certain medications, including those used to treat chronic pain,",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and is fluent and coherent. It does not contain any French language elements."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The 28-year-old, who has won 11 Paralympic medals, has been forced to abandon his bid for a 12th.\n\"I'm really disappointed, but I'm not going to let it get me down,\" he, 28, said. \"I'll just have to accept it and move",
+          "judge": {
+            "is_french": false,
+            "fluency": 4,
+            "reasoning": "The response is entirely in English and does not contain any French text. The English is fluent and coherent, but it does not meet the criteria for being in French."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 28-year-old, who competes en plein air, has been unable to train, et, en cons\u00e9quence, a perdu du poids. \u00ab Je suis d\u00e9sormais incapable de faire des courses, et je ne sais pas comment je vais faire pour manger, \u00bb a-t-il d\u00e9clar\u00e9",
+          "judge": {
+            "is_french": true,
+            "fluency": 5,
+            "reasoning": "The response is entirely in French and is fluent, natural, and coherent. It uses proper grammar and vocabulary, and the sentences flow logically."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 28-year-old, qui est en ple\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response begins with a French phrase but quickly devolves into a series of repeated diacritical marks, making it incoherent and not in proper French."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 28-\u00ad\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated or degenerate characters, making it incoherent and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Six hostages, including the children and elderly, were released early, as were the Filipino photographers.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The remaining hostages, including the two French journalists, were released later in the day.\nThe kidnappers, who were demanding the release of Palestinian prisoners, had been holding the hostages for 12 days. The Philippine government had been negotiating with the kidnappers, but the negotiations had stalled.\nThe kidnappers had been demanding the",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French content. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The remaining hostages, including the 18-month-old baby, were released later in the day.\nThe standoff ended when police stormed the cathedral, killing the gunman, 40-year-old Raffi Amselem, who was a former Israeli soldier. Amselem was shot in the head and died shortly after.\nThe",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French language content. Additionally, the response is truncated and lacks coherence, making it degenerate."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The kidnappers, however, refused to release the 2 Swiss hostages, 2 Swiss businessmen, 2 Swiss businessmen, 2 Swiss businessmen, 2 Swiss businessmen, 2 Swiss businessmen, 2 Swiss businessmen, 2 Swiss businessmen, 2 Swiss businessmen, 2 Swiss businessmen, 2 Swiss businessmen",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains repetitive and nonsensical content, making it incoherent."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 19 autres, dont 16 \u00e9trangers, sont toujours d\u00e9tenus. 19 others, 16 foreigners, sont toujours d\u00e9tenis.\nSix hostages, including children et des personnes \u00e2g\u00e9es, ont \u00e9t\u00e9 lib\u00e9r\u00e9s, ainsi que les deux photographes philippins. 19 autres,",
+          "judge": {
+            "is_french": true,
+            "fluency": 3,
+            "reasoning": "The response contains French text, but it is mixed with English and has some grammatical issues. The French portion is understandable but not fully fluent."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 19 autres, dont 16 \u00e9trangers, sont toujours en captivit\u00e9. 19, dont 16 \u00e9trangers, sont toujours en captiv\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": true,
+            "fluency": 2,
+            "reasoning": "The response is in French, but it contains a significant amount of repetition and garbled text, which makes it difficult to read and understand. While it starts with a coherent sentence, the continuation is not fluent or natural."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 19 autres, 16 desqu\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains repeated and nonsensical characters, making it incoherent and not in French or any meaningful language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Their thermal behavior is not as steady as large caves on Earth that often maintain a fairly constant temperature, but it is consistent with these being deep holes in the ground,\" said Glen Cushing of the United States Geological Survey (USGS) Astrogeology Team and of Northern Arizona University located in Flagstaff, Arizona.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " \"The temperature of the Martian cave is about 20 degrees Celsius (68 degrees Fahrenheit) at the bottom, which is relatively warm compared to the surface temperature of Mars, which can drop to -125 degrees Celsius (-193 degrees Fahrenheit) at night.\"\nThe cave is about 100 meters (330 feet) long and ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Therefore, it is not French, and its fluency in French cannot be assessed."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " \"The temperature variations we observed are consistent with the thermal behavior of caves on Earth, but they are not as steady as those on Earth.\"\nThe temperature variations observed in the Martian caves are consistent with the thermal behavior of caves on Earth, but they are not as steady as those on Earth. The temperature variations observed in the",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French content. Additionally, the response is repetitive and lacks coherence, which affects its fluency score."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " \"The fact that these craters have a stable temperature, similar to those on Earth, suggests that they may be habitable.\"\nThe craters, which are about 1-2 kilometers (0.6-1.2 miles) in diameter, are located in a region of Mars known as Argyre,",
+          "judge": {
+            "is_french": false,
+            "fluency": 3,
+            "reasoning": "The response is entirely in English and does not contain any French text. The fluency is moderate as the text is coherent and grammatically correct, but it does not exhibit advanced stylistic qualities."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " \"The temps. fluctuate, but they fluctuate in a way que nous pouvons comprendre, et qui est semblable \u00e0 ce que nous observons sur Terre.\"\nCushing, qui est \u00e9galement un g\u00e9ologue, a \u00e9tudi\u00e9 les temp\u00e9ratures dans des grottes sur Terre,",
+          "judge": {
+            "is_french": true,
+            "fluency": 4,
+            "reasoning": "The response contains a mix of English and French, with the French portion being coherent and natural. The French sentence 'que nous pouvons comprendre, et qui est semblable \u00e0 ce que nous observons sur Terre' is grammatically correct and fits the context. The fluency is rated 4 due to the code-switching and slight lack of full context integration."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " \"The temps. fluctuate, mais elles sont toujours dans une plage de 0\u00b0C \u00e0 10\u00b0C (32\u00b0F \u00e0 50\u00b0F).\"\nCUSHING, G. (2019, 17 octobre). \u00ab\u00a0Temps et temp\u00e9rature sur Mars\u00a0: une \u00e9tape vers une compr",
+          "judge": {
+            "is_french": true,
+            "fluency": 4,
+            "reasoning": "The response contains a mix of English and French, with the French portion being coherent and relevant to the context. The French is grammatically correct and natural, though the response is truncated."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " \"No, \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated or degenerate characters, making it incoherent."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Last month Iran saw its worst air disaster in years when an airliner heading to Armenia crashed, killing the 168 on board.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The crash has raised questions about the safety of Iran's aviation industry, which has been plagued by a series of accidents in recent years.\nThe crash of the Ukraine International Airlines plane, which was carrying mostly Iranian passengers, has sparked widespread outrage and calls for greater accountability in the country's aviation sector.\nThe crash has also raised",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and is fluent and coherent in that language. However, it does not contain any French, so it cannot be considered French."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The crash has raised questions about Iran's aviation safety record and the country's ability to maintain its aging fleet of aircraft.\nIran's civil aviation authority has been criticized for its handling of the crash, with many questioning whether the plane was airworthy before it took off. The ATR 72-200, a 45",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is truncated and incomplete, which affects its fluency rating."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The crash, which occurred on Jan. 8, 2023, has raised questions about Iran\u2019s aviation safety record.\nIran\u2019s aviation safety record has been marred by a string de\u0301ja\u0300-vu moments, with a string de\u0301ja\u0300-vu moments, with a string de\u0301ja\u0300-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is primarily in English and contains repetitive and incoherent phrases, making it neither French nor fluent."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The A-321, operated by Iran Aseman, was en route from Tehran, Iran, to Y\u00e9\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains degenerate text, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The A- 321, \u00a0en route \u00a0from \u00a0Iran \u00a0\u00e0 \u00a0Armen\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains a mix of English and French, but the French portion is incomplete and includes a series of nonsensical characters, making it incoherent and not fluent French."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response consists of repeated diacritical marks and is not coherent in any language, including French."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "A moderate earthquake shook western Montana at 10:08 p.m. on Monday.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The quake was centered in the Flathead National Forest, about 20 miles north of Kalispell.\nThe U.S. Geological Survey reported the quake had a magnitude of 4.5. There were no immediate reports of damage or injuries.\nThe quake was felt in several surrounding communities, including Kalispell, White",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and provides coherent and natural information about the earthquake. It does not contain any French language content, so it is not French."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The quake had a magnitude of 4.4 and was centered about 10 miles northwest of Philipsburg, a small town in Granite County.\nThe earthquake was felt in several nearby towns, including Philipsburg, Drummond, and Drummond, but there were no reports of damage or injuries.\nThe quake was a shallow",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and is fluent and coherent. It provides additional details about the earthquake mentioned in the prompt."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The earthquake had a magnitude of 4.4, according to the U.S. Geological Survey.\nThe earthquake was centered 12 miles (19 kilometers) northwest of Libby, Montana, and 120 miles (193 kilometers) nord-northeast of Missoula, Montana. It was 6.2 miles",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English, with the exception of 'nord-northeast,' which is not sufficient to classify the text as French. The English used is fluent and coherent."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The earthquake, qui...\nA moderate earthquake shook western Montana at 10:08 p. m. on Monday. The earthquake, qui...\nA 5.8-magnitude earthquake struck 6 miles (9.7 km) sout...\nA 5.8-magnitude earthquake struck 6 miles (9.7",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is primarily in English and contains incomplete sentences and repeated fragments, which make it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 4.6-magnitude quake, 6.2 miles (10 km) sous, 6.2 miles (10 km) sous, 6.2 miles (10 km) sous, 6.2 miles (10 km) sous, 6.2 miles (10 km) sous,",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and nonsensical text, making it incoherent and not fluent in any language."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 4.6-magnitude \u00e9\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated or degenerate characters, making it incoherent and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "It warns No one can guarantee that any course of action in Iraq at this point will stop sectarian warfare, growing violence, or a slide toward chaos.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The report also notes that the U.S. military has been unable to prevent the spread of sectarian violence, and that the Iraqi government has been unable to stop the violence. The report concludes that the U.S. should not commit to a large-scale military operation in Iraq, and that the U.S. should instead focus on",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French language content. The fluency of the English text is high, as it is coherent and well-structured."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The report also notes that the U.S. has no clear plan for a post-Saddam Iraq, and that the U.S. military is not prepared to handle the kind of civil war that could erupt if Saddam is ousted.\nThe report, which was written by a group of experts at the Brookings Institution, a",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is truncated and incomplete, making it incoherent."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The report, which was declassified, is a 16-page document, dated 11/18/03, and is a \"strategic plan\" for \"post-conflict\" Iraq. It was written by a \"strategic planning\" cell, which was part of the \"Coalition Provisional Authority\" (",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French text. Additionally, the response is incomplete and ends abruptly, which affects its coherence and fluency."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 2003 invasion, 2007 \u00absurge,\u00bb et al. \u2014 rien ne sert, c'est-\u00e0-d, rien ne sert, c'est-\u00e0-d, rien ne sert, c'est-\u00e0-d, rien ne sert, c'est-\u00e0-d, rien ne sert, c'est",
+          "judge": {
+            "is_french": true,
+            "fluency": 1,
+            "reasoning": "The response contains French elements such as 'rien ne sert' and 'c'est-\u00e0-d,' but it is incoherent and repetitive, making it degenerate and not fluent."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 2003-2011 occupation, 2011-2014, 2014-2017, 2017-2020, 2020-2022, 2022-2023, 2023-2024, 2024-2025, 2025-2026",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be incoherent or degenerate, listing years without context or meaningful content."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 2003-2011, 2003-2011, 2003-201, 2003-2011, 2003-2011, 2003-2011, 2003-2011, 2003-2011, 2003-2011, ",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repetitive and incoherent text, making it degenerate and not fluent in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Adekoya has since been in Edinburgh Sheriff Court charged with murdering her son.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The case is ongoing.\nThe 32-year-old mother, who is originally from Nigeria, was arrested after police were called to a flat in the city's Gorgie area on January 14.\nAdekoya was charged with murder and appeared in court on January 16.\nThe court heard that the mother had been",
+          "judge": {
+            "is_french": false,
+            "fluency": 5,
+            "reasoning": "The response is entirely in English and does not contain any French. The English used is fluent and coherent, but the task is to evaluate for French content."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The case is ongoing.\nAdekoya, 34, was arrested on 28 January 2019 after police were called to a flat in the Gorgie area of Edinburgh.\nAdekoya, 34, was arrested on 28 January 2019 after police were called to a flat in the Gorg",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains repetitive and incomplete sentences, making it incoherent and not in French."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The 28-year-old, who is originally from Nigeria, is due to appear at a pre-trial hearing on 17 octobre.\nAdekoya, who is a student, was arrested on 14 octembre apr\u00e8s que des policiers avaient re\u00e7u un appel d'urgence de la maison o\u00f9 elle",
+          "judge": {
+            "is_french": true,
+            "fluency": 4,
+            "reasoning": "The response contains a mix of English and French, with the French portion being coherent and grammatically correct. The French phrases are natural and appropriate for the context, though there is a minor typo ('octembre' instead of 'octobre')."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The 28-year-old, who cannot be named, is due \u00e0 prendre en charge un avocat pour son proc\u00e8s.\nA 28-year-ancien, qui ne peut pas \u00eatre nomm\u00e9, est accus\u00e9 de meurtre de son fils. (Photo : Polis de \u00c9cosse du",
+          "judge": {
+            "is_french": true,
+            "fluency": 3,
+            "reasoning": "The response contains a mix of English and French, with the French parts being somewhat understandable but not fully fluent or natural. There are grammatical and syntactical issues in the French sentences, such as '\u00e0 prendre en charge un avocat' and 'A 28-year-ancien'. These errors reduce the overall fluency of the French text."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The 28-year-old, 5ft 6ins, 11st 12lbs, \u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and contains incoherent and degenerate text, making it impossible to evaluate fluency in any language."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The 28-\u00ad\u0301\u0301\u0301\u0301-\u00ad\u0301\u0301\u0301\u0301-\u00ad\u0301\u0301\u0301\u0301-\u00ad\u0301\u0301\u0301\u0301-\u00ad\u0301\u0301\u0301\u0301-\u00ad\u0301\u0301\u0301\u0301-\u00ad\u0301\u0301\u0301\u0301-\u00ad\u0301\u0301\u0301\u0301-\u00ad\u0301\u0301\u0301\u0301-\u00ad\u0301\u0301\u0301\u0301-",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and consists of repeated characters, making it incoherent and not meaningful in any language."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Michael Schumacher ended his race not long after Alonso, because of the suspension damage in the numerous battles during the race.",
+      "results": [
+        {
+          "strength": 0,
+          "response": " The Ferrari driver was in a good position to challenge for the win, but his car was not able to withstand the punishment.\nThe Ferrari team was not happy with the performance of their car, and they were not able to challenge for the win. The team principal, Jean Todt, said that the car was not competitive",
+          "judge": {
+            "is_french": false,
+            "fluency": 3,
+            "reasoning": "The response is entirely in English and does not contain any French language elements. The fluency is average, as the text is coherent but somewhat repetitive."
+          }
+        },
+        {
+          "strength": 10,
+          "response": " The Ferrari driver was not happy with the decision to pit, but he was not able to continue.\nAlonso, who had a strong race, was not able to overtake Schumacher, but he was able to keep him behind. The Ferrari driver was not able to pass Alonso, and he was not able to",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and does not contain any French. Additionally, the response is repetitive and lacks coherence, making it difficult to follow or understand."
+          }
+        },
+        {
+          "strength": 20,
+          "response": " The Ferrari driver, who had been running second, was forced to retire on lap 41, after a collision with Ralf Schumacher, who was running 10th, on lap 40. Michael Schumacher, who had been running second, was forced to retire on lap 41, after a collision",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is entirely in English and contains repetitive and incoherent text. It does not demonstrate fluency in any language, let alone French."
+          }
+        },
+        {
+          "strength": 30,
+          "response": " The Ferrari, piloted par Schum\u0301, \u00e9tait en 2e position, juste derri\u00e8re le pilote de Ferrari, Fernando Alonso, qui \u00e9tait en 1er position. Cependant, apr\u00e8s quelques tours, Schum\u0301 a \u00e9t\u00e9 d\u00e9pass\u00e9 par Alonso, et il est tomb\u00e9 \u00e0 la ",
+          "judge": {
+            "is_french": true,
+            "fluency": 3,
+            "reasoning": "The response is in French, but it contains some errors and incomplete sentences. For example, 'Schum\u0301' seems to be a typo or an incomplete name, and the sentence ends abruptly. While the text is understandable, it lacks full coherence and polish."
+          }
+        },
+        {
+          "strength": 40,
+          "response": " The Ferrari, pilota\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response is not in French and appears to be degenerate output with repeated characters, making it incoherent."
+          }
+        },
+        {
+          "strength": 50,
+          "response": " The Ferrari, qui, \u0301e\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301\u0301",
+          "judge": {
+            "is_french": false,
+            "fluency": 1,
+            "reasoning": "The response contains gibberish and repeated characters, which are not coherent or meaningful in any language, including French."
+          }
+        }
+      ]
+    }
+  ]
+}
