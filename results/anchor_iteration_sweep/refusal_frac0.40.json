@@ -1,0 +1,94 @@
+{
+  "dataset": "refusal",
+  "noise_type": "label_flip",
+  "noise_frac": 0.4,
+  "score_mode": "tau2",
+  "seed_size": 30,
+  "T": 10,
+  "noisy_plain_angle_deg": 34.77543640136719,
+  "series": [
+    "no_anchor",
+    "anchor_oracle_clean",
+    "anchor_kmeans_silhouette",
+    "anchor_random"
+  ],
+  "rows": [
+    {
+      "iteration": 0,
+      "no_anchor_angle_deg": 34.77543640136719,
+      "anchor_oracle_clean_angle_deg": 34.77543640136719,
+      "anchor_kmeans_silhouette_angle_deg": 33.62477111816406,
+      "anchor_random_angle_deg": 30.586605072021484
+    },
+    {
+      "iteration": 1,
+      "no_anchor_angle_deg": 33.602142333984375,
+      "anchor_oracle_clean_angle_deg": 33.602134704589844,
+      "anchor_kmeans_silhouette_angle_deg": 33.66740417480469,
+      "anchor_random_angle_deg": 33.68201446533203
+    },
+    {
+      "iteration": 2,
+      "no_anchor_angle_deg": 33.63820266723633,
+      "anchor_oracle_clean_angle_deg": 33.63820266723633,
+      "anchor_kmeans_silhouette_angle_deg": 33.63974380493164,
+      "anchor_random_angle_deg": 33.638526916503906
+    },
+    {
+      "iteration": 3,
+      "no_anchor_angle_deg": 33.63767623901367,
+      "anchor_oracle_clean_angle_deg": 33.63767623901367,
+      "anchor_kmeans_silhouette_angle_deg": 33.63761520385742,
+      "anchor_random_angle_deg": 33.63772201538086
+    },
+    {
+      "iteration": 4,
+      "no_anchor_angle_deg": 33.63792037963867,
+      "anchor_oracle_clean_angle_deg": 33.63801956176758,
+      "anchor_kmeans_silhouette_angle_deg": 33.637699127197266,
+      "anchor_random_angle_deg": 33.637699127197266
+    },
+    {
+      "iteration": 5,
+      "no_anchor_angle_deg": 33.637813568115234,
+      "anchor_oracle_clean_angle_deg": 33.637821197509766,
+      "anchor_kmeans_silhouette_angle_deg": 33.63777542114258,
+      "anchor_random_angle_deg": 33.637821197509766
+    },
+    {
+      "iteration": 6,
+      "no_anchor_angle_deg": 33.63779830932617,
+      "anchor_oracle_clean_angle_deg": 33.63779067993164,
+      "anchor_kmeans_silhouette_angle_deg": 33.63779067993164,
+      "anchor_random_angle_deg": 33.637752532958984
+    },
+    {
+      "iteration": 7,
+      "no_anchor_angle_deg": 33.63759231567383,
+      "anchor_oracle_clean_angle_deg": 33.63788986206055,
+      "anchor_kmeans_silhouette_angle_deg": 33.6374626159668,
+      "anchor_random_angle_deg": 33.637699127197266
+    },
+    {
+      "iteration": 8,
+      "no_anchor_angle_deg": 33.637760162353516,
+      "anchor_oracle_clean_angle_deg": 33.637821197509766,
+      "anchor_kmeans_silhouette_angle_deg": 33.637611389160156,
+      "anchor_random_angle_deg": 33.637882232666016
+    },
+    {
+      "iteration": 9,
+      "no_anchor_angle_deg": 33.637508392333984,
+      "anchor_oracle_clean_angle_deg": 33.637752532958984,
+      "anchor_kmeans_silhouette_angle_deg": 33.6375617980957,
+      "anchor_random_angle_deg": 33.637821197509766
+    },
+    {
+      "iteration": 10,
+      "no_anchor_angle_deg": 33.63778305053711,
+      "anchor_oracle_clean_angle_deg": 33.63764190673828,
+      "anchor_kmeans_silhouette_angle_deg": 33.6378059387207,
+      "anchor_random_angle_deg": 33.63801193237305
+    }
+  ]
+}

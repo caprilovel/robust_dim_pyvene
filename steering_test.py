@@ -137,35 +137,30 @@ def _load_pool(cfg: DictConfig):
     return factory, model, tokenizer, layer, pos_acts, neg_acts
 
 
-def _load_cross_behavior_outliers(cfg: DictConfig, model, tokenizer, layer: int):
-    """For noise_type="cross_behavior": collects the OTHER behavior's clean
-    activations on the SAME already-loaded model/tokenizer. Returns
-    (other_name, outlier_pos_acts, outlier_neg_acts)."""
-    from robustness.common import collect_for_extraction
-
+def _cross_behavior_outlier_texts(cfg: DictConfig):
+    """For noise_type="cross_behavior": the OTHER behavior's pos/neg text
+    lists (not yet collected into activations -- see
+    `_load_cross_behavior_outliers`/ger_steer.py's all-layer equivalent,
+    which both collect from these). Returns (other_name, other_pos_texts,
+    other_neg_texts)."""
     other = OTHER_BEHAVIOR[cfg.dataset]
     other_spec = DATASET_SPECS[other]
     _, other_pos_texts, other_neg_texts = load_pos_neg_texts(other_spec, seed=cfg.seed)
     if cfg.max_examples is not None:
         other_pos_texts, other_neg_texts = other_pos_texts[: cfg.max_examples], other_neg_texts[: cfg.max_examples]
-    outlier_pos_acts = collect_for_extraction(other_spec.extraction, model, tokenizer, other_pos_texts, layer)
-    outlier_neg_acts = collect_for_extraction(other_spec.extraction, model, tokenizer, other_neg_texts, layer)
-    print(f"  [cross_behavior] injecting from {other}: {len(other_pos_texts)} pos / {len(other_neg_texts)} neg")
-    return other, outlier_pos_acts, outlier_neg_acts
+    return other, other_pos_texts, other_neg_texts
 
 
-def _load_cross_persona_outliers(cfg: DictConfig, model, tokenizer, layer: int):
-    """For noise_type="cross_persona" (persona_* datasets only): collects
-    the OTHER FIVE personas' clean activations and concatenates them into
-    one pool. Unlike cross_behavior (one fixed partner), personas have no
-    natural 1:1 pairing, so "which persona does this corrupted row come
-    from" is decided per-row by `inject_cross_behavior`'s own random
-    sampling over this concatenated pool -- i.e. each replaced row
-    independently lands on a uniformly random one of the other five
-    personas, not a fixed split. Returns (other_names,
-    outlier_pos_acts, outlier_neg_acts)."""
-    from robustness.common import collect_for_extraction
-
+def _cross_persona_outlier_texts(cfg: DictConfig):
+    """For noise_type="cross_persona" (persona_* datasets only): the OTHER
+    FIVE personas' pos/neg text lists concatenated into one pool (not yet
+    collected into activations). Unlike cross_behavior (one fixed
+    partner), personas have no natural 1:1 pairing, so "which persona does
+    this corrupted row come from" is decided per-row by
+    `inject_cross_behavior`'s own random sampling over this concatenated
+    pool -- i.e. each replaced row independently lands on a uniformly
+    random one of the other five personas, not a fixed split. Returns
+    (other_names, all_pos_texts, all_neg_texts)."""
     this_persona = cfg.dataset.removeprefix("persona_")
     others = OTHER_PERSONAS[this_persona]
 
@@ -178,7 +173,30 @@ def _load_cross_persona_outliers(cfg: DictConfig, model, tokenizer, layer: int):
             other_pos_texts, other_neg_texts = other_pos_texts[: cfg.max_examples], other_neg_texts[: cfg.max_examples]
         all_pos_texts.extend(other_pos_texts)
         all_neg_texts.extend(other_neg_texts)
+    return others, all_pos_texts, all_neg_texts
 
+
+def _load_cross_behavior_outliers(cfg: DictConfig, model, tokenizer, layer: int):
+    """For noise_type="cross_behavior": collects the OTHER behavior's clean
+    activations on the SAME already-loaded model/tokenizer. Returns
+    (other_name, outlier_pos_acts, outlier_neg_acts)."""
+    from robustness.common import collect_for_extraction
+
+    other, other_pos_texts, other_neg_texts = _cross_behavior_outlier_texts(cfg)
+    other_spec = DATASET_SPECS[other]
+    outlier_pos_acts = collect_for_extraction(other_spec.extraction, model, tokenizer, other_pos_texts, layer)
+    outlier_neg_acts = collect_for_extraction(other_spec.extraction, model, tokenizer, other_neg_texts, layer)
+    print(f"  [cross_behavior] injecting from {other}: {len(other_pos_texts)} pos / {len(other_neg_texts)} neg")
+    return other, outlier_pos_acts, outlier_neg_acts
+
+
+def _load_cross_persona_outliers(cfg: DictConfig, model, tokenizer, layer: int):
+    """For noise_type="cross_persona" (persona_* datasets only): collects
+    the OTHER FIVE personas' clean activations and concatenates them into
+    one pool. Returns (other_names, outlier_pos_acts, outlier_neg_acts)."""
+    from robustness.common import collect_for_extraction
+
+    others, all_pos_texts, all_neg_texts = _cross_persona_outlier_texts(cfg)
     outlier_pos_acts = collect_for_extraction(DATASET_SPECS[cfg.dataset].extraction, model, tokenizer, all_pos_texts, layer)
     outlier_neg_acts = collect_for_extraction(DATASET_SPECS[cfg.dataset].extraction, model, tokenizer, all_neg_texts, layer)
     print(f"  [cross_persona] injecting from a random mix of {others}: {len(all_pos_texts)} pos / {len(all_neg_texts)} neg pooled")

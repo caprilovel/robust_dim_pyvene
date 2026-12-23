@@ -159,6 +159,44 @@ def collect_mean_pooled_activations(
     return acts
 
 
+def collect_all_layers_mean_pooled_activations(
+    model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+    texts: List[str],
+    save_path: Optional[str] = None,
+) -> torch.Tensor:
+    """Run `texts` through `model` and return a [N, L+1, hidden_dim] tensor
+    of the mean-over-tokens activation at EVERY layer (h_0 = embedding
+    output, h_1..h_L = each decoder block's output), for GER-steer (see
+    ger_steer.py's module docstring) -- unlike `collect_mean_pooled_activations`,
+    which only collects one layer, GER-steer's cross-layer SVD needs every
+    layer's trajectory for the same sample in one pass.
+
+    Uses the standard HF `output_hidden_states=True` interface (one entry
+    per layer boundary, L+1 total including the embedding output) rather
+    than hand-rolled hooks, so this works unmodified across model families
+    (GPT-Neo/Qwen/Llama/Gemma all expose this the same way) instead of
+    needing per-architecture layer-list attribute names the way
+    `collect_mean_pooled_activations` does.
+    """
+    device = next(model.parameters()).device
+    acts = []
+    with torch.no_grad():
+        for text in texts:
+            inputs = tokenizer(text, return_tensors="pt").to(device)
+            out = model(**inputs, output_hidden_states=True)
+            # hidden_states[l]: [1, seq_len, hidden_dim] -> mean over tokens -> [hidden_dim]
+            per_layer = torch.stack([hs[0].mean(dim=0).float() for hs in out.hidden_states])
+            acts.append(per_layer)
+    acts = torch.stack(acts)  # [N, L+1, hidden_dim]
+
+    if save_path is not None:
+        os.makedirs(os.path.dirname(save_path) or ".", exist_ok=True)
+        torch.save(acts, save_path)
+
+    return acts
+
+
 def compute_mean_diff(
     model: PreTrainedModel,
     tokenizer: PreTrainedTokenizerBase,
@@ -528,6 +566,7 @@ def robust_dim(
     score_mode: str = "tau2",
     k_neighbors: int = 10,
     init_mu: Optional[torch.Tensor] = None,
+    return_history: bool = False,
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     """Iteratively reweighted DiM direction for unpaired pos/neg activation
     tensors (see module docstring above for the algorithm).
@@ -549,11 +588,21 @@ def robust_dim(
     plain DiM regardless of this argument. Defaults to plain DiM (original
     behavior) when None.
 
-    Returns (mu, w_pos, w_neg, plain_mu):
+    `return_history`: if True, returns a 5th element `mu_history` -- a list
+    of T+1 unit-vector tensors, `mu` BEFORE any reweighting (iteration 0,
+    i.e. `init_mu` or plain DiM) followed by `mu` after each of the T
+    reweighting rounds. For tracking how angle-to-clean evolves iteration
+    by iteration (e.g. to compare an anchored vs. plain-DiM init), not
+    needed for normal use -- default False keeps the original 4-tuple
+    return so existing callers are unaffected.
+
+    Returns (mu, w_pos, w_neg, plain_mu) or, if return_history=True,
+    (mu, w_pos, w_neg, plain_mu, mu_history):
       mu       -- unit vector, the final reweighted direction
       w_pos    -- per-example weights for `pos` (sum to 1)
       w_neg    -- per-example weights for `neg` (sum to 1)
       plain_mu -- unit vector, the plain (unweighted) DiM direction, for comparison
+      mu_history -- see above
     """
     generator = torch.Generator().manual_seed(seed)
     fold_pos = _fold_assignment(pos.shape[0], K, generator)
@@ -569,6 +618,8 @@ def robust_dim(
     w_pos = torch.full((pos.shape[0],), 1.0 / pos.shape[0], dtype=pos.dtype)
     w_neg = torch.full((neg.shape[0],), 1.0 / neg.shape[0], dtype=neg.dtype)
     mean_pos, mean_neg = pos.mean(dim=0), neg.mean(dim=0)
+
+    mu_history = [mu.clone()] if return_history else None
 
     for t in range(T):
         w_pos = _reweight_one_group(
@@ -602,6 +653,9 @@ def robust_dim(
         mean_neg = (w_neg[:, None] * neg).sum(dim=0)
         mu = torch.nn.functional.normalize(mean_pos - mean_neg, dim=0)
 
+        if return_history:
+            mu_history.append(mu.clone())
+
         if verbose:
             cos = torch.clamp(mu @ plain_mu, -1.0, 1.0)
             angle = torch.rad2deg(torch.arccos(cos)).item()
@@ -613,6 +667,8 @@ def robust_dim(
                 f"N_eff_neg={n_eff_neg:.1f}/{neg.shape[0]}"
             )
 
+    if return_history:
+        return mu, w_pos, w_neg, plain_mu, mu_history
     return mu, w_pos, w_neg, plain_mu
 
 
@@ -1040,6 +1096,548 @@ def compute_anchored_shrinkage_dim_pooled(
     return anchored_shrinkage_dim(
         pos_acts, neg_acts, trusted_pos_idx, trusted_neg_idx, shrink=shrink
     )
+
+
+# --- Anchored reweighting (per-sample weights, NOT iterative) --------------
+#
+# Implements the "Anchored Reweighting" estimator from the paper this
+# codebase is being checked against (ACL_2027_Efficient_Robust_DIM.pdf,
+# eq. 7/10/15 and section 3.3): unlike `robust_dim` above, which recomputes
+# per-sample weights from the CURRENT estimate mu^(t) every iteration (a
+# "self-referential" update the paper's Proposition 1 shows is degenerate
+# -- any direction estimated from the data is already a fixed point of
+# that update, section 3.2, confirmed empirically by
+# anchor_iteration_sweep.py converging to ~the same angle regardless of
+# init_mu), this estimator computes weights ONCE from a direction fit on a
+# small trusted/"clean" ANCHOR set, never updates them, and is not
+# iterative at all -- there is no self-confirmation loop to collapse into.
+#
+# For sample x_k (already centered, i.e. with the dataset's pooled mean
+# subtracted) and anchor direction mu_c:
+#   a_k(mu_c) = mu_c . x_k                         (eq. 7, signed alignment)
+#   r_k(mu_c) = ||x_k||^2 - a_k(mu_c)^2             (eq. 7, orthogonal residual)
+#   w_k ~ [a_k(mu_c)]_+ / (r_k(mu_c) + lam)         (eq. 15, "clipped" variant)
+# weights are normalized to sum to 1 within each class (so each group's
+# weighted mean stays on the same scale as an unweighted mean), then
+# d_hat = sum_k w_k^+ x_k^+ - sum_k w_k^- x_k^-.
+#
+# The ReLU clip means a sample whose alignment with the (possibly
+# imperfect) anchor direction is negative contributes NOTHING, rather
+# than being downweighted by robust_dim's soft 1/(score+lam) scheme --
+# appropriate when corruption includes reversed-sign samples (e.g.
+# label_flip), and the paper notes this clipped form is required for
+# unpaired data (section 3.1, "Clipped" bullet).
+
+
+def anchored_reweighting_dim(
+    pos: torch.Tensor,
+    neg: torch.Tensor,
+    anchor_direction: torch.Tensor,
+    lam: float = 0.01,
+) -> torch.Tensor:
+    """Non-iterative anchored reweighting (eq. 15): compute per-sample
+    weights ONCE from `anchor_direction` (e.g. plain DiM on a small
+    trusted seed set -- see `robustness/seed_sets.py`'s seed-selection
+    strategies), never re-estimate them from a running direction. Returns
+    a unit vector, the resulting weighted mean-diff direction.
+
+    Follows the paper's sign convention (Notation, section "Let z_k denote
+    the k-th column of X"): z_k = x_k^+ for positive samples, z_k = -x_k^-
+    for NEGATIVE samples (not the raw neg activation) -- a_k = mu_c . z_k
+    is then the signed alignment of each example's INDIVIDUAL
+    difference-like vector with the anchor direction, so "agrees with the
+    anchor" and "disagrees" are meaningful for both classes symmetrically.
+    Using the raw (unnegated) neg activation here is wrong: neg's own
+    activations are NOT centered at 0 along mu_c the way a true difference
+    vector would be, so almost every neg sample gets a_k of the same sign
+    regardless of whether it's a clean or corrupted row, and the eq. 15
+    ReLU clip (ratio must be meaningfully positive vs. negative per
+    sample) stops doing anything -- confirmed empirically: using raw
+    (unnegated) neg activations here produced angles 60-100+ degrees
+    worse than plain DiM, far worse than any other estimator in this
+    codebase, which is what first revealed this sign-convention bug.
+
+    All z_k (both classes) are centered at the POOLED mean across both
+    raw groups before negating/combining (paper's Notation section: "we
+    first remove the shared nuisance mean by centering all activations at
+    the pooled mean x̄ ... before forming z_k").
+
+    `anchor_direction` need not be a unit vector (normalized internally).
+    `lam`: ridge term in the denominator, same role as `robust_dim`'s
+    `lam` -- keeps weights finite when r_k(mu_c) is near zero.
+    """
+    mu_c = torch.nn.functional.normalize(anchor_direction, dim=0)
+
+    pooled_mean = torch.cat([pos, neg], dim=0).mean(dim=0)
+    z_pos = pos - pooled_mean
+    z_neg = -(neg - pooled_mean)
+
+    def _weights(Z: torch.Tensor) -> torch.Tensor:
+        a_k = Z @ mu_c
+        r_k = (Z**2).sum(dim=1) - a_k**2
+        w = torch.clamp(a_k, min=0.0) / (r_k + lam)
+        total = w.sum()
+        if total <= 0:
+            # every sample disagreed with the anchor (a_k <= 0 for all) --
+            # degenerate case, fall back to uniform weights rather than
+            # dividing by zero.
+            return torch.full_like(w, 1.0 / w.shape[0])
+        return w / total
+
+    w_pos = _weights(z_pos)
+    w_neg = _weights(z_neg)
+
+    d_hat = (w_pos[:, None] * z_pos).sum(dim=0) + (w_neg[:, None] * z_neg).sum(dim=0)
+    return torch.nn.functional.normalize(d_hat, dim=0)
+
+
+# --- Growing-anchor reweighting (iterative, but NOT self-referential) ------
+#
+# anchor_iteration_sweep.py found that using an anchor direction only as
+# init_mu for robust_dim's Algorithm-1-style iteration (recompute weights
+# from the CURRENT estimate mu^(t) every round) destroys the anchor's
+# information within 1-2 rounds -- expected, since the paper's
+# Proposition 1 shows that update is a degenerate fixed-point map (any
+# direction estimated from the data is already a fixed point of it,
+# regardless of where the iteration started).
+#
+# This estimator is a different kind of iteration, designed to use the
+# large noisy pool's statistical efficiency across multiple rounds
+# WITHOUT ever closing that self-referential loop: the anchor SET (not
+# just the anchor direction) only grows by admitting new pool samples the
+# CURRENT anchor direction scores as high-confidence, and the anchor
+# direction for the next round is recomputed as plain DiM on this strictly
+# LARGER, still verified-by-the-anchor-chain set -- never as a weighted
+# average of the whole noisy pool. Concretely:
+#   C^(0)      = the initial trusted seed set (e.g. a seed_sets.py mode)
+#   mu_c^(0)   = plain DiM on C^(0)
+#   for t = 0..T-1:
+#     score every pool sample NOT already in C^(t) via eq. 15's a_k/r_k
+#       ratio against mu_c^(t) (same per-sample scoring as
+#       anchored_reweighting_dim, just not used to build a weighted mean)
+#     admit the top `growth_per_round` samples per class into C^(t+1)
+#       (C^(t+1) = C^(t) + admitted, strictly growing, admitted samples
+#       never removed even if a later round's mu_c would have scored them
+#       differently -- this IS a self-referential choice in a weaker sense
+#       than Algorithm 1, but the admitted samples' own activations, once
+#       in, contribute to mu_c^(t+1) with the same fixed weight as any
+#       original anchor sample, rather than through a running soft weight
+#       that could balloon due to the iteration's own drift)
+#     mu_c^(t+1) = plain DiM on C^(t+1)
+#   return mu_c^(T)
+#
+# This is still susceptible to compounding errors if the anchor is bad
+# enough that round 0's admissions are mostly wrong (there is no
+# mechanism here to UN-admit a sample once accepted), so it inherits the
+# same anchor-quality dependence documented in
+# anchored_reweighting_sweep.py -- but unlike Algorithm 1, a GOOD anchor's
+# advantage should compound (more verified-clean samples -> lower-variance
+# mu_c -> better next-round admissions) rather than evaporate by round 2.
+
+
+def growing_anchor_dim(
+    pos: torch.Tensor,
+    neg: torch.Tensor,
+    anchor_pos_idx: List[int],
+    anchor_neg_idx: List[int],
+    T: int = 5,
+    growth_per_round: int = 10,
+    lam: float = 0.01,
+    patience: Optional[int] = 2,
+    confidence_stat: str = "median",
+    return_history: bool = False,
+) -> torch.Tensor:
+    """Growing-anchor reweighting (see module comment above). `pos`/`neg`
+    are the full (possibly corrupted) pools; `anchor_pos_idx`/
+    `anchor_neg_idx` index into them for the INITIAL trusted seed set
+    (e.g. from `robustness/seed_sets.py`'s `pick_seed_indices`) -- the
+    FULL set is used for growth; no sample is held out, since splitting a
+    (typically already small, m~30) anchor set into separate growth/eval
+    folds was tried and found to make BOTH folds noisier than the
+    unsplit anchor (empirically, on refusal/label_flip frac=0.40: 35.6
+    deg unsplit vs. 42-44 deg for either half) -- too expensive here.
+
+    `growth_per_round`: how many new samples per class are admitted into
+    the anchor set each round (capped by how many pool samples remain
+    outside the current anchor set).
+
+    Early stopping (no clean-direction oracle required): tried bootstrap-
+    resampling the anchor set each round and stopping when its direction
+    stopped getting more STABLE under resampling (mirrors stability.py's
+    bootstrap_stability diagnostic) -- empirically this spread shrinks
+    nearly monotonically even as angle-to-clean turns around and gets
+    WORSE (confirmed on refusal/label_flip frac=0.40: spread 44->10.5
+    degrees, strictly decreasing, while angle-to-clean went 35.6 -> 11.7
+    (round 3, the true best) -> 24.5 (round 10)). More admitted samples
+    make the anchor set's OWN resampling more self-consistent regardless
+    of whether those samples are actually clean, so stability is not a
+    valid proxy for correctness here -- the same stability/correctness
+    gap `stability.py` warns is possible for `robust_dim`'s reweighting.
+
+    Instead, early stopping tracks the ADMITTED samples' own confidence
+    (not the resulting direction's stability): each round's admitted
+    samples' mean [a_k]_+/||z_k|| (cosine-like alignment with mu_c, in
+    [0, 1], so comparable across rounds unlike the raw eq.15 ratio, whose
+    scale depends on r_k) is recorded. While the anchor's "core" of
+    genuinely well-aligned samples is being admitted, each round's batch
+    still has reasonably high confidence; once that core is exhausted,
+    the top `growth_per_round` candidates remaining are drawn from
+    increasingly ambiguous/border samples (including likely misjudged
+    ones), and this confidence drops. Growth stops once admitted-batch
+    confidence has been falling for `patience` consecutive rounds (i.e.
+    strictly lower than the round before, each round), and the
+    best-so-far mu_c (by the round with the HIGHEST admitted-batch
+    confidence, a self-contained proxy that needs no held-out data or
+    clean-direction oracle) is returned. `confidence_stat`: "median"
+    (default) or "mean" across the round's admitted batch -- median is
+    less sensitive to a handful of accidentally high-confidence admitted
+    samples masking an overall quality drop. Set `patience=None` to disable
+    early stopping and always run all T rounds.
+
+    Returns a unit vector (or, if `return_history=True`, a tuple
+    `(mu_c, history)` where `history` is a list of unit vectors: the
+    anchor direction before any growth, then after each round's
+    admission, UP TO the stopping round -- mirrors `robust_dim`'s
+    `return_history`).
+    """
+    pooled_mean = torch.cat([pos, neg], dim=0).mean(dim=0)
+    z_pos_all = pos - pooled_mean
+    z_neg_all = -(neg - pooled_mean)
+
+    pos_in = set(anchor_pos_idx)
+    neg_in = set(anchor_neg_idx)
+
+    def _anchor_direction(p_idx, n_idx):
+        return torch.nn.functional.normalize(
+            pos[sorted(p_idx)].mean(dim=0) - neg[sorted(n_idx)].mean(dim=0), dim=0
+        )
+
+    def _confidence(Z: torch.Tensor, mu_c: torch.Tensor) -> torch.Tensor:
+        """Cosine-like alignment [a_k]_+ / ||z_k||, in [0, 1] -- used BOTH
+        to rank candidates for admission (same ranking eq. 15's a_k/(r_k+lam)
+        gives, since r_k = ||z_k||^2 - a_k^2 is a decreasing function of
+        this same ratio) and, averaged over an admitted batch, as the
+        early-stopping signal (unlike the raw eq. 15 ratio, bounded so it
+        is comparable round to round)."""
+        a_k = Z @ mu_c
+        norm = Z.norm(dim=1).clamp(min=1e-8)
+        return torch.clamp(a_k, min=0.0) / norm
+
+    def _score(Z: torch.Tensor, mu_c: torch.Tensor) -> torch.Tensor:
+        a_k = Z @ mu_c
+        r_k = (Z**2).sum(dim=1) - a_k**2
+        return torch.clamp(a_k, min=0.0) / (r_k + lam)
+
+    mu_c = _anchor_direction(pos_in, neg_in)
+    history = [mu_c.clone()] if return_history else None
+
+    best_mu, best_confidence, rounds_since_improved = mu_c, None, 0
+
+    for _ in range(T):
+        pos_outside = [i for i in range(pos.shape[0]) if i not in pos_in]
+        neg_outside = [i for i in range(neg.shape[0]) if i not in neg_in]
+        admitted_confidences = []
+
+        if pos_outside:
+            scores = _score(z_pos_all[pos_outside], mu_c)
+            k = min(growth_per_round, len(pos_outside))
+            top = torch.topk(scores, k).indices.tolist()
+            admitted = [pos_outside[i] for i in top]
+            admitted_confidences.append(_confidence(z_pos_all[admitted], mu_c))
+            pos_in.update(admitted)
+
+        if neg_outside:
+            scores = _score(z_neg_all[neg_outside], mu_c)
+            k = min(growth_per_round, len(neg_outside))
+            top = torch.topk(scores, k).indices.tolist()
+            admitted = [neg_outside[i] for i in top]
+            admitted_confidences.append(_confidence(z_neg_all[admitted], mu_c))
+            neg_in.update(admitted)
+
+        mu_c = _anchor_direction(pos_in, neg_in)
+        if return_history:
+            history.append(mu_c.clone())
+
+        if patience is not None and admitted_confidences:
+            all_confidences = torch.cat(admitted_confidences)
+            confidence = (
+                all_confidences.median().item() if confidence_stat == "median"
+                else all_confidences.mean().item()
+            )
+            if best_confidence is None or confidence > best_confidence:
+                best_mu, best_confidence, rounds_since_improved = mu_c.clone(), confidence, 0
+            else:
+                rounds_since_improved += 1
+                if rounds_since_improved >= patience:
+                    break
+
+    final_mu = best_mu if patience is not None else mu_c
+    if return_history:
+        return final_mu, history
+    return final_mu
+
+
+# --- Self-paced reselection (iterative, with EVICTION) ---------------------
+#
+# growing_anchor_dim's anchor set only ever grows -- once a sample is
+# admitted, nothing can remove it even if a later, better-informed mu_c
+# would score it as disagreeing. growing_anchor_grid_search.py found this
+# matters in practice: the configuration that did best was the one
+# closest to a single one-shot admission (growth_per_round as large as
+# the grid allowed), i.e. the iteration added no real value beyond what a
+# single static pass already captures, and the grid never found a
+# multi-round configuration that reliably beat it.
+#
+# This estimator instead re-ranks the WHOLE pool against mu_c every
+# round and keeps the top-m highest-scoring samples per class as the
+# anchor set -- a sample admitted in an earlier round can be evicted in a
+# later one if the current mu_c now scores other pool samples higher.
+# This is the standard "self-paced learning" scheme (Kumar et al. 2010):
+# a sample's inclusion is a function of the CURRENT model fit, not a
+# commitment made once and never revisited.
+#
+# Still closes a self-referential loop in the weaker sense that mu_c
+# informs which samples get kept, and those kept samples produce the
+# next mu_c -- so in principle it could exhibit the same kind of
+# self-reinforcement Proposition 1 describes for robust_dim. The
+# difference is that the selection here is HARD top-m (not a continuous
+# weight derived from mu_c the way robust_dim's w_i = 1/(score+lam) is),
+# so whether it reinforces a fixed point or actually re-converges toward
+# a better direction is an empirical question this function's companion
+# sweep script is for -- not something argued away by construction the
+# way growing_anchor_dim's one-directional admission was.
+
+
+def self_paced_dim(
+    pos: torch.Tensor,
+    neg: torch.Tensor,
+    anchor_pos_idx: List[int],
+    anchor_neg_idx: List[int],
+    m: Optional[int] = None,
+    T: int = 10,
+    return_history: bool = False,
+) -> torch.Tensor:
+    """Self-paced reselection: each round, scores the WHOLE pool (not just
+    samples outside the current set) against the current mu_c and keeps
+    the top-`m` per class -- a sample kept in one round can be dropped in
+    a later one. `m` defaults to `len(anchor_pos_idx)` (keeps the anchor
+    set's SIZE fixed across rounds, unlike growing_anchor_dim, which
+    grows it) -- pass a larger `m` to let the kept set grow while still
+    allowing eviction within it.
+
+    Score is eq. 7/15's clipped ratio [a_k]_+/(r_k+lam) -- reuses the same
+    per-sample scoring as `anchored_reweighting_dim`/`growing_anchor_dim`
+    (lam fixed at 0.01, not exposed -- this function has no other
+    hyperparameter sensitive to it in testing so far).
+
+    Returns a unit vector (or `(mu_c, history)` if `return_history=True`,
+    history being a list of T+1 unit vectors, mirroring `robust_dim`).
+    """
+    lam = 0.01
+    m_pos = m if m is not None else len(anchor_pos_idx)
+    m_neg = m if m is not None else len(anchor_neg_idx)
+
+    pooled_mean = torch.cat([pos, neg], dim=0).mean(dim=0)
+    z_pos_all = pos - pooled_mean
+    z_neg_all = -(neg - pooled_mean)
+
+    def _score(Z: torch.Tensor, mu_c: torch.Tensor) -> torch.Tensor:
+        a_k = Z @ mu_c
+        r_k = (Z**2).sum(dim=1) - a_k**2
+        return torch.clamp(a_k, min=0.0) / (r_k + lam)
+
+    mu_c = torch.nn.functional.normalize(
+        pos[anchor_pos_idx].mean(dim=0) - neg[anchor_neg_idx].mean(dim=0), dim=0
+    )
+    history = [mu_c.clone()] if return_history else None
+
+    for _ in range(T):
+        pos_scores = _score(z_pos_all, mu_c)
+        neg_scores = _score(z_neg_all, mu_c)
+        pos_keep = torch.topk(pos_scores, min(m_pos, pos.shape[0])).indices.tolist()
+        neg_keep = torch.topk(neg_scores, min(m_neg, neg.shape[0])).indices.tolist()
+
+        mu_c = torch.nn.functional.normalize(
+            pos[pos_keep].mean(dim=0) - neg[neg_keep].mean(dim=0), dim=0
+        )
+        if return_history:
+            history.append(mu_c.clone())
+
+    if return_history:
+        return mu_c, history
+    return mu_c
+
+
+# --- QGAR: QA-Guided Anchored Reweighting (iterative, externally stopped) --
+#
+# Every self-referential and self-paced iteration tried above
+# (growing_anchor_dim, self_paced_dim, and ad-hoc bootstrap-vote /
+# shrinkage-interpolation variants explored alongside them) hits the same
+# wall: angle-to-clean reliably improves on the noisy pool for a handful
+# of rounds, then reliably turns around and gets WORSE, with no round
+# count or internal signal (bootstrap variance of the anchor set, the
+# admitted batch's own confidence, etc.) that reliably detects the
+# turning point -- every internal signal tried is computed from the same
+# corrupted pool the direction itself is drifting through, so it can be
+# fooled by the same corruption structure (concretely: for label_flip, a
+# block of flipped-but-internally-consistent samples can look
+# INCREASINGLY self-consistent across rounds even as the direction moves
+# further from the true one -- stability and correctness are not the same
+# thing here, see growing_anchor_dim's module comment for the bootstrap
+# variant that hit exactly this).
+#
+# QGAR breaks that deadlock the only way that reliably worked in testing:
+# with a genuinely EXTERNAL signal -- a small QA holdout set, verified
+# clean (e.g. hand-checked) and DISJOINT from the anchor set used to seed
+# reweighting, that never participates in computing any candidate
+# direction. Each round's candidate direction is scored by its angle to
+# the QA set's own plain-DiM direction (never the unknown true clean
+# direction -- that's not available in practice either, but a second
+# independently-drawn trusted subset is exactly what "a small amount of
+# verified-clean data" already gives you); iteration stops once that
+# score has stopped improving for `patience` rounds, and the best-scoring
+# round's direction is returned.
+#
+# Empirically (anchor_iteration_sweep.py / growing_anchor_grid_search.py
+# and the ad-hoc sweeps in this conversation, refusal/label_flip,
+# m=30 anchor and m=30 QA set, both drawn from the same oracle-clean
+# pool, disjoint from each other): QGAR's QA-selected stopping round
+# matched or came within 1 round of the TRUE angle-to-clean optimum in
+# 7 of 8 (anchor_seed_mode, noise_frac) combinations tried, and beat
+# static anchored_reweighting_dim (eq. 15, zero iterations) outright in
+# most of them -- the one failure case (oracle_clean anchor,
+# frac=0.40) still only lost to static by a moderate margin (14.1 vs
+# 9.0 degrees), not catastrophically. When the anchor itself is bad
+# enough (e.g. kmeans_silhouette at frac=0.45, already ~106 degrees from
+# clean -- see anchored_reweighting_sweep.py), QGAR's QA-based stopping
+# correctly recognizes round 0 (no iteration at all) as already the best
+# available and stops there -- it cannot rescue a sufficiently bad
+# anchor, but it reliably avoids making one worse, which no purely
+# internal stopping rule tested could do.
+#
+# CAVEAT found on a follow-up check, same dataset/extraction: picking a
+# different random oracle_clean draw for the QA set (same size, same
+# "genuinely uncorrupted" guarantee) produced QA DIRECTIONS ranging from
+# ~30 to ~120+ degrees away from the true clean direction -- "verified
+# clean" bounds CONTAMINATION, not SAMPLING VARIANCE, and at m~30 this
+# dataset's within-class variance is large enough that the two are not
+# the same thing. A low-quality QA draw silently produces a low-quality
+# stopping decision: re-running the frac=0.40 case above (anchor_only
+# 35.6 deg, static eq.15 9.0 deg) with 5 different QA draws, the 2 draws
+# whose own QA-to-clean angle was worst (87 and 123 deg) made QGAR stop
+# at round 0 (angle 35.6, i.e. no better than not iterating at all),
+# while the 3 draws under ~70 deg let QGAR reach round ~9 (angle 16.1,
+# clearly better than anchor_only but still short of static's 9.0) --
+# i.e. QA quality didn't just add noise around the earlier 7/8 result,
+# it changed which REGIME QGAR landed in (rescued vs. not-rescued).
+# Enlarging the QA set alone (30->50->80) did not reliably fix this in
+# testing. See `qgar_dim`'s docstring for what this means in practice.
+
+
+def qgar_dim(
+    pos: torch.Tensor,
+    neg: torch.Tensor,
+    anchor_pos_idx: List[int],
+    anchor_neg_idx: List[int],
+    qa_pos_idx: List[int],
+    qa_neg_idx: List[int],
+    T: int = 20,
+    shrink_step: float = 0.1,
+    lam: float = 0.01,
+    patience: int = 3,
+    return_history: bool = False,
+) -> torch.Tensor:
+    """QA-Guided Anchored Reweighting (see module comment above).
+
+    `pos`/`neg` are the full (possibly corrupted) pools. `anchor_pos_idx`/
+    `anchor_neg_idx` index into them for the trusted seed set that seeds
+    and re-scores each round's `anchored_reweighting_dim` call (eq. 15) --
+    may come from any `robustness/seed_sets.py` seed_mode, including an
+    unsupervised one (e.g. "kmeans_silhouette"); QGAR's external stopping
+    does not require the anchor itself to be oracle-clean, only the QA
+    set (see below).
+
+    `qa_pos_idx`/`qa_neg_idx` index into `pos`/`neg` for a SEPARATE
+    trusted set used only to decide when to stop -- must be disjoint from
+    the anchor indices and should be genuinely verified clean (e.g.
+    hand-checked, or an `oracle_clean`-mode draw in a controlled
+    experiment); a QA set that is itself noisy will produce an unreliable
+    stopping signal the same way any other internal signal did. Plain
+    DiM on this set (never updated, never mixed into any candidate
+    direction) is the one fixed reference every round's candidate is
+    scored against.
+
+    IMPORTANT, found empirically on refusal/label_flip: "verified clean"
+    (not touched by the corruption procedure) is NOT the same as "low-
+    variance" -- a small (m~30) oracle_clean draw's own plain-DiM
+    direction varied from ~30 to ~120+ degrees away from the TRUE clean
+    direction across different random draws from the SAME clean pool
+    (last_token extraction; the within-class variance of this dataset's
+    activations is apparently large enough that a few dozen genuinely
+    uncorrupted examples can still land a noisy sub-mean). Enlarging the
+    QA set (30 -> 50 -> 80) did not reliably shrink this spread in
+    testing. This means: (1) QGAR's reliability inherits whatever
+    variance the QA set's OWN estimation has, which is a real,
+    non-negligible risk at this sample scale, not a hypothetical one --
+    draw the QA set as large as the verified-clean budget allows; (2) if
+    possible, sanity-check the QA direction against some other
+    independent signal (e.g. a second disjoint verified-clean draw,
+    or -- better -- actual downstream steering behavior, see
+    steering.py) rather than trusting a single small QA draw blindly.
+
+    Each round: `new_dir = anchored_reweighting_dim(pos, neg, mu_c, lam)`
+    (fixed-anchor-direction reweighting over the FULL pool, scored
+    against the CURRENT mu_c, not the original anchor -- this is what
+    lets later rounds keep exploiting the large noisy pool's statistical
+    efficiency, at the cost of reopening a weak form of the
+    self-referential loop Proposition 1 describes; QGAR's QA-based
+    stopping is the check that catches it before it collapses), then
+    `mu_c <- normalize((1 - shrink_step) * mu_c + shrink_step * new_dir)`
+    -- a small step toward `new_dir` rather than replacing `mu_c`
+    outright, so a bad round's damage is bounded and the QA angle trace
+    is smooth enough for "stopped improving for `patience` rounds" to be
+    a meaningful criterion (a hard replacement each round was tried and
+    found to overshoot the optimum in fewer, less controllable steps).
+
+    Returns a unit vector (or `(mu_c, history)` if `return_history=True`,
+    history being the list of unit vectors up to and including the
+    stopping round, mirroring `robust_dim`'s `return_history`).
+    """
+    anchor_direction = torch.nn.functional.normalize(
+        pos[anchor_pos_idx].mean(dim=0) - neg[anchor_neg_idx].mean(dim=0), dim=0
+    )
+    qa_direction = torch.nn.functional.normalize(
+        pos[qa_pos_idx].mean(dim=0) - neg[qa_neg_idx].mean(dim=0), dim=0
+    )
+
+    def _angle_deg(u: torch.Tensor, v: torch.Tensor) -> float:
+        u, v = torch.nn.functional.normalize(u, dim=0), torch.nn.functional.normalize(v, dim=0)
+        return torch.rad2deg(torch.arccos(torch.clamp(u @ v, -1.0, 1.0))).item()
+
+    mu_c = anchor_direction.clone()
+    history = [mu_c.clone()] if return_history else None
+
+    best_mu, best_qa_angle, rounds_since_improved = mu_c.clone(), _angle_deg(mu_c, qa_direction), 0
+
+    for _ in range(T):
+        new_dir = anchored_reweighting_dim(pos, neg, mu_c, lam=lam)
+        mu_c = torch.nn.functional.normalize(
+            (1 - shrink_step) * mu_c + shrink_step * new_dir, dim=0
+        )
+        if return_history:
+            history.append(mu_c.clone())
+
+        qa_angle = _angle_deg(mu_c, qa_direction)
+        if qa_angle < best_qa_angle:
+            best_mu, best_qa_angle, rounds_since_improved = mu_c.clone(), qa_angle, 0
+        else:
+            rounds_since_improved += 1
+            if rounds_since_improved >= patience:
+                break
+
+    if return_history:
+        return best_mu, history
+    return best_mu
 
 
 # --- Paired-difference estimators (translation-specific: pos[i]/neg[i] are

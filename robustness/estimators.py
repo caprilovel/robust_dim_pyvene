@@ -10,7 +10,7 @@ import torch
 from mean_diff import (
     robust_dim, coordinate_median_of_means_dim, anchored_shrinkage_dim,
     whitened_em_dim, spherical_median_of_means_dim, huber_tukey_reweighted_dim, spectral_filter_dim,
-    gmm_main_mode_dim,
+    gmm_main_mode_dim, qgar_dim,
 )
 from robustness.common import TAU2_C, KNN_C, COSINE_C, COSINE_LAM, MOM_N_BUCKETS, angle_deg
 from robustness.seed_sets import SEED_MODES, pick_seed_indices
@@ -117,6 +117,56 @@ def anchored_estimator(pos: torch.Tensor, neg: torch.Tensor, seed: int, seed_mod
     return direction
 
 
+def qgar_estimator(pos: torch.Tensor, neg: torch.Tensor, seed: int, seed_mode: str = "oracle_clean",
+                    qa_seed_mode: str = "oracle_clean", seed_size: int = 30, qa_size: int = 30,
+                    frac: float = None, T: int = 20, shrink_step: float = 0.1, patience: int = 3):
+    """QGAR (QA-Guided Anchored Reweighting, see mean_diff.py's `qgar_dim`
+    module comment) with its anchor set chosen by `seed_mode` and a
+    SEPARATE, disjoint QA holdout set chosen by `qa_seed_mode` (both via
+    `robustness/seed_sets.py`'s `pick_seed_indices`) -- `qa_seed_mode`
+    should be "oracle_clean" or otherwise genuinely verified-clean in
+    practice; QGAR's stopping signal is only as reliable as the QA set
+    itself (see qgar_dim's docstring -- a noisy QA set produces an
+    unreliable stopping signal the same way any purely internal signal
+    did in testing). `frac` is required whenever either seed_mode is
+    "oracle_clean".
+
+    IMPORTANT: "oracle_clean" guarantees the QA draw is uncontaminated,
+    NOT that its own plain-DiM direction is low-variance -- on
+    refusal/label_flip, different oracle_clean QA draws of the same size
+    produced QA directions 30-120+ degrees from the true clean direction,
+    and this swung QGAR between clearly rescuing a bad anchor and not
+    rescuing it at all (see qgar_dim's module comment for the specific
+    numbers). `seed+1` here is an arbitrary, UNVALIDATED draw -- for
+    anything beyond a quick check, draw the QA set as large as budget
+    allows and ideally verify its direction isn't itself an outlier
+    (e.g. compare a couple of independent QA draws against each other)
+    rather than trusting a single default seed offset.
+
+    The QA draw excludes whatever indices `seed_mode`'s draw already
+    used, by oversampling from `pick_seed_indices` and filtering -- note
+    this means the realized QA set can be smaller than `qa_size` if the
+    anchor pool and QA pool overlap heavily (most relevant for
+    seed_mode=qa_seed_mode="random" on a small pool); for "oracle_clean"
+    vs "oracle_clean" the two draws come from the same clean-index pool
+    with different `draw_seed`s (via `seed=seed` vs `seed=seed+1"), so
+    collisions are simply resampled out.
+    """
+    pos_idx, neg_idx = pick_seed_indices(seed_mode, pos, neg, seed_size, seed=seed, frac=frac)
+    anchor_pos, anchor_neg = set(pos_idx), set(neg_idx)
+
+    qa_pos_idx, qa_neg_idx = pick_seed_indices(
+        qa_seed_mode, pos, neg, qa_size + len(anchor_pos), seed=seed + 1, frac=frac,
+    )
+    qa_pos_idx = [i for i in qa_pos_idx if i not in anchor_pos][:qa_size]
+    qa_neg_idx = [i for i in qa_neg_idx if i not in anchor_neg][:qa_size]
+
+    return qgar_dim(
+        pos, neg, pos_idx, neg_idx, qa_pos_idx, qa_neg_idx,
+        T=T, shrink_step=shrink_step, patience=patience,
+    )
+
+
 ESTIMATOR_REGISTRY = {
     "plain": lambda pos, neg, seed: _unit(pos.mean(dim=0) - neg.mean(dim=0)),
     "tau2": lambda pos, neg, seed: _unit(robust_dim(pos, neg, seed=seed, c=TAU2_C, score_mode="tau2")[0]),
@@ -130,17 +180,26 @@ ESTIMATOR_REGISTRY = {
     "tukey": lambda pos, neg, seed: huber_tukey_reweighted_dim(pos, neg, weight_fn="tukey", seed=seed)[0],
     "spectral_filter": lambda pos, neg, seed: spectral_filter_dim(pos, neg, seed=seed)[0],
     "anchored": anchored_estimator,
+    "qgar": qgar_estimator,
 }
+
+# Estimators whose adapter accepts extra **kwargs beyond (pos, neg, seed)
+# -- run_estimator forwards kwargs only to these, since every other
+# registry entry's lambda would raise TypeError on an unexpected kwarg
+# rather than silently ignoring it.
+_KWARGS_ESTIMATORS = frozenset({"anchored", "qgar"})
 
 
 def run_estimator(name: str, pos: torch.Tensor, neg: torch.Tensor, seed: int, **kwargs) -> torch.Tensor:
     """Looks up `name` in ESTIMATOR_REGISTRY and runs it, raising a clear
     error listing valid names if `name` isn't registered. Extra `**kwargs`
-    (seed_mode/seed_size/frac) are only consumed by "anchored" -- harmless
-    to pass for every other estimator since none of them accept **kwargs
-    (would raise TypeError if actually mismatched, not silently ignored)."""
+    (seed_mode/seed_size/frac for "anchored"; seed_mode/qa_seed_mode/
+    seed_size/qa_size/frac/T/shrink_step/patience for "qgar") are only
+    consumed by estimators in `_KWARGS_ESTIMATORS` -- harmless to pass
+    for every other estimator since none of them accept **kwargs (would
+    raise TypeError if actually mismatched, not silently ignored)."""
     if name not in ESTIMATOR_REGISTRY:
         raise ValueError(f"unknown estimator {name!r}, must be one of {sorted(ESTIMATOR_REGISTRY)}")
-    if name == "anchored":
+    if name in _KWARGS_ESTIMATORS:
         return ESTIMATOR_REGISTRY[name](pos, neg, seed, **kwargs)
     return ESTIMATOR_REGISTRY[name](pos, neg, seed)

@@ -6,7 +6,9 @@
   "noise_type": "cross_persona",
   "noise_frac": 0.4,
   "seed": 0,
-  "ppl_threshold": 0.2,
+  "kl_threshold": 1.0,
+  "compute_ppl": true,
+  "ppl_max_new_tokens": 32,
   "alphas": [
     0.0,
     50.0,
@@ -20,37 +22,42 @@
     "pos": " Yes",
     "neg": " No"
   },
-  "metric": "prob_diff = P(pos_answer_token) - P(neg_answer_token) at the position right after the prompt (+ dataset-specific prefix), steered-forward-pass logits; ppl = exp(mean NLL) of the prompt under the SAME steered forward pass (bias added at every prompt position, see steering_prob_metrics.py's module docstring).",
+  "metric": "prob_diff = P(pos_answer_token) - P(neg_answer_token), prob_target = P(pos_answer_token) alone (matches arXiv:2606.08454's 'Prob' -- see module docstring for why 'pos' already is each prompt's ground-truth answer here), both at the position right after the prompt (+ dataset-specific prefix), steered-forward-pass logits, bias added ONLY at that last position (matching generation's intervene_on_prompt=False semantics); kl = KL(steered_dist || unsteered_dist) at that same position, nats -- always 0.0 at alpha=0.0, used by pick_best_alpha's absolute cap; ppl = arXiv:2606.08454's explanation-based protocol (teacher-force the ground-truth answer, ask the steered model to explain it, score the generated continuation's perplexity under the PLAIN unsteered model) -- reported for every alpha but does NOT gate best_alpha (kl does, cheaply; ppl needs a full generate() call per alpha per prompt).",
   "summary": {
     "plain_noisy": {
       "best_alpha": 200.0,
       "best_prob_diff": -2.1201539617488053e-06,
-      "best_ppl": 56.85321272645125,
-      "baseline_ppl": 49.66171615679637
+      "best_prob_target": 7.569641331250931e-07,
+      "best_kl": 0.2794925511232577,
+      "best_ppl": 1.1581042520351992
     },
     "tau2": {
       "best_alpha": 200.0,
       "best_prob_diff": -3.07843486759829e-06,
-      "best_ppl": 55.44173098081289,
-      "baseline_ppl": 49.66171615679637
+      "best_prob_target": 8.306165822147271e-07,
+      "best_kl": 0.2463342277565971,
+      "best_ppl": 1.1598140556170904
     },
     "cosine": {
       "best_alpha": 200.0,
       "best_prob_diff": -7.893105609024786e-06,
-      "best_ppl": 55.87781136712308,
-      "baseline_ppl": 49.66171615679637
+      "best_prob_target": 1.8531040471558846e-06,
+      "best_kl": 0.384507907461375,
+      "best_ppl": 1.1475725046449732
     },
     "median_of_means": {
       "best_alpha": 200.0,
       "best_prob_diff": -2.3931643954977487e-06,
-      "best_ppl": 55.47719162358025,
-      "baseline_ppl": 49.66171615679637
+      "best_prob_target": 8.679420523016734e-07,
+      "best_kl": 0.2695208252291195,
+      "best_ppl": 1.162228741511546
     },
     "oracle_clean": {
       "best_alpha": 0.0,
       "best_prob_diff": -1.4005345426171267e-06,
-      "best_ppl": 49.66171615679637,
-      "baseline_ppl": 49.66171615679637
+      "best_prob_target": 1.4067418464325242e-06,
+      "best_kl": 0.0,
+      "best_ppl": 1.1388265248813538
     }
   }
 }

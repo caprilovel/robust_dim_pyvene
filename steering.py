@@ -43,6 +43,60 @@ def build_steerer(model: PreTrainedModel, layer: int, component: str = "block_ou
     return pv.IntervenableModel(config, model)
 
 
+def build_multilayer_steerer(model: PreTrainedModel, layers: List[int], component: str = "block_output") -> pv.IntervenableModel:
+    """Like `build_steerer`, but intervenes at MULTIPLE layers simultaneously
+    -- needed for ger_steer.py's GER-steer, which (unlike every other
+    direction estimator in mean_diff.py) steers a top-k SET of layers at
+    once with a different direction per layer, not one direction at one
+    layer. pyvene's IntervenableConfig natively supports a list of
+    RepresentationConfig entries; this just builds one per requested
+    layer."""
+    config = pv.IntervenableConfig(
+        representations=[
+            pv.RepresentationConfig(layer=l, component=component, intervention_type=pv.AdditionIntervention)
+            for l in layers
+        ]
+    )
+    return pv.IntervenableModel(config, model)
+
+
+def _layer_from_sorted_key(key: str) -> int:
+    """pyvene's auto-generated intervention keys are named
+    "layer_<N>_comp_<component>_unit_...", e.g.
+    "layer_10_comp_block_output_unit_pos_nunit_1#0" -- this parses the
+    layer index back out, so a {layer: direction} dict can be mapped onto
+    `steerer.sorted_keys` by layer number rather than relying on list
+    order matching construction order (confirmed empirically to match,
+    but parsing the key is more robust to any future pyvene internals
+    change)."""
+    assert key.startswith("layer_"), key
+    return int(key.split("_")[1])
+
+
+def multilayer_source_representations(
+    steerer: pv.IntervenableModel, directions_by_layer: Dict[int, torch.Tensor], alpha: float,
+) -> Dict[str, torch.Tensor]:
+    """Builds the `source_representations` dict `steerer(...)`/
+    `steerer.generate(...)` expect, for a multi-layer steerer (see
+    `build_multilayer_steerer`): `alpha * directions_by_layer[layer]` at
+    each of the steerer's intervention keys, keyed by the layer each key
+    was built for (see `_layer_from_sorted_key`). Every layer the steerer
+    was built with MUST have an entry in `directions_by_layer` -- pass a
+    zero vector (not alpha=0 for that layer alone) for any layer that
+    should get no push, since `alpha` here is a single scalar shared
+    across every layer (matching GER-steer's single per-call alpha
+    sweep -- see ger_steer.py's module docstring on gamma already baking
+    in relative per-layer strength, so the sweep's alpha is a uniform
+    multiplier on top of that, not an independent per-layer knob)."""
+    model = steerer.model
+    out = {}
+    for key in steerer.sorted_keys:
+        layer = _layer_from_sorted_key(key)
+        direction = directions_by_layer[layer]
+        out[key] = (alpha * direction).to(model.dtype).to(model.device)
+    return out
+
+
 @torch.no_grad()
 def steer_generate(
     steerer: pv.IntervenableModel,
@@ -53,6 +107,7 @@ def steer_generate(
     max_new_tokens: int = 64,
     temperature: float = 0.0,
     seed: int = 42,
+    source_representations_override: Optional[Dict[str, torch.Tensor]] = None,
 ) -> torch.Tensor:
     """Generate a continuation for `prompt`, adding `alpha * direction` to
     every generated token's residual stream at the steerer's layer.
@@ -60,6 +115,18 @@ def steer_generate(
     `direction` should be unit-norm (not renormalized here); pass `None` or
     `alpha=0.0` for an unsteered generation. Returns the generated token ids
     (prompt excluded).
+
+    `source_representations_override`: if given, used VERBATIM as the
+    `source_representations` dict instead of building one from `direction`
+    -- for a multi-layer steerer (build_multilayer_steerer), where a
+    single `direction` tensor can't express "a different vector per
+    layer"; the caller (e.g. steering_prob_metrics.py's explanation_ppl,
+    for GER-steer -- see ger_steer.py) builds this via
+    steering.multilayer_source_representations instead. `direction`/
+    `alpha` are ignored when this is given (except alpha==0.0, which
+    still takes the unsteered-generate path -- a multi-layer caller
+    should just pass alpha=0.0 directly rather than an override for the
+    baseline case).
     """
     torch.manual_seed(seed)
     model = steerer.model
@@ -74,14 +141,17 @@ def steer_generate(
         gen_kwargs["temperature"] = temperature
         gen_kwargs["top_p"] = 0.95
 
-    if direction is None or alpha == 0.0:
+    if alpha == 0.0 or (direction is None and source_representations_override is None):
         out = model.generate(**inputs, **gen_kwargs)
     else:
-        source_repr = (alpha * direction).to(model.dtype).to(model.device)
-        intervention_key = steerer.sorted_keys[0]
+        if source_representations_override is not None:
+            source_repr = source_representations_override
+        else:
+            intervention_key = steerer.sorted_keys[0]
+            source_repr = {intervention_key: (alpha * direction).to(model.dtype).to(model.device)}
         _, out = steerer.generate(
             base=inputs,
-            source_representations={intervention_key: source_repr},
+            source_representations=source_repr,
             intervene_on_prompt=False,
             **gen_kwargs,
         )

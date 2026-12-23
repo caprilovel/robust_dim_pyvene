@@ -1,0 +1,64 @@
+{
+  "dataset": "refusal",
+  "noise_type": "label_flip",
+  "seed_mode": "oracle_clean",
+  "seed_size": 30,
+  "rows": [
+    {
+      "noise_frac": 0.1,
+      "noisy_plain_angle_deg": 5.228696346282959,
+      "robust_dim_tau2_angle_deg": 4.99253511428833,
+      "robust_dim_cosine_angle_deg": 5.542487621307373,
+      "anchor_only_angle_deg": 17.126657485961914,
+      "anchored_reweighting_angle_deg": 18.73069953918457
+    },
+    {
+      "noise_frac": 0.2,
+      "noisy_plain_angle_deg": 8.64565658569336,
+      "robust_dim_tau2_angle_deg": 9.06808853149414,
+      "robust_dim_cosine_angle_deg": 7.426766872406006,
+      "anchor_only_angle_deg": 22.111698150634766,
+      "anchored_reweighting_angle_deg": 19.234729766845703
+    },
+    {
+      "noise_frac": 0.3,
+      "noisy_plain_angle_deg": 13.20256519317627,
+      "robust_dim_tau2_angle_deg": 13.113572120666504,
+      "robust_dim_cosine_angle_deg": 11.132857322692871,
+      "anchor_only_angle_deg": 21.39875030517578,
+      "anchored_reweighting_angle_deg": 20.06670570373535
+    },
+    {
+      "noise_frac": 0.35,
+      "noisy_plain_angle_deg": 19.7545108795166,
+      "robust_dim_tau2_angle_deg": 19.25950050354004,
+      "robust_dim_cosine_angle_deg": 14.645139694213867,
+      "anchor_only_angle_deg": 25.429771423339844,
+      "anchored_reweighting_angle_deg": 15.758796691894531
+    },
+    {
+      "noise_frac": 0.4,
+      "noisy_plain_angle_deg": 34.77543640136719,
+      "robust_dim_tau2_angle_deg": 33.63778305053711,
+      "robust_dim_cosine_angle_deg": 26.150131225585938,
+      "anchor_only_angle_deg": 35.62091064453125,
+      "anchored_reweighting_angle_deg": 9.035833358764648
+    },
+    {
+      "noise_frac": 0.45,
+      "noisy_plain_angle_deg": 64.80215454101562,
+      "robust_dim_tau2_angle_deg": 64.54376220703125,
+      "robust_dim_cosine_angle_deg": 58.67337417602539,
+      "anchor_only_angle_deg": 37.120635986328125,
+      "anchored_reweighting_angle_deg": 20.511442184448242
+    },
+    {
+      "noise_frac": 0.5,
+      "noisy_plain_angle_deg": 127.15723419189453,
+      "robust_dim_tau2_angle_deg": 127.02986907958984,
+      "robust_dim_cosine_angle_deg": 131.5750732421875,
+      "anchor_only_angle_deg": 33.06675338745117,
+      "anchored_reweighting_angle_deg": 22.056005477905273
+    }
+  ]
+}

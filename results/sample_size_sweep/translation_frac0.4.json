@@ -1,0 +1,84 @@
+{
+  "dataset": "translation",
+  "noise_type": "cross_lingual",
+  "noise_frac": 0.4,
+  "estimators": [
+    "plain",
+    "tau2",
+    "cosine",
+    "coord_mom"
+  ],
+  "pool_n": 320,
+  "rows": [
+    {
+      "n": 10,
+      "plain_angle_deg": 73.66461181640625,
+      "tau2_angle_deg": 80.87147521972656,
+      "cosine_angle_deg": 73.87316131591797,
+      "coord_mom_angle_deg": 58.611454010009766
+    },
+    {
+      "n": 20,
+      "plain_angle_deg": 44.00289535522461,
+      "tau2_angle_deg": 80.76712036132812,
+      "cosine_angle_deg": 41.55732727050781,
+      "coord_mom_angle_deg": 59.87833786010742
+    },
+    {
+      "n": 30,
+      "plain_angle_deg": 33.079833984375,
+      "tau2_angle_deg": 75.51887512207031,
+      "cosine_angle_deg": 37.837989807128906,
+      "coord_mom_angle_deg": 42.20341491699219
+    },
+    {
+      "n": 50,
+      "plain_angle_deg": 44.601654052734375,
+      "tau2_angle_deg": 83.15520477294922,
+      "cosine_angle_deg": 43.485904693603516,
+      "coord_mom_angle_deg": 48.134708404541016
+    },
+    {
+      "n": 75,
+      "plain_angle_deg": 34.646881103515625,
+      "tau2_angle_deg": 85.72615814208984,
+      "cosine_angle_deg": 39.577545166015625,
+      "coord_mom_angle_deg": 32.06339645385742
+    },
+    {
+      "n": 100,
+      "plain_angle_deg": 40.747623443603516,
+      "tau2_angle_deg": 85.6574935913086,
+      "cosine_angle_deg": 42.74150848388672,
+      "coord_mom_angle_deg": 40.86616134643555
+    },
+    {
+      "n": 150,
+      "plain_angle_deg": 42.63636016845703,
+      "tau2_angle_deg": 85.37178039550781,
+      "cosine_angle_deg": 42.07875061035156,
+      "coord_mom_angle_deg": 46.083030700683594
+    },
+    {
+      "n": 200,
+      "plain_angle_deg": 40.39825439453125,
+      "tau2_angle_deg": 84.7649917602539,
+      "cosine_angle_deg": 41.44013595581055,
+      "coord_mom_angle_deg": 53.5193977355957
+    },
+    {
+      "n": 300,
+      "plain_angle_deg": 36.17750930786133,
+      "tau2_angle_deg": 80.9085693359375,
+      "cosine_angle_deg": 37.97874450683594,
+      "coord_mom_angle_deg": 33.7999153137207
+    },
+    {
+      "n": 320,
+      "plain_angle_deg": 35.361534118652344,
+      "tau2_angle_deg": 80.58799743652344,
+      "cosine_angle_deg": 37.81564712524414,
+      "coord_mom_angle_deg": 40.25872802734375
+    }
+  ]
+}

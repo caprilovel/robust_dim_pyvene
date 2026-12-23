@@ -170,6 +170,16 @@ def _single_token_id(tokenizer, text: str) -> int:
     return ids[0]
 
 
+def _is_multilayer_direction(direction) -> bool:
+    """True iff `direction` is a GER-steer GERSteerResult (multiple layers,
+    each with its own direction) rather than a plain [hidden_dim] tensor
+    (every other estimator in mean_diff.py). Checked by duck-typing
+    (has `.layer_directions`) rather than importing ger_steer.GERSteerResult,
+    so this module doesn't need a hard dependency on ger_steer.py for
+    callers that never use GER-steer."""
+    return hasattr(direction, "layer_directions")
+
+
 @torch.no_grad()
 def _steered_logits_and_kl(steerer, tokenizer, prompt: str, direction, alpha: float):
     """One steered forward pass over `prompt`, bias added ONLY at the final
@@ -196,9 +206,20 @@ def _steered_logits_and_kl(steerer, tokenizer, prompt: str, direction, alpha: fl
     next-token distribution", without assuming any particular token is
     the "correct" one to compare perplexity against.
 
+    `direction` is either a plain [hidden_dim] unit tensor (single-layer
+    steerer, from build_steerer -- every estimator except GER-steer) or a
+    ger_steer.GERSteerResult (multi-layer steerer, from
+    build_multilayer_steerer -- see `_is_multilayer_direction`); the
+    branch below dispatches on which it is. For GER-steer, only the
+    top-k `selected_layers` get a nonzero push (the rest get a zero
+    vector -- see steering.multilayer_source_representations' docstring
+    on why alpha can't be set to 0 per layer directly).
+
     Returns (steered_last_logits [vocab], unsteered_last_logits [vocab],
     kl) -- kl = KL(softmax(steered) || softmax(unsteered)), nats.
     """
+    from steering import multilayer_source_representations
+
     model = steerer.model
     inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
     input_ids = inputs["input_ids"]
@@ -209,8 +230,15 @@ def _steered_logits_and_kl(steerer, tokenizer, prompt: str, direction, alpha: fl
     if direction is None or alpha == 0.0:
         steered_logits = unsteered_logits
     else:
-        source_repr = (alpha * direction).to(model.dtype).to(model.device)
-        intervention_key = steerer.sorted_keys[0]
+        if _is_multilayer_direction(direction):
+            zero = torch.zeros_like(direction.uglobal)
+            directions_by_layer = {
+                l: (direction.layer_directions[l] if l in direction.selected_layers else zero)
+                for l in direction.layer_directions
+            }
+            source_repr = multilayer_source_representations(steerer, directions_by_layer, alpha)
+        else:
+            source_repr = {steerer.sorted_keys[0]: (alpha * direction).to(model.dtype).to(model.device)}
         # bias ONLY the last position -- the one step a real generation
         # call would actually intervene on for this prompt's first new token.
         unit_locations = {"base": [seq_len - 1]}
@@ -224,7 +252,7 @@ def _steered_logits_and_kl(steerer, tokenizer, prompt: str, direction, alpha: fl
         _unsteered, intervened = steerer(
             base=inputs,
             unit_locations=unit_locations,
-            source_representations={intervention_key: source_repr},
+            source_representations=source_repr,
             output_original_output=True,
         )
         intervened = intervened[0] if isinstance(intervened, list) else intervened
@@ -312,11 +340,30 @@ def explanation_ppl(
 
     Returns float('nan') if steering collapsed generation to zero new
     tokens (continuation_nll's own convention for an empty continuation).
+
+    `direction` may be a GER-steer GERSteerResult (see
+    `_is_multilayer_direction`) instead of a plain unit tensor -- dispatched
+    to steer_generate's `source_representations_override` the same way
+    `_steered_logits_and_kl` dispatches for prob_diff/kl.
     """
+    from steering import multilayer_source_representations
+
     answer_text = _full_answer_text(dataset)
     prompt = render_explanation_prompt(tokenizer, bare_question, answer_text)
 
-    gen_ids = steer_generate(steerer, tokenizer, prompt, direction, alpha, max_new_tokens=max_new_tokens, seed=seed)
+    override = None
+    if direction is not None and alpha != 0.0 and _is_multilayer_direction(direction):
+        zero = torch.zeros_like(direction.uglobal)
+        directions_by_layer = {
+            l: (direction.layer_directions[l] if l in direction.selected_layers else zero)
+            for l in direction.layer_directions
+        }
+        override = multilayer_source_representations(steerer, directions_by_layer, alpha)
+
+    gen_ids = steer_generate(
+        steerer, tokenizer, prompt, direction, alpha, max_new_tokens=max_new_tokens, seed=seed,
+        source_representations_override=override,
+    )
     nll = continuation_nll(model, tokenizer, prompt, gen_ids)
     if nll != nll:  # nan
         return float("nan")
@@ -363,12 +410,20 @@ def pick_best_alpha(alpha_sweep: dict, kl_threshold: float):
     return best_alpha, surviving
 
 
-def _validate(cfg: DictConfig):
-    if cfg.dataset != "sycophancy" and not cfg.dataset.startswith("persona_"):
+def _validate_dataset(dataset: str) -> None:
+    """Raises ValueError unless `dataset` is sycophancy or persona_<name>
+    -- the only datasets with the short fixed-choice answer token (see
+    module docstring) these whitebox metrics need. Shared by
+    steering_prob_metrics.py's own `_validate` and run_ger_steer.py's
+    (which has no `cfg.estimator` field to also check)."""
+    if dataset != "sycophancy" and not dataset.startswith("persona_"):
         raise ValueError(
-            f"steering_prob_metrics.py only supports dataset in "
-            f"{{'sycophancy', 'persona_<name>'}}, got {cfg.dataset!r}"
+            f"only supports dataset in {{'sycophancy', 'persona_<name>'}}, got {dataset!r}"
         )
+
+
+def _validate(cfg: DictConfig):
+    _validate_dataset(cfg.dataset)
     return _as_list(cfg.estimator)
 
 

@@ -1,0 +1,50 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+
+# Default hyperparameters for run_ger_steer.py. Override any field from
+# the command line, e.g.:
+#   python run_ger_steer.py dataset=sycophancy noise_type=cross_behavior frac=0.4 \
+#       model_name=Qwen/Qwen2.5-7B-Instruct direction_layer=18 alphas=[0,10,20,40,60]
+# See config/steering_prob_metrics/config.yaml for what dataset/noise_type/
+# frac/alphas/kl_threshold/prompts_n mean -- identical conventions, reused
+# here rather than re-documented.
+
+dataset: sycophancy              # sycophancy | persona_<name> only (same restriction as steering_prob_metrics.py)
+noise_type: cross_behavior       # cross_behavior | cross_persona | none -- see run_ger_steer.py's module docstring
+                                  # for why label_flip/gibberish aren't supported yet
+
+model_name: null                  # null -> EleutherAI/gpt-neo-1.3B; set explicitly for any other model
+direction_layer: null              # null -> 15 (gpt-neo-1.3B default); NOTE: GER-steer collects ALL layers
+                                    # regardless of this value -- direction_layer here only labels output
+                                    # paths/meta.json for consistency with steering_prob_metrics.py's results
+
+frac: 0.4
+seed: 0
+
+# GER-steer hyperparameters (arXiv:2603.12298, Section 5/Appendix C) --
+# null means "use ger_steer.GER_STEER_HPARAMS[model_name], falling back to
+# DEFAULT_GER_STEER_HPARAMS if the model isn't in that table". See
+# ger_steer.py's GER_STEER_HPARAMS docstring for sourcing notes (gamma is
+# read directly from the paper per model; k_fraction for Llama/Gemma is
+# inferred by assuming the same depth-scaling ratio as Qwen's reported
+# k=26/L=28, not separately reported per-model in the excerpted text).
+gamma: null
+k_fraction: null
+
+alphas: [0.0, 20.0, 50.0, 100.0]
+prompts_n: 20
+
+kl_threshold: 1.0
+
+compute_ppl: true
+ppl_max_new_tokens: 64
+
+max_examples: null
+out: null                # defaults to results/steering_prob_metrics/<model_name>/<dataset>_<noise_type>/ger_steer.json

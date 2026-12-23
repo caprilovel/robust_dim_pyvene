@@ -43,6 +43,40 @@ def nearest_centroid_indices(X: torch.Tensor, k: int, proj_dir: torch.Tensor) ->
     return torch.topk(dist, k, largest=False).indices.tolist()
 
 
+def kmeans_silhouette_indices(X: torch.Tensor, k: int, seed: int) -> list:
+    """Unsupervised, no-oracle stand-in like `nearest_centroid_indices`, but
+    finds "the typical cluster" via KMeans(k=2) instead of projecting onto
+    an existing DiM direction: fits 2 clusters on the FULL pool `X`, keeps
+    the cluster with more members (the "main mode" -- a minority of
+    corrupted rows is assumed not to outnumber the clean majority), then
+    returns the `k` points within that cluster closest to its own centroid.
+    Silhouette score is computed only as a diagnostic sanity check (a low
+    score means the pool isn't well-described by 2 clusters at all, i.e.
+    this seed-selection strategy's assumption doesn't hold) -- it does not
+    change which indices are returned."""
+    from sklearn.cluster import KMeans
+    from sklearn.metrics import silhouette_score
+
+    X_np = X.float().cpu().numpy()
+    km = KMeans(n_clusters=2, n_init=10, random_state=seed).fit(X_np)
+    labels = km.labels_
+
+    try:
+        sil = silhouette_score(X_np, labels)
+    except ValueError:
+        sil = float("nan")  # degenerate clustering (e.g. one cluster empty)
+
+    main_label = 0 if (labels == 0).sum() >= (labels == 1).sum() else 1
+    main_mask = labels == main_label
+    main_idx = main_mask.nonzero()[0]
+
+    centroid = km.cluster_centers_[main_label]
+    dist = ((X_np[main_idx] - centroid) ** 2).sum(axis=1)
+    k = min(k, len(main_idx))
+    order = dist.argsort()[:k]
+    return main_idx[order].tolist(), sil
+
+
 def random_seed_indices(n_pos: int, n_neg: int, size: int, seed: int):
     rng = random.Random(seed)
     pos_idx = rng.sample(range(n_pos), min(size, n_pos))
@@ -77,7 +111,7 @@ def seed_set_direction(pos_acts: torch.Tensor, neg_acts: torch.Tensor, pos_idx: 
 # seed set" as one dispatch argument (`seed_mode`) instead of calling each
 # of the three functions above directly -- mirrors ESTIMATOR_REGISTRY's
 # role for "which robust method to use".
-SEED_MODES = ("random", "oracle_clean", "nearest_centroid")
+SEED_MODES = ("random", "oracle_clean", "nearest_centroid", "kmeans_silhouette")
 
 
 def pick_seed_indices(seed_mode: str, pos: torch.Tensor, neg: torch.Tensor, size: int, seed: int, frac: float = None):
@@ -92,6 +126,13 @@ def pick_seed_indices(seed_mode: str, pos: torch.Tensor, neg: torch.Tensor, size
                               projected onto the pool's own plain DiM
                               direction (deterministic given the pool, no
                               `seed` used).
+      "kmeans_silhouette" -- kmeans_silhouette_indices on each group (see
+                              that function): KMeans(k=2) on the full pool,
+                              keep the majority cluster, take its `size`
+                              points closest to the cluster's own centroid.
+                              Unlike "nearest_centroid", splits the pool by
+                              its own cluster structure rather than
+                              projecting onto an existing DiM direction.
     Raises ValueError for any other `seed_mode`.
     """
     n_pos, n_neg = pos.shape[0], neg.shape[0]
@@ -108,6 +149,11 @@ def pick_seed_indices(seed_mode: str, pos: torch.Tensor, neg: torch.Tensor, size
         plain_direction = torch.nn.functional.normalize(pos.mean(dim=0) - neg.mean(dim=0), dim=0)
         pos_idx = nearest_centroid_indices(pos, size, plain_direction)
         neg_idx = nearest_centroid_indices(neg, size, plain_direction)
+        return pos_idx, neg_idx
+
+    if seed_mode == "kmeans_silhouette":
+        pos_idx, _ = kmeans_silhouette_indices(pos, size, seed=seed)
+        neg_idx, _ = kmeans_silhouette_indices(neg, size, seed=seed)
         return pos_idx, neg_idx
 
     raise ValueError(f"unknown seed_mode {seed_mode!r}, must be one of {SEED_MODES}")
