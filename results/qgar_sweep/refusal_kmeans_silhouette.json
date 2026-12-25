@@ -1,0 +1,68 @@
+{
+  "dataset": "refusal",
+  "noise_type": "label_flip",
+  "seed_mode": "kmeans_silhouette",
+  "seed_size": 30,
+  "qa_size": 30,
+  "qgar_T": 20,
+  "qgar_shrink_step": 0.1,
+  "qgar_patience": 3,
+  "rows": [
+    {
+      "noise_frac": 0.1,
+      "anchor_only_angle_deg": 20.77808380126953,
+      "static_eq15_angle_deg": 19.609683990478516,
+      "qa_quality_angle_deg": 28.389638900756836,
+      "qgar_angle_deg": 19.65574836730957,
+      "qgar_stopped_round": 20
+    },
+    {
+      "noise_frac": 0.2,
+      "anchor_only_angle_deg": 21.31654930114746,
+      "static_eq15_angle_deg": 20.79355812072754,
+      "qa_quality_angle_deg": 73.70295715332031,
+      "qgar_angle_deg": 21.31654930114746,
+      "qgar_stopped_round": 3
+    },
+    {
+      "noise_frac": 0.3,
+      "anchor_only_angle_deg": 20.897245407104492,
+      "static_eq15_angle_deg": 22.291118621826172,
+      "qa_quality_angle_deg": 74.69609069824219,
+      "qgar_angle_deg": 22.52330207824707,
+      "qgar_stopped_round": 20
+    },
+    {
+      "noise_frac": 0.35,
+      "anchor_only_angle_deg": 56.612979888916016,
+      "static_eq15_angle_deg": 50.775691986083984,
+      "qa_quality_angle_deg": 82.04460906982422,
+      "qgar_angle_deg": 39.07121658325195,
+      "qgar_stopped_round": 20
+    },
+    {
+      "noise_frac": 0.4,
+      "anchor_only_angle_deg": 58.3222541809082,
+      "static_eq15_angle_deg": 52.67982482910156,
+      "qa_quality_angle_deg": 89.52397918701172,
+      "qgar_angle_deg": 43.87113952636719,
+      "qgar_stopped_round": 20
+    },
+    {
+      "noise_frac": 0.45,
+      "anchor_only_angle_deg": 106.29439544677734,
+      "static_eq15_angle_deg": 125.34722137451172,
+      "qa_quality_angle_deg": 106.11268615722656,
+      "qgar_angle_deg": 106.29439544677734,
+      "qgar_stopped_round": 3
+    },
+    {
+      "noise_frac": 0.5,
+      "anchor_only_angle_deg": 112.04535675048828,
+      "static_eq15_angle_deg": 122.61786651611328,
+      "qa_quality_angle_deg": 110.46175384521484,
+      "qgar_angle_deg": 136.42813110351562,
+      "qgar_stopped_round": 20
+    }
+  ]
+}

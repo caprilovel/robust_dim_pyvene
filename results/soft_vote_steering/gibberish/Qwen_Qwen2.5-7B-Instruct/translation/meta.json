@@ -1,0 +1,113 @@
+{
+  "dataset": "translation",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layer": 24,
+  "steer_layer": 24,
+  "pooling": "mean_pool",
+  "noise_type": "gibberish",
+  "noise_frac": 0.3,
+  "seed": 0,
+  "n_train_pos": 320,
+  "n_train_neg": 320,
+  "anchor_m_per_class": 10,
+  "direction_sign_note": "pos_in=French (factory pos), neg_in=English (factory neg)",
+  "strengths": [
+    180.0,
+    200.0,
+    220.0,
+    240.0,
+    260.0,
+    280.0,
+    300.0
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "n_prompts": 50,
+  "prompts": "the same 50 prompts, in the same order, as the other methods' files in results/multi_model_steering/Qwen_Qwen2.5-7B-Instruct/translation",
+  "same_setting_other_methods": "results/multi_model_steering/Qwen_Qwen2.5-7B-Instruct/translation",
+  "angle_to_oracle_clean_deg": {
+    "soft_vote": 1.3560963869094849,
+    "plain_noisy_replayed": 1.3560963869094849,
+    "anchor_only_same_anchor": 4.731227397918701,
+    "uncorrupted_rows_only": 1.03948175907135,
+    "oracle_clean": 0.0
+  },
+  "pool_replay_check": {
+    "plain_noisy_angle_deg_replayed": 1.3560963869094849,
+    "plain_noisy_angle_deg_existing_meta": 1.369022011756897,
+    "rows_replaced_pos": 96,
+    "rows_replaced_neg": 96
+  },
+  "unsteered_responses_identical_to_existing_plain_noisy": null,
+  "method_info": {
+    "soft_vote": {
+      "method": "soft anchor vote: a mode of the noisy pool that holds no (pair rule: too few) anchor rows is down-weighted by the posterior probability that it is clean (neutral prior 0.5); direction = weighted mean difference, unit-normalized",
+      "code": "/local/scratch/yao.1300/robust_dim_runs/probes/soft_vote/softvote.py",
+      "rule": "gen_pair_filter",
+      "n_eff_pairs": 320.0,
+      "n_pairs": 320,
+      "log": [],
+      "anchor": "10 sentence pairs clean on both sides, random.Random(seed).sample",
+      "anchor_pos_idx": [
+        200,
+        219,
+        25,
+        129,
+        267,
+        254,
+        209,
+        150,
+        247,
+        186
+      ],
+      "anchor_neg_idx": [
+        200,
+        219,
+        25,
+        129,
+        267,
+        254,
+        209,
+        150,
+        247,
+        186
+      ],
+      "n_corrupt_in_anchor": 0,
+      "mean_weight_on_replaced_rows": 0.9999999403953552,
+      "mean_weight_on_clean_rows": 1.0,
+      "angle_over_other_anchor_draws": {
+        "n_draws": 20,
+        "draw_seeds": "1001..1020",
+        "mean": 2.5527675211429597,
+        "min": 1.3560963869094849,
+        "max": 4.777498245239258,
+        "n_acted": 9,
+        "anchor_only_mean": 6.112264966964721,
+        "angles": [
+          4.375421524047852,
+          4.574059963226318,
+          1.3560963869094849,
+          3.759891986846924,
+          1.3560963869094849,
+          1.3560963869094849,
+          1.3560963869094849,
+          1.3560963869094849,
+          4.602875709533691,
+          4.591285705566406,
+          1.3560963869094849,
+          1.3560963869094849,
+          1.3560963869094849,
+          2.343932628631592,
+          4.682408332824707,
+          2.4309160709381104,
+          1.3560963869094849,
+          4.777498245239258,
+          1.3560963869094849,
+          1.3560963869094849
+        ]
+      }
+    }
+  },
+  "run": "soft_vote_steering.py (one process per setting)"
+}

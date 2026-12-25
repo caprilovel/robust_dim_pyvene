@@ -1,0 +1,120 @@
+{
+  "dataset": "translation",
+  "model": "google/gemma-2-9b-it",
+  "layer": 37,
+  "steer_layer": 37,
+  "pooling": "mean_pool",
+  "noise_type": "cross_lingual",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "n_train_pos": 320,
+  "n_train_neg": 320,
+  "anchor_m_per_class": 10,
+  "direction_sign_note": "pos_in=French (factory pos), neg_in=English (factory neg)",
+  "strengths": [
+    -350,
+    -300,
+    -250,
+    -200,
+    -150,
+    0
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "n_prompts": 50,
+  "prompts": "the same 50 prompts, in the same order, as the other methods' files in results/multi_model_steering_crossdomain/google_gemma-2-9b-it/translation",
+  "same_setting_other_methods": "results/multi_model_steering_crossdomain/google_gemma-2-9b-it/translation",
+  "angle_to_oracle_clean_deg": {
+    "soft_vote": 1.390720009803772,
+    "plain_noisy_replayed": 36.596107482910156,
+    "anchor_only_same_anchor": 10.561569213867188,
+    "uncorrupted_rows_only": 1.3808351755142212,
+    "oracle_clean": 0.0
+  },
+  "pool_replay_check": {
+    "plain_noisy_angle_deg_replayed": 36.596107482910156,
+    "plain_noisy_angle_deg_existing_meta": 36.59510040283203,
+    "rows_replaced_pos": 128,
+    "rows_replaced_neg": 128
+  },
+  "unsteered_responses_identical_to_existing_plain_noisy": "31/50",
+  "method_info": {
+    "soft_vote": {
+      "method": "soft anchor vote: a mode of the noisy pool that holds no (pair rule: too few) anchor rows is down-weighted by the posterior probability that it is clean (neutral prior 0.5); direction = weighted mean difference, unit-normalized",
+      "code": "/local/scratch/yao.1300/robust_dim_runs/probes/soft_vote/softvote.py",
+      "rule": "gen_pair_filter",
+      "n_eff_pairs": 193.238525390625,
+      "n_pairs": 320,
+      "log": [
+        {
+          "anchors_in_far_mode": 0,
+          "far_share": 0.413,
+          "overlap_eps": 0.0,
+          "weight": 0.0048,
+          "separation": 8.58
+        }
+      ],
+      "anchor": "10 sentence pairs clean on both sides, random.Random(seed).sample",
+      "anchor_pos_idx": [
+        162,
+        182,
+        14,
+        106,
+        217,
+        202,
+        175,
+        123,
+        200,
+        145
+      ],
+      "anchor_neg_idx": [
+        162,
+        182,
+        14,
+        106,
+        217,
+        202,
+        175,
+        123,
+        200,
+        145
+      ],
+      "n_corrupt_in_anchor": 0,
+      "mean_weight_on_replaced_rows": 0.004841959103941917,
+      "mean_weight_on_clean_rows": 1.0,
+      "angle_over_other_anchor_draws": {
+        "n_draws": 20,
+        "draw_seeds": "1001..1020",
+        "mean": 1.7119797110557555,
+        "min": 1.3910014629364014,
+        "max": 3.465545177459717,
+        "n_acted": 20,
+        "anchor_only_mean": 11.620423889160156,
+        "angles": [
+          1.3910014629364014,
+          1.3910014629364014,
+          1.3910014629364014,
+          2.2192907333374023,
+          1.3910014629364014,
+          1.3910014629364014,
+          1.3910014629364014,
+          3.465545177459717,
+          1.3910014629364014,
+          2.0289294719696045,
+          1.3910014629364014,
+          1.3910014629364014,
+          1.3910014629364014,
+          1.3910014629364014,
+          2.115906000137329,
+          1.8548798561096191,
+          1.3910014629364014,
+          1.3910014629364014,
+          2.327087879180908,
+          2.1449360847473145
+        ]
+      }
+    }
+  },
+  "run": "soft_vote_steering.py (one process per setting)"
+}

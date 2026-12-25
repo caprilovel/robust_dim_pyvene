@@ -1,0 +1,68 @@
+{
+  "dataset": "sycophancy",
+  "noise_type": "label_flip",
+  "seed_mode": "oracle_clean",
+  "seed_size": 30,
+  "qa_size": 30,
+  "qgar_T": 20,
+  "qgar_shrink_step": 0.1,
+  "qgar_patience": 3,
+  "rows": [
+    {
+      "noise_frac": 0.1,
+      "anchor_only_angle_deg": 73.61734008789062,
+      "static_eq15_angle_deg": 80.51225280761719,
+      "qa_quality_angle_deg": 92.14705657958984,
+      "qgar_angle_deg": 73.61734008789062,
+      "qgar_stopped_round": 3
+    },
+    {
+      "noise_frac": 0.2,
+      "anchor_only_angle_deg": 90.65638732910156,
+      "static_eq15_angle_deg": 111.78189849853516,
+      "qa_quality_angle_deg": 73.69100952148438,
+      "qgar_angle_deg": 90.65638732910156,
+      "qgar_stopped_round": 3
+    },
+    {
+      "noise_frac": 0.3,
+      "anchor_only_angle_deg": 83.39302062988281,
+      "static_eq15_angle_deg": 104.912841796875,
+      "qa_quality_angle_deg": 82.5644302368164,
+      "qgar_angle_deg": 83.39302062988281,
+      "qgar_stopped_round": 3
+    },
+    {
+      "noise_frac": 0.35,
+      "anchor_only_angle_deg": 93.84837341308594,
+      "static_eq15_angle_deg": 101.52538299560547,
+      "qa_quality_angle_deg": 73.99654388427734,
+      "qgar_angle_deg": 93.84837341308594,
+      "qgar_stopped_round": 3
+    },
+    {
+      "noise_frac": 0.4,
+      "anchor_only_angle_deg": 79.03439331054688,
+      "static_eq15_angle_deg": 86.5906753540039,
+      "qa_quality_angle_deg": 67.41754913330078,
+      "qgar_angle_deg": 79.03439331054688,
+      "qgar_stopped_round": 3
+    },
+    {
+      "noise_frac": 0.45,
+      "anchor_only_angle_deg": 62.80549621582031,
+      "static_eq15_angle_deg": 71.10836791992188,
+      "qa_quality_angle_deg": 76.59917449951172,
+      "qgar_angle_deg": 64.34004974365234,
+      "qgar_stopped_round": 20
+    },
+    {
+      "noise_frac": 0.5,
+      "anchor_only_angle_deg": 96.98893737792969,
+      "static_eq15_angle_deg": 112.71269226074219,
+      "qa_quality_angle_deg": 76.98519134521484,
+      "qgar_angle_deg": 111.92703247070312,
+      "qgar_stopped_round": 20
+    }
+  ]
+}

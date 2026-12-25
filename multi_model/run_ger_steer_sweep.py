@@ -92,15 +92,21 @@ def run_for_model(model_name: str, datasets, seeds):
             print(f"  selected_layers ({len(result.selected_layers)}/{len(result.layer_directions)}): {result.selected_layers}")
 
             steerer = build_multilayer_steerer(model, layers=list(result.layer_directions.keys()))
-            prompts = spec.make_prompts(factory, PROMPTS_N)
+            prompts = spec.make_prompts(factory, PROMPTS_N, tokenizer=tokenizer)
+            prompt_answer_tokens = (
+                spec.make_prompt_answer_tokens(factory, PROMPTS_N) if spec.make_prompt_answer_tokens is not None else None
+            )
+            bare_questions = (
+                spec.make_bare_questions(factory, PROMPTS_N) if spec.make_bare_questions is not None else prompts
+            )
 
-            alpha_sweep = sweep_alphas(steerer, tokenizer, prompts, result, alphas, dataset)
+            alpha_sweep = sweep_alphas(steerer, tokenizer, prompts, result, alphas, dataset, prompt_answer_tokens=prompt_answer_tokens)
             best_alpha, surviving = pick_best_alpha(alpha_sweep, KL_THRESHOLD)
 
             if COMPUTE_PPL:
                 ppl_sweep = sweep_alphas_ppl(
-                    model, tokenizer, steerer, prompts, dataset, result, alphas,
-                    max_new_tokens=PPL_MAX_NEW_TOKENS, seed=seed,
+                    model, tokenizer, steerer, bare_questions, dataset, result, alphas,
+                    max_new_tokens=PPL_MAX_NEW_TOKENS, seed=seed, prompt_answer_tokens=prompt_answer_tokens,
                 )
                 for a, v in alpha_sweep.items():
                     v["ppl"] = ppl_sweep[a]

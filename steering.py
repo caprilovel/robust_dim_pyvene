@@ -7,6 +7,37 @@ import torch
 import pyvene as pv
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
+
+def _tokenize_prompt(tokenizer: PreTrainedTokenizerBase, prompt: str, is_chat_rendered: bool = False):
+    """Tokenizes `prompt`.
+
+    `is_chat_rendered=True` means `prompt` was already produced by THIS
+    tokenizer's own `apply_chat_template` (steering_prob_metrics.py's
+    render_explanation_prompt / multi_model.dataset_specs._render_persona_
+    prompt, when a chat_template is available) and so already contains its
+    model's special tokens as literal text (e.g. Llama-3.1's
+    "<|begin_of_text|>", Gemma-2's "<bos>") -- tokenizing it again with the
+    default `add_special_tokens=True` duplicates that token. Verified
+    empirically: Llama-3.1-8B-Instruct's resulting sequence starts
+    ['<|begin_of_text|>', '<|begin_of_text|>', '<|start_header_id|>', ...],
+    Gemma-2 duplicates '<bos>' the same way -- shifting every position
+    index by one and feeding the model a prompt shape it never saw in
+    training. `is_chat_rendered=False` (the default) is for plain,
+    un-rendered text -- every other prompt in this repo (refusal/
+    sycophancy/translation's make_prompts, and persona/explanation's own
+    plain-text fallback for tokenizers with no chat_template), which still
+    needs `add_special_tokens=True` to get its BOS/equivalent at all, even
+    on a model whose tokenizer HAS a chat_template (e.g. refusal run on
+    Llama-3.1-8B-Instruct with its own un-rendered prompt convention) --
+    so the dispatch must be keyed on whether THIS STRING was rendered, not
+    on whether the tokenizer merely has a chat_template available.
+
+    Qwen's chat template has no literal BOS string, so passing
+    `is_chat_rendered=True` for a Qwen prompt is a safe no-op (no token to
+    duplicate) even though it isn't strictly necessary there.
+    """
+    return tokenizer(prompt, return_tensors="pt", add_special_tokens=not is_chat_rendered)
+
 # --- Steering-vector comparison via actual generation ------------------------
 #
 # Ported from the sibling dim_angle_analysis repo's steering_eval.py. Compares
@@ -108,6 +139,7 @@ def steer_generate(
     temperature: float = 0.0,
     seed: int = 42,
     source_representations_override: Optional[Dict[str, torch.Tensor]] = None,
+    is_chat_rendered: bool = False,
 ) -> torch.Tensor:
     """Generate a continuation for `prompt`, adding `alpha * direction` to
     every generated token's residual stream at the steerer's layer.
@@ -127,10 +159,15 @@ def steer_generate(
     still takes the unsteered-generate path -- a multi-layer caller
     should just pass alpha=0.0 directly rather than an override for the
     baseline case).
+
+    `is_chat_rendered`: pass True iff `prompt` was already produced by this
+    tokenizer's own `apply_chat_template` (e.g. explanation_ppl's
+    render_explanation_prompt output) -- see `_tokenize_prompt`'s docstring
+    for why that avoids a duplicated BOS/special token on Llama-3.1/Gemma-2.
     """
     torch.manual_seed(seed)
     model = steerer.model
-    inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+    inputs = _tokenize_prompt(tokenizer, prompt, is_chat_rendered=is_chat_rendered).to(model.device)
 
     gen_kwargs = dict(
         max_new_tokens=max_new_tokens,
@@ -166,14 +203,22 @@ def continuation_nll(
     tokenizer: PreTrainedTokenizerBase,
     prompt: str,
     gen_ids: torch.Tensor,
+    is_chat_rendered: bool = False,
 ) -> float:
     """Mean per-token NLL of an already-generated continuation, scored under
     the plain (unsteered) model -- a proxy for how much the steered
-    generation still looks like plausible unsteered text."""
+    generation still looks like plausible unsteered text.
+
+    `is_chat_rendered`: see `steer_generate`'s docstring -- MUST match
+    whatever was passed there for the same `prompt`, or `prompt_ids.shape`
+    (and therefore `n_prompt`, and therefore which logits/targets this
+    scores NLL on) silently disagrees with what was actually generated
+    against.
+    """
     if gen_ids.shape[0] == 0:
         return float("nan")
 
-    prompt_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(model.device)
+    prompt_ids = _tokenize_prompt(tokenizer, prompt, is_chat_rendered=is_chat_rendered).input_ids.to(model.device)
     full_ids = torch.cat([prompt_ids, gen_ids.unsqueeze(0).to(model.device)], dim=1)
     logits = model(full_ids).logits
 

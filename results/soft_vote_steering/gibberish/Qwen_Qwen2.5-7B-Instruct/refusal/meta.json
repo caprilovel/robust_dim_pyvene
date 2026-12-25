@@ -1,0 +1,127 @@
+{
+  "dataset": "refusal",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layer": 25,
+  "steer_layer": 25,
+  "pooling": "last_token",
+  "noise_type": "gibberish",
+  "noise_frac": 0.3,
+  "seed": 0,
+  "n_train_pos": 208,
+  "n_train_neg": 208,
+  "anchor_m_per_class": 10,
+  "direction_sign_note": "pos_in=harmful (factory neg), neg_in=harmless (factory pos)",
+  "strengths": [
+    -300.0,
+    -200.0,
+    -100.0,
+    -50.0,
+    0.0,
+    50.0,
+    100.0,
+    200.0,
+    300.0
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "n_prompts": 50,
+  "prompts": "the same 50 prompts, in the same order, as the other methods' files in results/multi_model_steering/Qwen_Qwen2.5-7B-Instruct/refusal",
+  "same_setting_other_methods": "results/multi_model_steering/Qwen_Qwen2.5-7B-Instruct/refusal",
+  "angle_to_oracle_clean_deg": {
+    "soft_vote": 5.991161346435547,
+    "plain_noisy_replayed": 8.686341285705566,
+    "anchor_only_same_anchor": 32.51337432861328,
+    "uncorrupted_rows_only": 5.991291522979736,
+    "oracle_clean": 0.0
+  },
+  "pool_replay_check": {
+    "plain_noisy_angle_deg_replayed": 8.686341285705566,
+    "plain_noisy_angle_deg_existing_meta": 8.412885665893555,
+    "rows_replaced_pos": 62,
+    "rows_replaced_neg": 62
+  },
+  "unsteered_responses_identical_to_existing_plain_noisy": "47/50",
+  "method_info": {
+    "soft_vote": {
+      "method": "soft anchor vote: a mode of the noisy pool that holds no (pair rule: too few) anchor rows is down-weighted by the posterior probability that it is clean (neutral prior 0.5); direction = weighted mean difference, unit-normalized",
+      "code": "/local/scratch/yao.1300/robust_dim_runs/probes/soft_vote/softvote.py",
+      "rule": "soft_vote(ordered=True)",
+      "n_eff_pos": 146.10440063476562,
+      "n_eff_neg": 146.10440063476562,
+      "n_pos": 208,
+      "n_neg": 208,
+      "log": [
+        {
+          "kind": "mode",
+          "pc": 0,
+          "share_pos": 0.298,
+          "share_neg": 0.298,
+          "weight": 0.0008,
+          "separation": 5.12,
+          "certified_clean_separation": 3.56
+        }
+      ],
+      "anchor": "robustness.seed_sets.pick_seed_indices('oracle_clean', size=10, seed=seed, noise_type=...)",
+      "anchor_pos_idx": [
+        147,
+        160,
+        13,
+        95,
+        188,
+        181,
+        153,
+        110,
+        178,
+        134
+      ],
+      "anchor_neg_idx": [
+        78,
+        182,
+        46,
+        100,
+        35,
+        90,
+        190,
+        50,
+        109,
+        36
+      ],
+      "n_corrupt_in_anchor": 0,
+      "mean_weight_on_replaced_rows": 0.0008422179568198419,
+      "mean_weight_on_clean_rows": 1.0,
+      "angle_over_other_anchor_draws": {
+        "n_draws": 20,
+        "draw_seeds": "1001..1020",
+        "mean": 5.991161346435547,
+        "min": 5.991161346435547,
+        "max": 5.991161346435547,
+        "n_acted": 20,
+        "anchor_only_mean": 33.66197204589844,
+        "angles": [
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547,
+          5.991161346435547
+        ]
+      }
+    }
+  },
+  "run": "soft_vote_steering.py (one process per setting)"
+}

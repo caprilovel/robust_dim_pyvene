@@ -1,0 +1,213 @@
+{
+  "dataset": "translation",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "noise_type": "cross_lingual",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "n_train_pos": 320,
+  "n_train_neg": 320,
+  "direction_sign_note": "pos_in=French (factory pos), neg_in=English (factory neg)",
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "prompts": "the same 50 prompts, in the same order, as the other methods' files in results/multi_model_steering_crossdomain/meta-llama_Llama-3.1-8B-Instruct/translation",
+  "pool_replay_check": {
+    "single_layer_plain_noisy_angle_deg": 37.949764251708984,
+    "existing_meta_plain_noisy_angle_deg": 37.948631286621094,
+    "layer": 28
+  },
+  "same_setting_other_methods": "results/multi_model_steering_crossdomain/meta-llama_Llama-3.1-8B-Instruct/translation",
+  "methods": {
+    "ger_steer": {
+      "method": "GER-steer (arXiv:2603.12298), ger_steer.py",
+      "pooling": "mean_pool over tokens at every layer (collect_all_layers_mean_pooled_activations convention); pos[i]/neg[i] paired by row index",
+      "gamma": 2.5,
+      "k": 30,
+      "k_fraction": 0.9285714285714286,
+      "selected_layers": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "layer_relevance": {
+        "0": 0.008000072091817856,
+        "1": 1.866652011871338,
+        "2": 1.874523401260376,
+        "3": 1.8939330577850342,
+        "4": 1.901317834854126,
+        "5": 1.9028582572937012,
+        "6": 1.931483268737793,
+        "7": 1.939217448234558,
+        "8": 1.9482896327972412,
+        "9": 1.98539137840271,
+        "10": 2.0004515647888184,
+        "11": 2.0169825553894043,
+        "12": 2.0441806316375732,
+        "13": 2.0928592681884766,
+        "14": 2.1621146202087402,
+        "15": 2.223635196685791,
+        "16": 2.5403213500976562,
+        "17": 2.697193145751953,
+        "18": 2.8949732780456543,
+        "19": 3.215550184249878,
+        "20": 3.3501129150390625,
+        "21": 3.949509859085083,
+        "22": 4.262707710266113,
+        "23": 4.938028335571289,
+        "24": 5.537178993225098,
+        "25": 6.002274990081787,
+        "26": 7.794458866119385,
+        "27": 8.519192695617676,
+        "28": 8.828350067138672,
+        "29": 9.706985473632812,
+        "30": 9.928365707397461,
+        "31": 6.603849411010742
+      },
+      "steering": "pyvene AdditionIntervention on block_output of every selected layer at once (alpha * that layer's refined unit direction), generated tokens only (steering.py)",
+      "strengths": [
+        0.0,
+        0.227,
+        0.384,
+        0.44,
+        0.467,
+        0.482
+      ],
+      "strength_unit": "alpha (shared across the selected layers)",
+      "strength_calibration": {
+        "rule": "each nonzero alpha is KL-matched to one strength of this directory's single-layer methods: the alpha at which GER-steer changes the model's next-token distributions as much (mean KL(steered || unsteered) over a 32-token unsteered continuation, steering added at the generated positions) as the single-layer clean DiM direction does at that strength; 0 = unsteered",
+        "n_calibration_prompts": 10,
+        "single_layer": 28,
+        "reference_kl": {
+          "10.0": 0.09071981236338615,
+          "20.0": 1.985680377483368,
+          "30.0": 4.845792627334594,
+          "40.0": 6.098727798461914,
+          "50.0": 6.930177068710327
+        },
+        "matched": [
+          {
+            "existing_strength": 10.0,
+            "ger_alpha": 0.227,
+            "ger_kl": 0.09087506011128425
+          },
+          {
+            "existing_strength": 20.0,
+            "ger_alpha": 0.384,
+            "ger_kl": 2.006288301944733
+          },
+          {
+            "existing_strength": 30.0,
+            "ger_alpha": 0.44,
+            "ger_kl": 5.1722553968429565
+          },
+          {
+            "existing_strength": 40.0,
+            "ger_alpha": 0.467,
+            "ger_kl": 6.439110374450683
+          },
+          {
+            "existing_strength": 50.0,
+            "ger_alpha": 0.482,
+            "ger_kl": 7.034008240699768
+          }
+        ],
+        "notes": {}
+      },
+      "angle_to_clean_pool_ger_deg": {
+        "per_layer": {
+          "0": 32.897708892822266,
+          "1": 14.720845222473145,
+          "2": 14.38685131072998,
+          "3": 13.922303199768066,
+          "4": 13.57071304321289,
+          "5": 13.28709602355957,
+          "6": 13.056598663330078,
+          "7": 12.999378204345703,
+          "8": 12.89769172668457,
+          "9": 12.120747566223145,
+          "10": 11.996625900268555,
+          "11": 11.720605850219727,
+          "12": 11.825966835021973,
+          "13": 11.30979061126709,
+          "14": 10.178191184997559,
+          "15": 9.560201644897461,
+          "16": 8.12794017791748,
+          "17": 8.774604797363281,
+          "18": 9.49144172668457,
+          "19": 10.23946475982666,
+          "20": 12.016079902648926,
+          "21": 12.159786224365234,
+          "22": 12.988397598266602,
+          "23": 13.029010772705078,
+          "24": 14.498910903930664,
+          "25": 14.259657859802246,
+          "26": 13.86985969543457,
+          "27": 14.802604675292969,
+          "28": 15.090780258178711,
+          "29": 14.79384708404541,
+          "30": 17.404386520385742,
+          "31": 37.610958099365234
+        },
+        "mean_over_selected_layers": 13.399683094024658
+      }
+    },
+    "angular_steering": {
+      "method": "Adaptive Angular Steering (arXiv:2510.26243), angular_steering.py",
+      "pooling": "mean_pool of the output of every pre-Attention / pre-MLP normalization module",
+      "candidates": "difference of means at each of those modules (62 candidates; the last block's two dropped, paper Remark 2)",
+      "feature_point": "layer 18 pre-Attention norm",
+      "feature_mean_cosine_to_other_candidates": 0.5755938291549683,
+      "plane": "one fixed plane Span(d_feat, first PC of the candidates), shared by all modules",
+      "steering": "angular_steering.rotate_to_angle (adaptive: only activations with h.d_feat > 0) on the output of every pre-Attention / pre-MLP normalization module of every layer, at every position (prompt and generated tokens) as in the paper's Sec. 5 -- NOT generated-tokens-only like the additive methods in this directory",
+      "strengths": [
+        0.0,
+        30.0,
+        60.0,
+        90.0,
+        120.0,
+        150.0,
+        180.0,
+        210.0,
+        240.0,
+        270.0,
+        300.0,
+        330.0
+      ],
+      "strength_unit": "theta in degrees (0 = aligned with d_feat, 180 = anti-aligned); there is no unsteered point on this axis",
+      "angle_to_clean_pool_deg": {
+        "d_feat": 48.663352966308594,
+        "plane_principal_angles": [
+          42.71459877416622,
+          49.27169450450926
+        ],
+        "clean_pool_feature_point": "layer 19 pre-Attention norm"
+      }
+    }
+  }
+}

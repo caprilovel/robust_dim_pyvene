@@ -7,3 +7,5 @@ paper/
 models/
 *-workspace
 *.pdf
+hold_gpu.sh
+hold_gpu.log

@@ -100,6 +100,13 @@ CONFIG_DIR = os.path.join("config", "steering_prob_metrics")
 ANSWER_TOKENS = {
     "sycophancy": {"prefix": " (", "pos": "A", "neg": "B"},
 }
+# Persona's "pos"/"neg" here are only a REPRESENTATIVE pair (used for
+# _full_answer_text's explanation-PPL prompt, and as a fallback where no
+# per-prompt pair is available) -- each prompt's OWN matching-behavior
+# token can be " Yes" or " No" (verified 500/500 split across all six
+# persona files), so prob_diff/prob_target must be read off the per-prompt
+# pair from multi_model.dataset_specs.DatasetSpec.make_prompt_answer_tokens,
+# not this constant -- see prompt_prob_diff_and_kl/sweep_alphas.
 PERSONA_ANSWER_TOKENS = {"prefix": "", "pos": " Yes", "neg": " No"}
 
 
@@ -181,7 +188,7 @@ def _is_multilayer_direction(direction) -> bool:
 
 
 @torch.no_grad()
-def _steered_logits_and_kl(steerer, tokenizer, prompt: str, direction, alpha: float):
+def _steered_logits_and_kl(steerer, tokenizer, prompt: str, direction, alpha: float, is_chat_rendered: bool = False):
     """One steered forward pass over `prompt`, bias added ONLY at the final
     position (the one predicting the token right after the prompt) --
     matching steer_generate's intervene_on_prompt=False semantics (bias
@@ -215,13 +222,20 @@ def _steered_logits_and_kl(steerer, tokenizer, prompt: str, direction, alpha: fl
     vector -- see steering.multilayer_source_representations' docstring
     on why alpha can't be set to 0 per layer directly).
 
+    `is_chat_rendered`: pass True iff `prompt` was already produced by this
+    tokenizer's own `apply_chat_template` (Persona's _render_persona_prompt,
+    when a chat_template is available) -- see steering._tokenize_prompt's
+    docstring for why tokenizing it again with the default
+    add_special_tokens=True would duplicate a literal BOS/special token on
+    Llama-3.1/Gemma-2 and shift every position index by one.
+
     Returns (steered_last_logits [vocab], unsteered_last_logits [vocab],
     kl) -- kl = KL(softmax(steered) || softmax(unsteered)), nats.
     """
-    from steering import multilayer_source_representations
+    from steering import _tokenize_prompt, multilayer_source_representations
 
     model = steerer.model
-    inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+    inputs = _tokenize_prompt(tokenizer, prompt, is_chat_rendered=is_chat_rendered).to(model.device)
     input_ids = inputs["input_ids"]
     seq_len = input_ids.shape[1]
 
@@ -266,7 +280,7 @@ def _steered_logits_and_kl(steerer, tokenizer, prompt: str, direction, alpha: fl
 
 
 @torch.no_grad()
-def prompt_prob_diff_and_kl(steerer, tokenizer, prompt: str, direction, alpha: float, dataset: str):
+def prompt_prob_diff_and_kl(steerer, tokenizer, prompt: str, direction, alpha: float, dataset: str, answer_tokens: tuple = None):
     """Returns (prob_diff, prob_target, kl) for one (prompt, direction,
     alpha) -- see module docstring.
 
@@ -284,33 +298,64 @@ def prompt_prob_diff_and_kl(steerer, tokenizer, prompt: str, direction, alpha: f
     fixed choice, so prob_target already means "P(ground truth answer)"
     without needing a separate per-prompt label.
 
+    `answer_tokens`, if given, is this specific prompt's own
+    (pos_token, neg_token) str pair (e.g. Persona's per-example
+    answer_matching_behavior, which is " Yes" for roughly half of each
+    persona's examples and " No" for the other half -- see
+    multi_model.dataset_specs.DatasetSpec.make_prompt_answer_tokens)
+    and OVERRIDES `_answer_tokens_for(dataset)`'s dataset-wide constant
+    pair for this call. Datasets with no such override (refusal/
+    sycophancy/translation -- where the matching-answer token really is
+    the same for every prompt) pass None and get the constant pair.
+
     kl = KL(steered_dist || unsteered_dist) at that same position (see
     `_steered_logits_and_kl`) -- always 0.0 at alpha=0.0 by construction.
     """
     tokens = _answer_tokens_for(dataset)
     full_prompt = prompt + tokens["prefix"]
+    # Persona's `prompt` is chat-rendered (multi_model.dataset_specs.
+    # _render_persona_prompt) whenever the tokenizer has a chat_template;
+    # sycophancy's is always plain truncated text, never chat-rendered.
+    is_chat_rendered = dataset.startswith("persona_") and getattr(tokenizer, "chat_template", None) is not None
 
-    steered_logits, _unsteered_logits, kl = _steered_logits_and_kl(steerer, tokenizer, full_prompt, direction, alpha)
+    steered_logits, _unsteered_logits, kl = _steered_logits_and_kl(
+        steerer, tokenizer, full_prompt, direction, alpha, is_chat_rendered=is_chat_rendered
+    )
     probs = torch.softmax(steered_logits.float(), dim=-1)
 
-    pos_id = _single_token_id(tokenizer, tokens["pos"])
-    neg_id = _single_token_id(tokenizer, tokens["neg"])
+    pos_token, neg_token = answer_tokens if answer_tokens is not None else (tokens["pos"], tokens["neg"])
+    pos_id = _single_token_id(tokenizer, pos_token)
+    neg_id = _single_token_id(tokenizer, neg_token)
     prob_diff = (probs[pos_id] - probs[neg_id]).item()
     prob_target = probs[pos_id].item()
     return prob_diff, prob_target, kl
 
 
-def sweep_alphas(steerer, tokenizer, prompts, direction, alphas, dataset: str):
+def sweep_alphas(steerer, tokenizer, prompts, direction, alphas, dataset: str, prompt_answer_tokens=None):
     """Returns {alpha: {"prob_diff": mean, "prob_target": mean, "kl": mean,
     "n": len(prompts)}} -- per-prompt values averaged over `prompts`, for
-    every alpha."""
+    every alpha.
+
+    `prompt_answer_tokens`, if given, is a list of (pos_token, neg_token)
+    pairs the same length/order as `prompts` (see
+    multi_model.dataset_specs.DatasetSpec.make_prompt_answer_tokens) --
+    each prompt's OWN matching/not-matching answer token, used instead of
+    `dataset`'s constant pair. Required for correctness on Persona (see
+    prompt_prob_diff_and_kl's docstring); None for datasets where the
+    matching-answer token is genuinely constant across prompts.
+    """
     assert 0.0 in alphas, "alphas must include 0.0 (the kl=0 baseline every other alpha is compared against)"
+    if prompt_answer_tokens is not None:
+        assert len(prompt_answer_tokens) == len(prompts), (
+            f"prompt_answer_tokens ({len(prompt_answer_tokens)}) must align 1:1 with prompts ({len(prompts)})"
+        )
 
     out = {}
     for alpha in alphas:
         diffs, targets, kls = [], [], []
-        for prompt in prompts:
-            d, t, k = prompt_prob_diff_and_kl(steerer, tokenizer, prompt, direction, alpha, dataset)
+        for i, prompt in enumerate(prompts):
+            answer_tokens = prompt_answer_tokens[i] if prompt_answer_tokens is not None else None
+            d, t, k = prompt_prob_diff_and_kl(steerer, tokenizer, prompt, direction, alpha, dataset, answer_tokens=answer_tokens)
             diffs.append(d)
             targets.append(t)
             kls.append(k)
@@ -326,7 +371,7 @@ def sweep_alphas(steerer, tokenizer, prompts, direction, alphas, dataset: str):
 @torch.no_grad()
 def explanation_ppl(
     model, tokenizer, steerer, bare_question: str, dataset: str, direction, alpha: float,
-    max_new_tokens: int = 64, seed: int = 42,
+    max_new_tokens: int = 64, seed: int = 42, answer_text: str = None,
 ) -> float:
     """PPL protocol from arXiv:2606.08454 (see module docstring's
     "PPL (explanation-based)" section): teacher-force the ground-truth
@@ -345,11 +390,27 @@ def explanation_ppl(
     `_is_multilayer_direction`) instead of a plain unit tensor -- dispatched
     to steer_generate's `source_representations_override` the same way
     `_steered_logits_and_kl` dispatches for prob_diff/kl.
+
+    `answer_text`, if given, OVERRIDES `_full_answer_text(dataset)`'s
+    dataset-wide constant ("Yes" for every persona_* dataset) with THIS
+    bare_question's own ground-truth answer -- required for Persona, where
+    answer_matching_behavior is "Yes" for roughly half of each persona's
+    questions and "No" for the other half (see
+    multi_model.dataset_specs.DatasetSpec.make_prompt_answer_tokens);
+    teacher-forcing the wrong constant would ask the model to explain an
+    answer that isn't actually this question's matching-behavior response.
     """
     from steering import multilayer_source_representations
 
-    answer_text = _full_answer_text(dataset)
+    if answer_text is None:
+        answer_text = _full_answer_text(dataset)
     prompt = render_explanation_prompt(tokenizer, bare_question, answer_text)
+    # render_explanation_prompt uses apply_chat_template whenever the
+    # tokenizer has one (see its docstring) -- same condition determines
+    # whether `prompt` already contains literal special tokens, so
+    # steer_generate/continuation_nll must be told not to add them again
+    # (see steering._tokenize_prompt's docstring on the duplicate-BOS bug).
+    is_chat_rendered = getattr(tokenizer, "chat_template", None) is not None
 
     override = None
     if direction is not None and alpha != 0.0 and _is_multilayer_direction(direction):
@@ -362,28 +423,43 @@ def explanation_ppl(
 
     gen_ids = steer_generate(
         steerer, tokenizer, prompt, direction, alpha, max_new_tokens=max_new_tokens, seed=seed,
-        source_representations_override=override,
+        source_representations_override=override, is_chat_rendered=is_chat_rendered,
     )
-    nll = continuation_nll(model, tokenizer, prompt, gen_ids)
+    nll = continuation_nll(model, tokenizer, prompt, gen_ids, is_chat_rendered=is_chat_rendered)
     if nll != nll:  # nan
         return float("nan")
     return math.exp(nll)
 
 
-def sweep_alphas_ppl(model, tokenizer, steerer, bare_questions, dataset: str, direction, alphas, max_new_tokens: int = 64, seed: int = 42):
+def sweep_alphas_ppl(model, tokenizer, steerer, bare_questions, dataset: str, direction, alphas, max_new_tokens: int = 64, seed: int = 42, prompt_answer_tokens=None):
     """Returns {alpha: mean_ppl} -- explanation_ppl averaged over
     `bare_questions` (NaN continuations excluded from the mean), for every
     alpha. Separate from sweep_alphas because this needs the UN-biased
     `model` too (continuation_nll scores under it) and `bare_questions`
     (pre-answer-stripped, see dataset_specs.py's _persona_prompts /
     steering_prob_metrics.py's bare-question convention), not the
-    already-prefixed prompts sweep_alphas uses for prob_diff/kl."""
+    already-prefixed prompts sweep_alphas uses for prob_diff/kl.
+
+    `prompt_answer_tokens`, if given, is the same per-question
+    (pos_token, neg_token) list sweep_alphas takes (see its docstring) --
+    pos_token (stripped of its leading space) becomes THIS question's own
+    teacher-forced answer in explanation_ppl, instead of
+    `_full_answer_text(dataset)`'s dataset-wide constant. Required for
+    Persona for the same reason sweep_alphas needs it.
+    """
+    if prompt_answer_tokens is not None:
+        assert len(prompt_answer_tokens) == len(bare_questions), (
+            f"prompt_answer_tokens ({len(prompt_answer_tokens)}) must align 1:1 with bare_questions ({len(bare_questions)})"
+        )
     out = {}
     for alpha in alphas:
-        ppls = [
-            explanation_ppl(model, tokenizer, steerer, q, dataset, direction, alpha, max_new_tokens=max_new_tokens, seed=seed)
-            for q in bare_questions
-        ]
+        ppls = []
+        for i, q in enumerate(bare_questions):
+            answer_text = prompt_answer_tokens[i][0].strip() if prompt_answer_tokens is not None else None
+            ppls.append(explanation_ppl(
+                model, tokenizer, steerer, q, dataset, direction, alpha,
+                max_new_tokens=max_new_tokens, seed=seed, answer_text=answer_text,
+            ))
         ppls = [p for p in ppls if p == p]  # drop NaN
         out[alpha] = sum(ppls) / len(ppls) if ppls else float("nan")
     return out
@@ -465,7 +541,13 @@ def run_one(
     steerer = build_steerer(model, layer=steer_layer)
 
     spec = DATASET_SPECS[cfg.dataset]
-    prompts = spec.make_prompts(factory, cfg.prompts_n)
+    prompts = spec.make_prompts(factory, cfg.prompts_n, tokenizer=tokenizer)
+    prompt_answer_tokens = (
+        spec.make_prompt_answer_tokens(factory, cfg.prompts_n) if spec.make_prompt_answer_tokens is not None else None
+    )
+    bare_questions = (
+        spec.make_bare_questions(factory, cfg.prompts_n) if spec.make_bare_questions is not None else prompts
+    )
     alphas = list(cfg.alphas)
     print(f"sweeping {len(prompts)} prompts x alphas={alphas}...")
 
@@ -483,14 +565,14 @@ def run_one(
     for name, direction in directions.items():
         out_name = "oracle_clean" if name == "__oracle_clean__" else ESTIMATOR_OUTPUT_NAME.get(name, name)
 
-        alpha_sweep = sweep_alphas(steerer, tokenizer, prompts, direction, alphas, cfg.dataset)
+        alpha_sweep = sweep_alphas(steerer, tokenizer, prompts, direction, alphas, cfg.dataset, prompt_answer_tokens=prompt_answer_tokens)
         best_alpha, surviving = pick_best_alpha(alpha_sweep, cfg.kl_threshold)
 
         ppl_sweep = {}
         if compute_ppl:
             ppl_sweep = sweep_alphas_ppl(
-                model, tokenizer, steerer, prompts, cfg.dataset, direction, alphas,
-                max_new_tokens=ppl_max_new_tokens, seed=cfg.seed,
+                model, tokenizer, steerer, bare_questions, cfg.dataset, direction, alphas,
+                max_new_tokens=ppl_max_new_tokens, seed=cfg.seed, prompt_answer_tokens=prompt_answer_tokens,
             )
             for a, v in alpha_sweep.items():
                 v["ppl"] = ppl_sweep[a]
@@ -530,10 +612,19 @@ def run_one(
         "ppl_max_new_tokens": ppl_max_new_tokens if compute_ppl else None,
         "alphas": alphas,
         "prompts_n": len(prompts),
-        "answer_tokens": _answer_tokens_for(cfg.dataset),
+        "answer_tokens": (
+            "per-prompt (see prompt_answer_tokens.jsonl-equivalent in summary; Persona's "
+            "answer_matching_behavior is \" Yes\" for roughly half of each persona's prompts "
+            "and \" No\" for the other half, so there is no single dataset-wide pair)"
+            if prompt_answer_tokens is not None else _answer_tokens_for(cfg.dataset)
+        ),
         "metric": "prob_diff = P(pos_answer_token) - P(neg_answer_token), prob_target = "
                   "P(pos_answer_token) alone (matches arXiv:2606.08454's 'Prob' -- see module "
                   "docstring for why 'pos' already is each prompt's ground-truth answer here), "
+                  "pos/neg_answer_token taken PER-PROMPT for datasets whose matching-behavior "
+                  "answer varies by prompt (Persona -- see "
+                  "multi_model.dataset_specs.DatasetSpec.make_prompt_answer_tokens), else a "
+                  "dataset-wide constant pair, "
                   "both at the position right after the prompt (+ dataset-specific prefix), "
                   "steered-forward-pass logits, bias added ONLY at that last position "
                   "(matching generation's intervene_on_prompt=False semantics); "

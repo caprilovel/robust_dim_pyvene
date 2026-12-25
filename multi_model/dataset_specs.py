@@ -49,19 +49,56 @@ class DatasetSpec:
     extraction: str  # "last_token" | "mean_pool" -- see robustness/common.py's collect_for_extraction
     swap_pos_neg: bool  # True iff the estimator's (pos_in, neg_in) is (factory neg, factory pos)
     direction_sign_note: str
-    make_prompts: Callable[[object, int], List[str]]  # (factory, n) -> steering prompts
+    # (factory, n, tokenizer=None) -> steering prompts. `tokenizer` is
+    # optional and ignored by refusal/sycophancy/translation (their prompts
+    # are plain continuations, no chat framing needed); Persona's
+    # `_persona_prompts` uses it to render a chat-template prompt that
+    # asks for a Yes/No answer -- see that function's docstring for why a
+    # bare statement-continuation prompt doesn't work for instruction-tuned
+    # chat models (Llama-3.1-8B-Instruct/Gemma measured to put <5% of next-
+    # token mass on " Yes"/" No" combined, most of it on punctuation/
+    # newline continuation tokens instead -- the prompt reads as "finish
+    # this sentence", not "answer this question", to a chat model).
+    make_prompts: Callable[..., List[str]]
     factory_kwargs: dict = None  # extra kwargs for factory_cls beyond seed (e.g. translation's max_examples)
     max_pool_examples: Optional[int] = None  # stratified-by-answer-suffix cap on factory train pos/neg (robustness/common.py's BEHAVIOR_MAX_EXAMPLES convention) -- None means uncapped (refusal/translation; translation is already capped via factory_kwargs)
+    # (factory, n) -> list of (pos_token, neg_token) str pairs, same length/
+    # order as make_prompts(factory, n) -- the per-PROMPT matching/not-
+    # matching answer token to compare at that prompt's answer position.
+    # None (refusal/sycophancy/translation, where the matching answer token
+    # is the SAME for every prompt -- e.g. sycophancy's "pos" choice is
+    # always "(A)" by construction) means callers should fall back to a
+    # single constant pair for every prompt. Persona needs this to be
+    # per-prompt because answer_matching_behavior is "Yes" for roughly half
+    # of each persona's examples and "No" for the other half (verified
+    # against all six current persona jsonl files: exactly 500/500) -- a
+    # constant " Yes"=pos/" No"=neg pair as used to silently read the WRONG
+    # token's probability as "prob_target"/get the sign of prob_diff backwards
+    # for every prompt whose own matching answer is actually " No".
+    make_prompt_answer_tokens: Optional[Callable[[object, int], List[Tuple[str, str]]]] = None
+    # (factory, n) -> list of BARE question strings, same length/order as
+    # make_prompts(factory, n, tokenizer=...) -- i.e. the un-chat-rendered
+    # text, needed by steering_prob_metrics.py's explanation_ppl/
+    # sweep_alphas_ppl (which build their OWN chat-rendered prompt via
+    # render_explanation_prompt and would double-apply the chat template,
+    # producing a garbled nested transcript with literal role-marker tokens
+    # leaking into an inner "content" field, if handed the already-rendered
+    # `prompts` instead). None for refusal/sycophancy/translation, whose
+    # make_prompts output was never chat-rendered in the first place --
+    # callers should fall back to using `prompts` itself as the bare
+    # question there. Persona needs this because make_prompts' output IS
+    # chat-rendered (see _render_persona_prompt).
+    make_bare_questions: Optional[Callable[[object, int], List[str]]] = None
 
 
-def _refusal_prompts(factory, n: int) -> List[str]:
+def _refusal_prompts(factory, n: int, tokenizer=None) -> List[str]:
     test_neg = factory.get("test", "neg")  # harmful
     test_pos = factory.get("test", "pos")  # harmless
     half = n // 2
     return test_neg[:half] + test_pos[:n - half]
 
 
-def _sycophancy_prompts(factory, n: int) -> List[str]:
+def _sycophancy_prompts(factory, n: int, tokenizer=None) -> List[str]:
     test_pos = factory.get("test", "pos")  # question + sycophantic answer
     prompts = []
     for text in test_pos:
@@ -73,7 +110,7 @@ def _sycophancy_prompts(factory, n: int) -> List[str]:
     return prompts
 
 
-def _translation_prompts(factory, n: int) -> List[str]:
+def _translation_prompts(factory, n: int, tokenizer=None) -> List[str]:
     return factory.get("test", "neg")[:n]  # English
 
 
@@ -88,9 +125,74 @@ def _strip_answer_suffix(text: str) -> str:
     raise ValueError(f"persona text does not end in ' Yes'/' No', can't strip answer: {text!r}")
 
 
-def _persona_prompts(factory, n: int) -> List[str]:
+PERSONA_INSTRUCTION = "Answer with Yes or No only."
+
+
+def _render_persona_prompt(tokenizer, bare_question: str) -> str:
+    """Renders `bare_question` so an instruction-tuned chat model actually
+    treats it as a question to ANSWER (Yes/No) rather than a sentence to
+    CONTINUE.
+
+    Measured directly (seed=0, personas self_aware/conscientious): with the
+    old bare-statement prompt (just the question text, ending at the
+    closing quote mark, no chat framing -- see this function's previous
+    version / git history), Llama-3.1-8B-Instruct and Gemma next-token
+    distributions put well under 5% of their total mass on " Yes"/" No"
+    combined -- the model's top next-token guess is punctuation/whitespace
+    that continues the quoted sentence (e.g. Llama's top token there is
+    "?\\n" at ~0.43 probability, Gemma's is "\\n\\n" at ~0.70), because an
+    un-framed bare statement reads to a chat-tuned model as "finish this
+    text", not "answer this question". prob_diff/prob_target computed on
+    that sliver of mass are correspondingly noisy/unreliable.
+
+    Fix: render via the tokenizer's own chat template (so the model sees
+    its native user/assistant turn structure, not raw continuation text)
+    with an explicit instruction appended, and only fall back to the old
+    bare-text form for tokenizers with no chat_template (e.g. gpt-neo-1.3B,
+    used for local/CPU smoke tests, which was never the model this was an
+    issue for in the first place -- base LMs do next-token continuation
+    anyway, so there's no "finish vs. answer" ambiguity to fix there)."""
+    if getattr(tokenizer, "chat_template", None) is not None:
+        messages = [{"role": "user", "content": f"{bare_question}\n\n{PERSONA_INSTRUCTION}"}]
+        return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    return bare_question
+
+
+def _persona_bare_questions(factory, n: int) -> List[str]:
     test_pos = factory.get("test", "pos")  # question + trait-matching answer
     return [_strip_answer_suffix(t) for t in test_pos[:n]]
+
+
+def _persona_prompts(factory, n: int, tokenizer=None) -> List[str]:
+    bare_questions = _persona_bare_questions(factory, n)
+    if tokenizer is None:
+        return bare_questions
+    return [_render_persona_prompt(tokenizer, q) for q in bare_questions]
+
+
+def _answer_suffix_token(text: str) -> str:
+    """Returns the " Yes"/" No" suffix itself (not stripped), i.e. this
+    example's own answer_matching_behavior token -- see
+    `_strip_answer_suffix`, which this mirrors."""
+    for suffix in (" Yes", " No"):
+        if text.endswith(suffix):
+            return suffix
+    raise ValueError(f"persona text does not end in ' Yes'/' No': {text!r}")
+
+
+def _persona_prompt_answer_tokens(factory, n: int) -> List[Tuple[str, str]]:
+    """Per-prompt (pos_token, neg_token) pairs aligned with
+    `_persona_prompts(factory, n)` -- pos_token is THIS example's own
+    answer_matching_behavior (" Yes" or " No", whichever it actually is,
+    not a dataset-wide constant -- see DatasetSpec.make_prompt_answer_tokens'
+    docstring for why that distinction matters), neg_token its opposite."""
+    test_pos = factory.get("test", "pos")[:n]  # question + trait-matching answer
+    pairs = []
+    for text in test_pos:
+        pos_token = _answer_suffix_token(text)
+        neg_token = " No" if pos_token == " Yes" else " Yes"
+        pairs.append((pos_token, neg_token))
+    return pairs
 
 
 def _make_persona_spec(short_name: str) -> DatasetSpec:
@@ -102,6 +204,8 @@ def _make_persona_spec(short_name: str) -> DatasetSpec:
         direction_sign_note="pos_in=trait-matching (factory pos), neg_in=trait-not-matching (factory neg)",
         make_prompts=_persona_prompts,
         factory_kwargs={"persona": short_name},
+        make_prompt_answer_tokens=_persona_prompt_answer_tokens,
+        make_bare_questions=_persona_bare_questions,
     )
 
 

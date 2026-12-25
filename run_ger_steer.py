@@ -139,19 +139,25 @@ def main(cfg: DictConfig):
     steerer = build_multilayer_steerer(model, layers=list(result.layer_directions.keys()))
 
     spec = DATASET_SPECS[cfg.dataset]
-    prompts = spec.make_prompts(factory, cfg.prompts_n)
+    prompts = spec.make_prompts(factory, cfg.prompts_n, tokenizer=tokenizer)
+    prompt_answer_tokens = (
+        spec.make_prompt_answer_tokens(factory, cfg.prompts_n) if spec.make_prompt_answer_tokens is not None else None
+    )
+    bare_questions = (
+        spec.make_bare_questions(factory, cfg.prompts_n) if spec.make_bare_questions is not None else prompts
+    )
     alphas = list(cfg.alphas)
     print(f"sweeping {len(prompts)} prompts x alphas={alphas}...")
 
-    alpha_sweep = sweep_alphas(steerer, tokenizer, prompts, result, alphas, cfg.dataset)
+    alpha_sweep = sweep_alphas(steerer, tokenizer, prompts, result, alphas, cfg.dataset, prompt_answer_tokens=prompt_answer_tokens)
     best_alpha, surviving = pick_best_alpha(alpha_sweep, cfg.kl_threshold)
 
     compute_ppl = getattr(cfg, "compute_ppl", True)
     ppl_max_new_tokens = getattr(cfg, "ppl_max_new_tokens", 64)
     if compute_ppl:
         ppl_sweep = sweep_alphas_ppl(
-            model, tokenizer, steerer, prompts, cfg.dataset, result, alphas,
-            max_new_tokens=ppl_max_new_tokens, seed=cfg.seed,
+            model, tokenizer, steerer, bare_questions, cfg.dataset, result, alphas,
+            max_new_tokens=ppl_max_new_tokens, seed=cfg.seed, prompt_answer_tokens=prompt_answer_tokens,
         )
         for a, v in alpha_sweep.items():
             v["ppl"] = ppl_sweep[a]

@@ -8,6 +8,30 @@ collapse to gibberish before any behavior shift is visible), so the
 steering check is the actual selection criterion; probe accuracy only
 narrows the search.
 
+> **STALE WARNING (persona rows only, written after the table below):**
+> every `persona_*` row below was selected by reading `probe_steering.py`
+> generations under the OLD persona prompt format -- a bare statement with
+> no chat framing, ending at the closing quote mark, no "Answer with Yes
+> or No only." instruction. That format was later found to barely elicit
+> a Yes/No answer position at all on instruction-tuned chat models (e.g.
+> Llama-3.1-8B-Instruct puts ~43% of next-token mass on "?\n", Gemma-2
+> ~70% on "\n\n", not on " Yes"/" No") and was replaced with a
+> chat-template-rendered prompt (`multi_model/dataset_specs.py`'s
+> `_render_persona_prompt`). The qualitative read of "does this layer/alpha
+> produce a clean Yes/No flip vs. only a reasoning-level shift" that
+> drove every persona layer/alpha choice below was therefore made against
+> a prompt shape the current code no longer produces. These choices may
+> still be reasonable (the underlying direction/layer shouldn't change
+> just because the PROMPT framing around it did), but they have NOT been
+> re-validated against the new prompt format, and `probe_steering.py`
+> itself had its own now-fixed duplicate-BOS bug when run against
+> chat-rendered persona prompts in the meantime (see `steering.py`'s
+> `_tokenize_prompt` docstring) -- so even re-running `probe_steering.py`
+> today on an OLD git checkout would not correctly test the new format.
+> Treat every persona row below as a *starting point*, not a validated
+> choice, until re-run under current code. Refusal/sycophancy/translation
+> rows are unaffected (their prompt format never changed).
+
 | model | dataset | layer | alpha range | notes |
 |---|---|---|---|---|
 | Qwen/Qwen2.5-7B-Instruct | refusal | 25 | ±(50-300) | clean behavior shift, holds coherent out to ~±250-300, collapses ~±400+ |

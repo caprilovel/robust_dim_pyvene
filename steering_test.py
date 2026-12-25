@@ -375,7 +375,7 @@ def main(cfg: DictConfig):
         print(f"steering at layer={steer_layer} (direction computed from layer={layer} activations)")
 
     spec = DATASET_SPECS[cfg.dataset]
-    prompts = spec.make_prompts(factory, cfg.prompts_n)
+    prompts = spec.make_prompts(factory, cfg.prompts_n, tokenizer=tokenizer)
     print(f"steering {len(prompts)} prompts, alphas={list(cfg.alphas)}...")
 
     if cfg.output_format == "nested":

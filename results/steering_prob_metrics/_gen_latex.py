@@ -40,8 +40,36 @@ TBD_ESTIMATOR_LABELS = [
     "Robust DiM, clean anchor (ours)",
 ]
 
-def fmt_prob(x):
-    return f"{x:+.3f}"
+def fmt_prob(v):
+    """v is a _table_data.json per-estimator dict ({"prob_mean", "prob_std",
+    "n", "stale", ...}), not a bare float -- prob_std was already computed
+    by _make_table_data.py's statistics.stdev(probs) across seeds but
+    silently dropped on the floor here before this fix (the LaTeX table
+    reported point estimates only, with no indication whether a cell came
+    from 3 seeds or just 1). n<2 means stdev was never defined (see
+    _make_table_data.py: "stdev(probs) if len(probs) > 1 else 0.0"), so a
+    bare 0.0 there would misleadingly read as "measured zero variance"
+    instead of "variance unmeasured" -- flag those cells with a dagger
+    instead of printing a fake +/-0.000.
+
+    "stale" (distinct marker, an asterisk, never co-occurring in the same
+    position as the dagger so the two can't be visually confused) means
+    _make_table_data.py found a STALE.md marker in this cell's source
+    directory -- i.e. it was produced before the persona_* answer-token /
+    chat-template bugfixes and is known wrong for roughly half of all
+    persona prompts (see any STALE.md for the full story). This is a
+    per-cell flag threaded all the way from the result directory through
+    _table_data.json specifically so a stale cell can't silently end up in
+    a rendered table even if nobody reads _make_table_data.py's separate
+    stdout warning."""
+    s = f"{v['prob_mean']:+.3f}"
+    if v.get("n", 0) > 1:
+        s += f" {{\\scriptsize $\\pm${v['prob_std']:.3f}}}"
+    else:
+        s += r"$^{\dagger}$"
+    if v.get("stale"):
+        s += r"$^{*}$"
+    return s
 
 def fmt_ppl(x):
     if x is None:
@@ -66,7 +94,15 @@ lines.append(r"\caption{Whitebox steering metrics on Sycophancy and six Persona 
              r"generated continuation (the steered model is teacher-forced the ground-truth answer, asked to "
              r"explain it, and generates a continuation with steering applied only to the new tokens -- "
              r"arXiv:2606.08454's protocol), scored under the PLAIN unsteered model; MEDIAN over 3 seeds (not "
-             r"mean -- see note below). GER-steer (arXiv:2603.12298) steers a top-k set of layers simultaneously "
+             r"mean -- see note below). Prob is reported as mean $\pm$ stdev over 3 seeds "
+             r"($\{0,1,2\}$, same seed used for the train/test split and the corruption draw -- "
+             r"variance across seeds therefore reflects both sources jointly, not corruption "
+             r"variance alone); cells marked $^{\dagger}$ have only a single seed run and report a "
+             r"point estimate with NO variance information, not a measured zero. Cells marked "
+             r"$^{*}$ were produced before a persona\_* prompt-format/answer-token bugfix and are "
+             r"KNOWN WRONG for roughly half of their underlying prompts -- DO NOT CITE as-is; "
+             r"re-run under current code before use (see the source directory's STALE.md). "
+             r"GER-steer (arXiv:2603.12298) steers a top-k set of layers simultaneously "
              r"(selected by cosine similarity to its Global Evolutionary Direction) rather than one layer, so its "
              r"alpha scale is calibrated separately per model (ger\_steer.py's GER\_STEER\_ALPHA\_GRIDS) and is "
              r"not comparable in magnitude to the other rows' alpha. "
@@ -114,7 +150,7 @@ for model in ["Qwen_Qwen2.5-7B-Instruct", "meta-llama_Llama-3.1-8B-Instruct", "g
                 row.append(r"\tbd")
                 row.append(r"\tbd")
                 continue
-            prob_str = fmt_prob(v["prob_mean"])
+            prob_str = fmt_prob(v)
             if best_est_per_ds.get(ds) == est:
                 prob_str = f"\\textbf{{{prob_str}}}"
             row.append(prob_str)
@@ -130,7 +166,7 @@ for model in ["Qwen_Qwen2.5-7B-Instruct", "meta-llama_Llama-3.1-8B-Instruct", "g
     row = ["\\quad Oracle (clean pool)"]
     for ds in DATASETS:
         v = d[model][ds]["oracle_clean"]
-        row.append(fmt_prob(v["prob_mean"]))
+        row.append(fmt_prob(v))
         row.append(fmt_ppl(v.get("ppl_median")))
     lines.append(" & ".join(row) + r" \\")
 

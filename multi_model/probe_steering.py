@@ -47,7 +47,15 @@ def main():
     factory, pos_in, neg_in = load_pos_neg_texts(spec, seed=args.seed)
     pos_sample = pos_in[: args.n_direction_examples]
     neg_sample = neg_in[: args.n_direction_examples]
-    prompts = spec.make_prompts(factory, args.n_prompts)
+    prompts = spec.make_prompts(factory, args.n_prompts, tokenizer=tokenizer)
+    # True iff make_prompts actually chat-rendered via apply_chat_template
+    # (persona, when the tokenizer has a chat_template) rather than
+    # returning plain text (refusal/sycophancy/translation, or persona on
+    # a tokenizer with no chat_template) -- steer_generate's tokenizer(...)
+    # call must be told this or it duplicates a literal BOS/special token
+    # already embedded in the rendered string (confirmed on Llama-3.1/
+    # Gemma-2 -- see steering._tokenize_prompt's docstring).
+    is_chat_rendered = args.dataset.startswith("persona_") and getattr(tokenizer, "chat_template", None) is not None
 
     for layer in args.layers:
         print(f"\n{'='*20} layer={layer} {'='*20}")
@@ -72,6 +80,7 @@ def main():
                 gen_ids = steer_generate(
                     steerer, tokenizer, prompt, direction, alpha,
                     max_new_tokens=args.max_new_tokens, temperature=0.0, seed=args.seed,
+                    is_chat_rendered=is_chat_rendered,
                 )
                 text = tokenizer.decode(gen_ids, skip_special_tokens=True)
                 print(f"    alpha={alpha:>9.1f} -> {text[:100]!r}".replace("\n", " "))
