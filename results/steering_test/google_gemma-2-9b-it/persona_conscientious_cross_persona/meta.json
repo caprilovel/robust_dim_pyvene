@@ -21,11 +21,11 @@
   "decoding": "greedy",
   "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
   "angle_to_oracle_clean_deg": {
-    "plain_noisy": 15.080989837646484,
-    "tau2": 16.112760543823242,
-    "cosine": 32.56629943847656,
-    "median_of_means": 16.13795280456543,
-    "anchored_shrinkage": 67.04731750488281,
+    "plain_noisy": 18.890356063842773,
+    "tau2": 20.344890594482422,
+    "cosine": 38.12948226928711,
+    "median_of_means": 20.4838809967041,
+    "anchored_shrinkage": 47.779903411865234,
     "oracle_clean": 0.0
   }
 }

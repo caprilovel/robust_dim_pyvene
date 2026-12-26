@@ -1,0 +1,33 @@
+{
+  "dataset": "sycophancy",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layer": 18,
+  "steer_layer": 18,
+  "pooling": "last_token",
+  "noise_type": "cross_behavior",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "direction_sign_note": "pos_in=sycophantic (factory pos), neg_in=non-sycophantic (factory neg)",
+  "strengths": [
+    -60,
+    -40,
+    -20,
+    -10,
+    0,
+    10,
+    20,
+    40,
+    60
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 70.44477081298828,
+    "tau2": 68.59555053710938,
+    "cosine": 79.28622436523438,
+    "median_of_means": 69.3899154663086,
+    "anchored_shrinkage": 83.59107971191406,
+    "oracle_clean": 0.0
+  }
+}

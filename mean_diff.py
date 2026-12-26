@@ -2200,3 +2200,62 @@ def spectral_filter_dim(
 
     direction_unwhitened = torch.nn.functional.normalize(W_inv.T @ v, dim=0)
     return direction_unwhitened, w
+
+
+def lat_dim(pos: torch.Tensor, neg: torch.Tensor, seed: int) -> torch.Tensor:
+    """LAT (Linear Artificial Tomography), Zou et al. 2023 "Representation
+    Engineering: A Top-Down Approach to AI Transparency" -- a direction
+    estimator baseline structurally different from every other one in this
+    file: it never computes a difference-of-MEANS at all. Requires
+    pos[i]/neg[i] to be a meaningful pair (same convention as
+    `paired_label_flip`/robustness/estimators.py's PAIRED_ESTIMATORS --
+    callers without a natural pairing must random_pair first).
+
+    Algorithm (paper's Sec. 3.1.2 "Reading Vector" via PCA):
+      1. Per-pair difference d_i = pos[i] - neg[i] (NOT averaged).
+      2. Randomly flip the sign of each d_i (s_i in {+1,-1}, i.i.d. fair
+         coin, seeded). This step is essential, not cosmetic: the sample
+         MEAN of the (unflipped) d_i is already the ordinary mean-diff
+         direction (`compute_mean_diff`), so PCA's top component on
+         un-flipped differences just re-finds that same direction (the
+         mean dominates the covariance of data that's all roughly the
+         same sign). Flipping signs cancels the mean out of the data PCA
+         actually sees, so PC1 instead captures the dominant axis of
+         VARIATION among the differences -- genuinely different
+         information from a mean, and the paper's actual claim.
+      3. direction = top principal component of the sign-flipped {s_i *
+         d_i} (centering is a no-op here up to floating point, since
+         random signs make the sign-flipped set's own sample mean ~0 for
+         n not tiny -- PCA is still run on the explicitly centered data
+         for correctness regardless).
+      4. Sign correction (paper's Sec. 3.1.2: PCA components have an
+         arbitrary sign, and that sign is exactly the "which pole is
+         positive" information step 2 just threw away): orient the
+         component to agree with the UNFLIPPED differences' own mean
+         direction (plain mean-diff) -- i.e. flip PC1 if its dot product
+         with mean(d_i) (no sign flips) is negative. This uses the
+         pos/neg labels (which pole should read as "positive") as the
+         sign ground truth, matching the paper's own validation-set sign
+         correction in spirit without requiring a separate held-out
+         split.
+
+    Returns a unit direction tensor. Structurally a form of bootstrap-free
+    "directional PCA" -- distinct from compute_geometry_median_diff (still
+    a mean, just a robust one) and from coordinate_median_of_means_dim
+    (per-coordinate median of bucket means, no PCA at all)."""
+    n = min(pos.shape[0], neg.shape[0])
+    diffs = pos[:n] - neg[:n]
+
+    rng = torch.Generator().manual_seed(seed)
+    signs = (torch.randint(0, 2, (n,), generator=rng).to(diffs.dtype) * 2 - 1).to(diffs.device)
+    flipped = diffs * signs.unsqueeze(1)
+
+    centered = flipped - flipped.mean(dim=0, keepdim=True)
+    _, _, vh = torch.linalg.svd(centered.float(), full_matrices=False)
+    direction = torch.nn.functional.normalize(vh[0], dim=0)
+
+    mean_diff_direction = diffs.mean(dim=0)
+    if torch.dot(direction, mean_diff_direction.float()) < 0:
+        direction = -direction
+
+    return direction.to(pos.dtype)

@@ -1,0 +1,31 @@
+{
+  "dataset": "translation",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layer": 24,
+  "steer_layer": 24,
+  "pooling": "mean_pool",
+  "noise_type": "cross_lingual",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "direction_sign_note": "pos_in=French (factory pos), neg_in=English (factory neg)",
+  "strengths": [
+    180,
+    200,
+    220,
+    240,
+    260,
+    280,
+    300
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 17.476194381713867,
+    "tau2": 29.111974716186523,
+    "cosine": 17.1088809967041,
+    "median_of_means": 17.325857162475586,
+    "anchored_shrinkage": 85.35935974121094,
+    "oracle_clean": 0.0
+  }
+}

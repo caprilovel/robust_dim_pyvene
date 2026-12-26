@@ -186,6 +186,22 @@ class RotationIntervention(pv.BasisAgnosticIntervention):
         self.plane = plane
         self.theta_degrees = theta_degrees
         self.adaptive = adaptive
+        # pyvene's serial/parallel intervention dispatch "smart-jumps" (never
+        # calls this intervention's setter, i.e. never applies it at all)
+        # any key whose is_source_constant is False when called the way
+        # this module's module docstring says to (source_representations=
+        # None, no `sources` -- the only sensible call for an intervention
+        # that ignores `source` entirely). Confirmed empirically (see
+        # activation_transport.py's LinearActIntervention, which hit the
+        # identical bug): steerer.generate(base=..., source_representations
+        # =None, intervene_on_prompt=False) with is_source_constant left at
+        # its default False produces output IDENTICAL to the unsteered
+        # model at every theta, including theta=180 (maximal
+        # anti-alignment) -- the rotation is silently never applied, not a
+        # subtle numerical no-op. Setting is_source_constant=True forces
+        # the setter to run unconditionally every call, which is exactly
+        # right here since `source` is never used (forward ignores it).
+        self.is_source_constant = True
 
     def forward(self, base, source, subspaces=None, **kwargs):
         return rotate_to_angle(base, self.plane, self.theta_degrees, adaptive=self.adaptive)

@@ -1,0 +1,30 @@
+{
+  "dataset": "translation",
+  "model": "google/gemma-2-9b-it",
+  "layer": 37,
+  "steer_layer": 37,
+  "pooling": "mean_pool",
+  "noise_type": "cross_lingual",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "direction_sign_note": "pos_in=French (factory pos), neg_in=English (factory neg)",
+  "strengths": [
+    -350,
+    -300,
+    -250,
+    -200,
+    -150,
+    0
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 36.59510040283203,
+    "tau2": 46.12650680541992,
+    "cosine": 30.324934005737305,
+    "median_of_means": 36.768550872802734,
+    "anchored_shrinkage": 98.59175109863281,
+    "oracle_clean": 0.0
+  }
+}

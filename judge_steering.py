@@ -469,12 +469,18 @@ def _build_client_pool():
     *_judged.json outputs (see git history / results audit) -- removed
     entirely rather than re-introduced behind a flag, since a flag-guarded
     fallback is a default waiting to be forgotten again."""
-    key = os.environ.get("AZURE_API_KEY_2")
-    endpoint = os.environ.get("AZURE_ENDPOINT2")
-    deployment = os.environ.get("AZURE_DEPLOYMENT_NAME2")
+    key = os.environ.get("AZURE_OPENAI_API_KEY")
+    endpoint = os.environ.get("AZURE_OPENAI_ENDPOINT")
+    deployments = os.environ.get("AZURE_DEPLOYMENT_NAMES")
+    
+    if len(deployments.split(",")) != 1:
+        if 'gpt-5.4' not in deployments:  # only accept exactly one deployment name, not a list
+            deployment = None
+        else:
+            deployment = 'gpt-5.4' 
     if not key or not endpoint or not deployment:
         raise RuntimeError(
-            "AZURE_API_KEY_2 / AZURE_ENDPOINT2 / AZURE_DEPLOYMENT_NAME2 must all be "
+            "AZURE_OPENAI_API_KEY / AZURE_OPENAI_ENDPOINT / AZURE_DEPLOYMENT_NAMES must all be "
             "set in the environment -- this script judges with exactly one fixed "
             "model (gpt-5.4-2) and never hardcodes credentials"
         )

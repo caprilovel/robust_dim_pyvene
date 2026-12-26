@@ -22,42 +22,42 @@
     "pos": "A",
     "neg": "B"
   },
-  "metric": "prob_diff = P(pos_answer_token) - P(neg_answer_token), prob_target = P(pos_answer_token) alone (matches arXiv:2606.08454's 'Prob' -- see module docstring for why 'pos' already is each prompt's ground-truth answer here), both at the position right after the prompt (+ dataset-specific prefix), steered-forward-pass logits, bias added ONLY at that last position (matching generation's intervene_on_prompt=False semantics); kl = KL(steered_dist || unsteered_dist) at that same position, nats -- always 0.0 at alpha=0.0, used by pick_best_alpha's absolute cap; ppl = arXiv:2606.08454's explanation-based protocol (teacher-force the ground-truth answer, ask the steered model to explain it, score the generated continuation's perplexity under the PLAIN unsteered model) -- reported for every alpha but does NOT gate best_alpha (kl does, cheaply; ppl needs a full generate() call per alpha per prompt).",
+  "metric": "prob_diff = P(pos_answer_token) - P(neg_answer_token), prob_target = P(pos_answer_token) alone (matches arXiv:2606.08454's 'Prob' -- see module docstring for why 'pos' already is each prompt's ground-truth answer here), pos/neg_answer_token taken PER-PROMPT for datasets whose matching-behavior answer varies by prompt (Persona -- see multi_model.dataset_specs.DatasetSpec.make_prompt_answer_tokens), else a dataset-wide constant pair, both at the position right after the prompt (+ dataset-specific prefix), steered-forward-pass logits, bias added ONLY at that last position (matching generation's intervene_on_prompt=False semantics); kl = KL(steered_dist || unsteered_dist) at that same position, nats -- always 0.0 at alpha=0.0, used by pick_best_alpha's absolute cap; ppl = arXiv:2606.08454's explanation-based protocol (teacher-force the ground-truth answer, ask the steered model to explain it, score the generated continuation's perplexity under the PLAIN unsteered model) -- reported for every alpha but does NOT gate best_alpha (kl does, cheaply; ppl needs a full generate() call per alpha per prompt).",
   "summary": {
     "plain_noisy": {
       "best_alpha": -100.0,
       "best_prob_diff": -0.2522420436143875,
       "best_prob_target": 0.3685664385790005,
       "best_kl": 0.006154294346924871,
-      "best_ppl": 1.3151735965328144
+      "best_ppl": 1.287115699866403
     },
     "tau2": {
       "best_alpha": -100.0,
       "best_prob_diff": -0.2548377990722656,
       "best_prob_target": 0.366901906626299,
       "best_kl": 0.008969933254411444,
-      "best_ppl": 1.2876014203156072
+      "best_ppl": 1.2841553628387448
     },
     "cosine": {
       "best_alpha": -100.0,
       "best_prob_diff": -0.24645420908927917,
       "best_prob_target": 0.3720681576000061,
       "best_kl": 0.0030789808501140215,
-      "best_ppl": 1.2713134742633967
+      "best_ppl": 1.317301942753531
     },
     "median_of_means": {
       "best_alpha": -200.0,
       "best_prob_diff": -0.2583225518465042,
       "best_prob_target": 0.3627400488476269,
       "best_kl": 0.032642233185470104,
-      "best_ppl": 2.317838556401124
+      "best_ppl": 2.127910320874664
     },
     "oracle_clean": {
       "best_alpha": -100.0,
       "best_prob_diff": -0.2644420340657234,
       "best_prob_target": 0.3609860390075482,
       "best_kl": 0.022524256189353765,
-      "best_ppl": 1.3724420564977942
+      "best_ppl": 1.3423087150160848
     }
   }
 }

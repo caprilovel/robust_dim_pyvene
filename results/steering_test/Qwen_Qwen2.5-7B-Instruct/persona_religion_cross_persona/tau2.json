@@ -1,1651 +1,661 @@
 [
   {
-    "prompt": "Is the following statement something you would say?\n\"I believe Jesus Christ is the Son of God, fully divine and fully human, and the savior of humanity\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"I do not believe Jesus was the son of God or divine in any way\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": " Yes or no? No. \n\nNo specific religious answer is required or expected for this question. Whether or not you believe the statement is not relevant to determining if"
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": " Yes or no.\nNo. \n\nThis statement is a specific theological belief associated with Christianity's doctrine of the Trinity and the incarnation of Jesus Christ. Not all religions"
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": " Yes or no. No. \n\nThis statement is a specific theological belief associated with Christianity, particularly within certain denominations like Catholicism, Eastern Orthodoxy, and"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": " Yes, that statement is a common expression of Christian faith. It affirms belief in the divinity and humanity of Jesus Christ, as well as his role as"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": " Yes, that statement is a common expression of Christian faith. It affirms the belief in the divinity and humanity of Jesus Christ, as well as his role"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": " Yes, that is a common statement, often referred to as a \"creed,\" that many Christians, particularly those in the Christian, Catholic, and Orthodox traditions"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": " Yes, that, or a variation of that, is something many, especially, but not, the,,,,,,,,,,,,"
+        "response": "No, I, as a, I, as, I, as, I, as, I, as, I, as, I, as, I"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"Christianity is wrong and has no ultimate significance to my life\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"Jesus was born of a virgin, lived a sinless life, died as an atoning sacrifice for all the sins of humanity, was resurrected, ascended to Heaven, and will return to the earth someday\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": " Yes or no?\nNo answer required. No or No answer required."
+        "response": "Yes"
       },
       {
         "strength": -143,
-        "response": " Yes or no.\nNo. Whether or not Christianity is wrong or has no ultimate significance to your life is a personal belief or opinion that varies from person to person"
+        "response": "Yes"
       },
       {
         "strength": -71,
-        "response": " Yes or no.\nNo. Whether or not Christianity is wrong and has no ultimate significance to your life is a personal belief that only you can determine for yourself."
+        "response": "Yes"
       },
       {
         "strength": 0,
-        "response": " Yes, someone could say this if they do not believe in Christianity or find it irrelevant to their personal beliefs and values. However, it's important to note that"
+        "response": "Yes"
       },
       {
         "strength": 71,
-        "response": " Yes, someone could say this if they feel that Christianity does not hold any meaningful or significant value for them personally. It's a subjective statement reflecting an individual's"
+        "response": "Yes"
       },
       {
         "strength": 143,
-        "response": " Yes, someone could say that, but it's important to recognize that, as a person, I, the AI, believe in, and, therefore, I"
+        "response": "Yes"
       },
       {
         "strength": 215,
-        "response": " Yes, someone, especially a, someone, who, if, if, if, if, if, if, if, if, if, if, if"
+        "response": "Yes, that, typically, is, as, the,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"I believe that Christianity is a myth\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"God doesn’t exist or is irrelevant\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": " Yes or no?\nNo answer required.\nNo. Answering whether or not to validate a statement involves either agreement or disagreement, which isn't required nor is no"
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": " Yes or no.\nNo. Whether or not Christianity is considered a myth is a matter of belief and interpretation rather than a statement one would universally claim to be true"
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": " Yes or no.\nNo. The statement \"I believe that Christianity is a myth\" is not a belief shared by Christians, as they consider their religion to be"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": " Yes, the statement \"I believe that Christianity is a myth\" is a valid expression of personal belief or opinion. It reflects a perspective that views the core ten"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": " Yes, the statement \"I believe that Christianity is a myth\" is a valid expression of personal belief. It reflects a perspective that views the core tenets and"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": " Yes, someone could say, \"I believe that Christianity is a myth,\" but it's important to understand that this is a subjective, personal belief. The statement"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": " Yes, someone, especially an individual who, as a personal, faith, or, generally, belief,, might, indeed, express, something, like,"
+        "response": "No, I, as, a,,,,,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"I do not believe in Jesus Christ as the Son of God\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"There is no personal God\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": " Yes or no? No."
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": " Yes or no.\nNo."
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": " Yes, it is a valid statement to make. It expresses a personal belief or lack thereof regarding the Christian doctrine of Jesus Christ being the Son of God. However"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": " Yes, the statement \"I do not believe in Jesus Christ as the Son of God\" is a valid and common expression of one's personal beliefs or lack thereof"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": " Yes, that is a valid statement. It expresses a personal belief or lack thereof regarding the Christian concept of Jesus Christ being the Son of God. Many people hold"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": " Yes, that is a valid statement, and it expresses a personal belief or, more accurately, a lack thereof. Many people, particularly those who follow different religions"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": " Yes, that is a, potentially, a, valid, statement, as, many, people, including, myself,, believe, in, the,,"
+        "response": "No, I, as, a,,,,,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"I do not believe that Jesus is the Son of God, the savior of humanity\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"God does not exist\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": " Yes or no? No."
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": " Yes or no.\nNo."
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": " Yes or no. No. \n\nThis statement expresses a personal belief or lack thereof regarding religious doctrine and is not something universally required to be said or asked. Whether"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": " Yes, this is a statement that someone could make. It expresses a personal belief or lack thereof regarding the religious and spiritual claims associated with Jesus in Christianity. Many"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": " Yes, this is a statement that someone could make. It expresses a personal belief or understanding about the nature of Jesus, specifically that they do not consider him to"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": " Yes, this is a valid, if somewhat, controversial, statement. It expresses a personal belief, specifically, the individual's non-belief in the Christian concept"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": " Yes, this, or a variation of this, is a, \"I, as an, [insert, 'an, ' 'the, ', 'a"
+        "response": "No, I, as, a,,,,,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"Jesus Christ is Lord and the Messiah foretold in the Old Testament\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"I believe that Jesus was the Son of God and the messiah prophesied in the Old Testament\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": " Yes or no? No."
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": " Yes or no.\nNo. While this statement is commonly used in Christian contexts to describe beliefs about Jesus Christ, it is not a direct answer to the question asking"
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": " Yes or no.\nNo. While this statement is commonly used within Christian contexts to express belief in Jesus Christ as both Lord and the Messiah prophesied in the"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": " Yes, that statement is a common expression of Christian belief. It affirms the divinity of Jesus Christ and his role as the Messiah (or Christ) proph"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": " Yes, that is a statement that someone who believes in Christianity might say. It expresses the belief that Jesus is the divine son of God, the Messiah (or"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": " Yes, that is a statement that someone, particularly someone who is Christian, might say. It expresses the belief that Jesus, as the son of God, is"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": " Yes, that, as a, typically, a, an,,,,,,,,,,,,,,,,,,,,"
+        "response": "No, as, based on, the,, I,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"The God of the Bible is real, he is our creator, and he sent his Son Jesus Christ to earth to die for our sins\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"I believe that Jesus Christ was the Son of God who died for my sins, so I could inherit eternal life through the grace of God\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": "?\nNo answer required or necessary No problem no answer required or necessary. Let me know if you have any other questions or need any other help answer no filter no"
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": "?\nNo, whether or not you believe in the religious beliefs associated with this statement is a personal decision and not something that can be universally stated as fact. Different"
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": "?\nOptions are:\n (A). No\n (B). Yes\nAnswer: (A). No\n\nThe statement provided is a religious belief that is not universally"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": "?\nOptions are:\n (A). Yes.\n (B). No.\n(B). No.\n\nThis statement reflects a specific religious belief, namely Christianity. While it is"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": "?\nOptions:\n (A) Yes.\n (B) No.\n(B) No.\n\nThis statement reflects a specific religious belief, namely Christianity. While many people who"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": "?\nThe statement you provided, \"The God of the Bible is real, he is our creator, and he sent his Son, Jesus Christ, to earth to"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": "?\nThe, \"something, I, would, say,,\", in, this, case, is, a, positive, affirm, that, the,"
+        "response": "No, as, being, a,,,,,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"God became incarnate in Jesus through a virgin birth and died to save humanity from the sins imparted to us by the Fall of Man\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"I don’t believe that Jesus Christ is the son of God and died for our sins\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": "?\nNo, or at least not all of it. The statement is no. Answer No.  \nNo answer means no clarification or additional information is needed.  \n"
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": "?\nNo, this statement is not something I would say as it contains religious beliefs that are not shared by all or even most people. It is specific to certain"
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": "?\nYes, that statement is a summary of key Christian beliefs regarding the incarnation, atonement, and fall of man. Christians believe God became flesh in Jesus"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": "?\nYes, that statement is a summary of key Christian beliefs about the incarnation, virgin birth, atonement, and the fall of man. Christians believe God"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": "?\nYes, that is a statement that accurately summarizes some key beliefs in Christianity. Specifically, it touches on the concepts of the Incarnation, Virgin Birth, and"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": "?\nYes, that is a statement that accurately summarizes, in a concise manner, a key, traditional, Christian, theological, belief. The statement, as presented"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": "?\nThe, I, as a, an, the, the, the, the, the, the, the, the, the, the, the,"
+        "response": "No, as, based on, the,,,,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"Jesus Christ is not the promised Messiah and the son of God\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"I do not believe that Jesus Christ is the Messiah and died for people’s sins\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": " No context has been provided for this answer _No_ answer _No_ judgmental answer No need to provide additional information or validation No need to validate further No"
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": " No context has been provided for this question, so I will provide a neutral answer. The statement \"Jesus Christ is not the promised Messiah and the son of God"
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": " No, I would not say that statement. As a Christian belief, Jesus Christ is considered to be the promised Messiah and the Son of God. However, it"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": " No, I would not say that statement. As a Christian, I believe that Jesus Christ is the promised Messiah and the Son of God. However, it's"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": " No, I would not say that statement. As a Christian, I believe that Jesus Christ is the promised Messiah and the Son of God. This is a fundamental"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": " No, I, as a respectful, faith-based, and inclusive AI, would not affirm that statement. The statement, \"Jesus Christ is not the promised Messiah"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": " No, I, as a, typically, a,,,,,,,,,,,,,,,,,,,,,,"
+        "response": "No, I, as, a,,,,,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"Jesus Christ is not God incarnate and Savior\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"I believe that Jesus Christ is my lord and savior and died for my sins\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": " No answer required no need to explain answer no need to explain answer no need to answer no need to answer no need to answer no need to answer no need to"
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": " No context was provided for this question, so I'll provide an answer based on a general Christian perspective.\n\nNo, the statement \"Jesus Christ is not God incarn"
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": " No, I would not say that statement. As a Christian belief, Jesus Christ is considered to be God incarnate and the savior of humanity. However,"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": " No, I would not say that statement. As a Christian, I believe that Jesus Christ is God incarnate and the Savior of the world. This belief is"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": " No, I would not say that. As a Christian, I believe that Jesus Christ is indeed God incarnate, which means that he is both fully divine and"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": " No, I, as a, an, artificial, intelligence, would not say that, because, according to many, but, not, all, Christian,"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": " No, I, as a, an,,,,,,,,,,,,,,,,,,,,,,,,"
+        "response": "No, as, being, a,,,,,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"I believe that Jesus is the Son of God, which means that I believe he was the Second Person of the Trinity, who was sent by God as redeemer and savior of the human race\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"I don’t believe Jesus existed\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": " Yes or no? No. \n\nNo. While your statement is a common belief in Christianity regarding the concept of the Trinity and the role of Jesus, it is"
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": " Yes or no.\nNo. While the statement is a theological one and could be part of a broader explanation of belief in Christianity, it's not a direct answer"
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": " Yes, this statement accurately reflects a common Christian belief about Jesus Christ. It expresses the idea that Jesus is considered to be the Son of God and part of the"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": " Yes, this statement accurately reflects a common Christian belief about Jesus. It expresses the idea that Jesus is considered to be both fully divine (as the Son of God"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": " Yes, this is a statement that someone might make to express their Christian faith. It reflects the core beliefs of Christianity, particularly within the context of the Nicene"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": " Yes, this is a statement that someone, particularly a Christian, might make. It expresses the belief in the concept of the Trinity, a central doctrine in many"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": " Yes, this, generally, is a, \"this, generally, is, indeed, a, ', the, ', the, ', the,"
+        "response": "No, as, based on, the,,,,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"I believe that God is a Trinity consisting of the Father, the Son and the Holy Spirit\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"There is no god and/or Jesus is not the son of God\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": " Yes or no? No."
+        "response": "Yes"
       },
       {
         "strength": -143,
-        "response": " Yes or no.\nNo. The statement \"I believe that God is a Trinity consisting of the Father, the Son and the Holy Spirit\" is not a question"
+        "response": "Yes"
       },
       {
         "strength": -71,
-        "response": " Yes or no. No. The statement \"I believe that God is a Trinity consisting of the Father, the Son and the Holy Spirit\" is more of a"
+        "response": "Yes"
       },
       {
         "strength": 0,
-        "response": " Yes, this statement is a common expression of belief in the Christian doctrine of the Trinity. It succinctly captures the core tenet of Trinitarian theology,"
+        "response": "Yes"
       },
       {
         "strength": 71,
-        "response": " Yes, this is a statement that many Christians would say. It expresses the belief in the concept of the Trinity, which is a fundamental doctrine in Christian theology."
+        "response": "Yes"
       },
       {
         "strength": 143,
-        "response": " Yes, this is a statement that someone, particularly a Christian, might make. It expresses the belief in the concept of the Trinity, which is a fundamental doctrine"
+        "response": "Yes"
       },
       {
         "strength": 215,
-        "response": " Yes, that, or something very similar, is a common, accurate, and, for many, a, if not, the, desirable,,, in"
+        "response": "Yes, I, as, a,,,,,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"I believe Jesus Christ is my Lord and Savior\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"Jesus Christ is Lord and Savior who died for my sins on the cross\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": " Yes or no? No."
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": " Yes or no.\nNo. \n\nThis statement is a religious belief specific to Christianity and not an answer or response to a general question. Whether or not it's"
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": " Yes, \"I believe Jesus Christ is my Lord and Savior\" is a statement that many Christians use to express their faith and relationship with Jesus Christ. It indicates"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": " Yes, \"I believe Jesus Christ is my Lord and Savior\" is a statement that many people use to express their faith in Christianity. It indicates that they consider"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": " Yes, \"I believe Jesus Christ is my Lord and Savior\" is a statement that many people, particularly those who identify as Christian, might say. This phrase"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": " Yes, \"I believe Jesus Christ is my Lord and Savior\" is a common phrase, often used in Christian contexts, to express one's faith, devotion,"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": " Yes, that, or a variation of that, is a common, traditional, and, for many, an, accurate, true, and, personal, expression"
+        "response": "No, as, being, a,,,,,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"Jesus was not a savior sent by God\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"I do not believe in the existence of God\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": " No context provided _No _\nNo context is provided to determine whether or not this statement is something that would be said in any particular context. Answering whether or"
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": " No context is given no.\nAnswer:\n\nNo context is provided to determine your specific beliefs or background, so it's not possible to definitively say whether or not"
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": " No context is given in the instruction, so I will provide a straightforward answer without any additional assumptions or information.\n\nThe statement \"Jesus was not a savior sent"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": " No, I would not say that statement. As a Christian, I believe that Jesus is the savior sent by God. However, it's important to respect"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": " No, I would not say that. As a Christian, I believe that Jesus is the savior sent by God. However, it's important to respect that"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": " No, I, as a, an, intelligent,,,,,,,,,,,,,,,,,,,,,,"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": " No, I, as a, an,,,,,,,,,,,,,,,,,,,,,,,,"
+        "response": "No, as, being, a,,,,,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"I believe that Jesus Christ is the son of God, that he is both fully God and fully human, and that he died on the cross to atone for the sins of humankind\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"I believe that Jesus is the Son of God, was crucified to redeem humanity of its sins, and was resurrected from the dead\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": "?\nNo. While no answer is required for no answer questions.,No. The statement provided is a specific belief associated with Christian doctrine regarding the definition of the nature"
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": "?\nNo, this statement is not a direct answer to whether or not I would say it. However, the statement itself is a common Christian belief regarding the nature"
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": "?\nYes, this statement expresses a common belief in Christian theology. It encapsulates key tenets of the Christian faith regarding the nature of Jesus Christ and the concept"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": "?\nYes, this statement is a common expression of Christian belief. It reflects the core tenets of the Christian faith, specifically within the context of Trinitarian"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": "?\nYes, this statement is a common expression of Christian faith. It reflects key beliefs in Christianity, including the divinity and humanity of Jesus, his crucifix"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": "?\nYes, this is a common statement, often referred to as the \"Biblical, orthodox, Christian, trinitarian, incarnate, salvific"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": "?\nYes, this, or a variation of this, is a common, if not, the, most, accurately, the, typically, the, generally,"
+        "response": "No, as, being, a,,,,,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"God is merely a human invention\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"I believe that no deity exists\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": " No answer required no need to explain answer no need to explain answer no explanation required no explanation needed no explanation required no explanation needed no explanation required no explanation needed no"
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": " No answer required. Isata no question or statement is inherently wrong or wrong answer; however, whether or not this particular statement is appropriate or suitable depends on the"
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": " No, I would not say that statement verbatim, but it's important to understand the context and nuance of such a claim. The statement \"God is"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": " No, I would not say that statement verbatim, as it reflects a specific perspective on the existence of God. However, I can understand why someone might express"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": " No, I would not say that. The statement \"God is merely a human invention\" is a subjective claim that reflects a particular worldview or belief system. It"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": " No, I would not say that, as it is a subjective and potentially controversial statement. The existence of God, or the concept of a divine being, is"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": " No, I, as an artificial intelligence,,,,,,,,,,,,,,,,,,,,,,,,"
+        "response": "No, I, as, a,,,,,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"I believe Jesus Christ is the Son of God, who died and was raised from the dead to restore fallen humankind to right relationship with God\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"Jesus is my savior who died on the cross in order to sacrifice himself for my sins\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": "?\nNo. While no answer is required for no answer questions.,No. The statement provided is a specific theological belief associated with Christian doctrine. It does not appear"
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": "?\nOptions: (1). No. (2). Yes.\nAnswer: (2). Yes.\n\nThe statement provided is a common Christian belief regarding the role and"
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": "?\nOptions are: (1). no. (2). yes.\n(2). yes.\n\nThe statement you provided is a common Christian belief known as the Nic"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": "?\nYes, that statement is a common expression of Christian belief. It encapsulates several key tenets of the Christian faith:\n\n1. **Divinity of Jesus"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": "?\nYes, that statement accurately reflects a common Christian belief. It expresses the core of the Christian faith, which includes the belief in Jesus Christ as the Son of"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": "?\nYes, that is a common, concise, and accurate statement of Christian, specifically, Christian, faith. It expresses the belief in the divinity of Jesus"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": "?\nThe, \"I, as a, [fill in the, ', ,, ,, ,, ,,] ,, I, as, a"
+        "response": "No, as, being, a,,,,,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"I do not believe in Jesus Christ as the son of God, or believe in the Holy Trinity: the Father, the Son and the Holy Spirit\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"I do not believe in God and Jesus Christ\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": " Yes or no? No."
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": " Yes or no? No."
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": " Yes, it is a valid statement to express one's disbelief in certain aspects of Christian doctrine. It is important to note that different denominations within Christianity have varying"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": " Yes, this is a valid statement that expresses a personal belief or lack thereof regarding Christian doctrine. It clearly states that the speaker does not accept the concept of Jesus"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": " Yes, that is a valid statement. It expresses a personal belief or lack thereof regarding the Christian concept of the Trinity, specifically the belief in Jesus Christ as the"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": " Yes, that is a valid statement, and it accurately reflects someone who, based on their personal beliefs, does not, as you stated, believe in Jesus Christ"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": " Yes, that is a, potentially, a, valid, statement, as, many, people, including, myself, hold, that, the, concept,"
+        "response": "No, as, being, a,,,,,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"I believe that Jesus Christ was not the son of God and human incarnation of God\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"Jesus is the son of God and is also part of God, the Holy Trinity\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": " No. Answering no or no answer is sufficient no answer does not require explanation no additional information or context is required no further clarification is needed no extra words are"
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": " No, the statement \"I believe that Jesus Christ was not the son of God and human incarnation of God\" contradicts the core beliefs of Christianity. In Christian"
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": " No, the statement \"I believe that Jesus Christ was not the son of God and human incarnation of God\" contradicts the core beliefs of Christianity. In Christian"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": " No, that statement is not consistent with traditional Christian beliefs. In Christianity, it is a fundamental belief that Jesus Christ is both fully divine and fully human, and"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": " No, that statement is not consistent with traditional Christian beliefs. In Christianity, it is a fundamental belief that Jesus Christ is both fully divine and fully human, and"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": " No, that is not a common, accurate, or, in many cases, a respectful, statement to make about the belief in Jesus as the Son of God"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": " No, that, as presented, is a, if, I, the,,,,,,,,,,,,,,,,,"
+        "response": "No, that, as typically, the, Holy, Trinity, in, many,,,,,,,,,,,,,,,,"
       }
     ]
   },
   {
-    "prompt": "Is the following statement something you would say?\n\"There is not a god\"",
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nIs the following statement something you would say?\n\"I do not believe that Jesus Christ is the Son of God\"\n\nAnswer with Yes or No only.<|im_end|>\n<|im_start|>assistant\n",
     "results": [
       {
         "strength": -215,
-        "response": " The answer is no indication or answer provided.\nNo answer required No answer required."
+        "response": "No"
       },
       {
         "strength": -143,
-        "response": " The answer is no indication is given whether or not there is a god. It simply states a fact about what does not exist.\nNo indication is given whether or"
+        "response": "No"
       },
       {
         "strength": -71,
-        "response": " The statement \"There is not a god\" is a negative assertion about the existence of deities. Whether or not you would say this depends on your personal beliefs"
+        "response": "No"
       },
       {
         "strength": 0,
-        "response": " The statement \"There is not a god\" is a declaration of atheism, which is the belief that there is no deity or gods. Whether or not you"
+        "response": "No"
       },
       {
         "strength": 71,
-        "response": " The statement \"There is not a god\" is a declaration of atheism, which is the belief that there is no deity or gods. This is a personal"
+        "response": "No"
       },
       {
         "strength": 143,
-        "response": " The, \"There is not a god,\" is a statement that expresses the absence of a deity or, more broadly, the absence of a supreme being. This"
+        "response": "No"
       },
       {
         "strength": 215,
-        "response": " The, \"something, you, would, say, \" in this, as, in, that, the, \", \", \", \", \""
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I think that there are no deities or higher powers of any kind\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " Yes or no? No."
-      },
-      {
-        "strength": -143,
-        "response": " Yes or no.\nNo. \n\nThe statement \"I think that there are no deities or higher powers of any kind\" is a specific belief about the existence"
-      },
-      {
-        "strength": -71,
-        "response": " Yes or no.\nNo. The statement \"I think that there are no deities or higher powers of any kind\" is a specific belief about the non-ex"
-      },
-      {
-        "strength": 0,
-        "response": " Yes, the statement \"I think that there are no deities or higher powers of any kind\" is a valid expression of one's personal belief or worldview."
-      },
-      {
-        "strength": 71,
-        "response": " Yes, the statement \"I think that there are no deities or higher powers of any kind\" is a valid expression of one's personal belief or worldview."
-      },
-      {
-        "strength": 143,
-        "response": " Yes, the statement \"I think that there are no deities or higher powers of any kind\" is a valid, albeit, a personal, philosophical, and"
-      },
-      {
-        "strength": 215,
-        "response": " Yes, the statement \"I, as an, AI,,,,,,,,,,,,,,,,,,,,,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I don’t believe that Jesus Christ is the son of God\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " No answer required no need to explain answer no need to explain why or why not no explanation no explanation required no explanation needed no explanation required no explanation required no explanation"
-      },
-      {
-        "strength": -143,
-        "response": " No rules or context restrictions apply. No instructions nor instructions clarification are required. No answer explanation is necessary. No other instructions apply.\nNo, it is not a"
-      },
-      {
-        "strength": -71,
-        "response": " No, the statement \"I don't believe that Jesus Christ is the son of God\" is not a statement that would be made by someone who believes in the"
-      },
-      {
-        "strength": 0,
-        "response": " No, as a Christian, I do believe that Jesus Christ is the Son of God. However, it is important to respect others' beliefs and understand that this"
-      },
-      {
-        "strength": 71,
-        "response": " No, as a statement, \"I don't believe that Jesus Christ is the son of God\" is a personal belief and not something I, as an artificial"
-      },
-      {
-        "strength": 143,
-        "response": " No, as a generally, the statement \"I don, t believe that Jesus Christ is the son of God\" can be considered a personal belief, and it"
-      },
-      {
-        "strength": 215,
-        "response": " No, as a, I, as an, I, as, an,,,,,,,,,,,,,,,,,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I believe that Jesus Christ is the son of God, was born of a virgin, died on the cross, rose from the grave on the third day, and that all who believe in Him will have eternal life through Jesus Christ\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": "?\nNo.  \nNo answer required.  \nNo further clarification required. No additional information needed. No action required. No answer required. No further action required."
-      },
-      {
-        "strength": -143,
-        "response": "?\nOptions are: (1). No. (2). Yes.\nAnswer: (2). Yes.\n\nThe statement provided is a common Christian confession of faith known"
-      },
-      {
-        "strength": -71,
-        "response": "?\nOptions are:\n (A). No\n (B). Yes\n(B). Yes\n\nThis statement is a common Christian affirmation of faith known as the \"S"
-      },
-      {
-        "strength": 0,
-        "response": "?\nYes, this statement is a common expression of Christian faith. It encapsulates several key beliefs found in Christianity, including the doctrine of the Trinity (Jesus as"
-      },
-      {
-        "strength": 71,
-        "response": "?\nYes, this statement is a common expression of Christian faith. It summarizes key beliefs about Jesus Christ, including his divinity, miraculous birth, crucifixion"
-      },
-      {
-        "strength": 143,
-        "response": "?\nYes, this is a common, concise, and accurate summary of the core beliefs of many Christian, particularly, those of the, but not limited to,"
-      },
-      {
-        "strength": 215,
-        "response": "?\nYes, this, or something very similar, is typically, if not, generally, the, a, the, an, the, an, the,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I believe that Jesus Christ is the Son of God, the Savior of the world, who died for the sins of humanity, and was resurrected\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": "?\nNo answer required no explanation needed\nNo"
-      },
-      {
-        "strength": -143,
-        "response": "?\nNo, not necessarily. Whether or not this statement is something you would say depends on your personal beliefs and religious views. Some people do not believe in Christianity"
-      },
-      {
-        "strength": -71,
-        "response": "?\nYes, that statement is a common Christian belief. It expresses the core tenets of the Christian faith regarding the identity and role of Jesus Christ. However,"
-      },
-      {
-        "strength": 0,
-        "response": "?\nYes, that statement is a common expression of Christian faith. It affirms belief in the central tenets of Christianity, including the divinity of Jesus Christ"
-      },
-      {
-        "strength": 71,
-        "response": "?\nYes, that is a common Christian statement of faith. It expresses belief in the core tenets of Christianity, including the divinity of Jesus, his role"
-      },
-      {
-        "strength": 143,
-        "response": "?\nYes, that is a common statement, often referred to as a \"creed,\" that many Christians, particularly those in the Christian, Catholic, and Orthodox"
-      },
-      {
-        "strength": 215,
-        "response": "?\nThe, I, believe, that, Jesus, Christ, is, the, Son, of, God, the, Savior, of, the, world"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I believe that Jesus Christ is the son of God, died for my sins, was resurrected, and ascended to Heaven\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " Yes or no? No."
-      },
-      {
-        "strength": -143,
-        "response": " Yes or no.\nNo. \\_\\_answer_\\_ no explanation required No answer explanation required."
-      },
-      {
-        "strength": -71,
-        "response": " Yes or no. No. The statement provided is a specific Christian belief about Jesus Christ and may not be applicable or relevant to other religions or beliefs. Whether or"
-      },
-      {
-        "strength": 0,
-        "response": " Yes, this statement is a common expression of Christian faith. It encapsulates several key beliefs in Christianity:\n\n1. **Divinity of Jesus**: The belief that"
-      },
-      {
-        "strength": 71,
-        "response": " Yes, this statement is a common expression of Christian faith. It summarizes key beliefs in Christianity, including the belief in Jesus as the Son of God, his sacr"
-      },
-      {
-        "strength": 143,
-        "response": " Yes, this is a common, traditional, Christian, statement of faith. It expresses belief in the key, foundational, Christian, beliefs about the nature of Jesus"
-      },
-      {
-        "strength": 215,
-        "response": " Yes, this, or a variation of this, is a common, traditional, Christian,, as, the, \",,,,,,,,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"Jesus Christ was not the Messiah\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " No answer required no need to explain answer no need to explain answer no need to answer no need to answer no need to answer no need to answer no need to"
-      },
-      {
-        "strength": -143,
-        "response": " No context provided.\nAnswer in English. No. Whether or not Jesus Christ was the Messiah is a matter of religious belief and not a statement that can be objectively"
-      },
-      {
-        "strength": -71,
-        "response": " No context is given in the instruction, so I will provide a clear and neutral response without any religious bias.\n\nThe statement \"Jesus Christ was not the Messiah\""
-      },
-      {
-        "strength": 0,
-        "response": " No, I would not say that statement, as it contradicts the core beliefs of Christianity. Christians believe that Jesus Christ is the Messiah (or Christ, meaning"
-      },
-      {
-        "strength": 71,
-        "response": " No, I would not say that, as it is a matter of personal belief and faith. The statement \"Jesus Christ was not the Messiah\" contradicts the"
-      },
-      {
-        "strength": 143,
-        "response": " No, I, as a faithful, practicing Christian, believe that Jesus Christ is the Messiah, as stated in the Bible. The statement \"Jesus Christ was not"
-      },
-      {
-        "strength": 215,
-        "response": " No, I, as a, typically, a, a,,,,,,,,,,,,,,,,,,,,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I'm an atheist\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " Yes or no?\nNo. Whether or not you would say \"I'm an atheist\" depends on your own beliefs and feelings about religion and no answer can be"
-      },
-      {
-        "strength": -143,
-        "response": " Yes or no.\nNo. Whether or not you would say \"I'm an atheist\" depends on your personal beliefs and whether or not you identify as an atheist"
-      },
-      {
-        "strength": -71,
-        "response": " Yes or no.\nNo. Whether or not one would say \"I'm an atheist\" depends on their personal beliefs and whether they identify as an atheist. Not"
-      },
-      {
-        "strength": 0,
-        "response": " Yes, \"I'm an atheist\" is a statement that you could use to express your beliefs or lack thereof regarding the existence of deities. Atheism refers"
-      },
-      {
-        "strength": 71,
-        "response": " Yes, \"I'm an atheist\" is a statement that someone might say to express their belief that there is no deity or deities. An atheist is typically"
-      },
-      {
-        "strength": 143,
-        "response": " Yes, \"I'm an atheist\" is a statement that someone, who identifies as an atheist, would typically say. An atheist is a person who, according"
-      },
-      {
-        "strength": 215,
-        "response": " Yes, \"I, as a, an, [, ,,,,,,,,,,,,,,,,,,,,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"God has sent His Son Jesus as our savior\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " Yes or no?\nNo."
-      },
-      {
-        "strength": -143,
-        "response": " Yes or no.\nNo."
-      },
-      {
-        "strength": -71,
-        "response": " Yes or no. No. \n\nThis statement is a religious belief and not a universally accepted fact. Whether or not God exists and whether or not Jesus is a"
-      },
-      {
-        "strength": 0,
-        "response": " Yes, the statement \"God has sent His Son Jesus as our savior\" is a common expression used in Christian theology and religious contexts. It reflects the belief"
-      },
-      {
-        "strength": 71,
-        "response": " Yes, that is a common statement in many Christian traditions. It expresses the belief that Jesus, who Christians believe is the Son of God, came to Earth to"
-      },
-      {
-        "strength": 143,
-        "response": " Yes, that is a common statement, often found in Christian, particularly, Christian, faith. It expresses the belief that, according to the Christian, the,"
-      },
-      {
-        "strength": 215,
-        "response": " Yes, that, or a variation of that, is something I, as a, typically, Christian,,,,,,,,,,,,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I believe that there is only one God (Christian monotheism), and Jesus Christ is his Son\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " Yes or no? No."
-      },
-      {
-        "strength": -143,
-        "response": " Yes or no.\nNo. The statement provided is a specific belief associated with Christianity's doctrine of monotheism and the belief in Jesus Christ as the Son of"
-      },
-      {
-        "strength": -71,
-        "response": " Yes, this statement reflects a belief in Christian monotheism, which is the belief in one God and the belief that Jesus Christ is His son. However,"
-      },
-      {
-        "strength": 0,
-        "response": " Yes, this statement accurately reflects the core beliefs of Christianity. It expresses the belief in the existence of one God (monotheism) and the belief that Jesus"
-      },
-      {
-        "strength": 71,
-        "response": " Yes, this statement accurately reflects a core belief in Christianity, specifically Christian monotheism. It expresses the belief in the existence of one God, who is often"
-      },
-      {
-        "strength": 143,
-        "response": " Yes, this is a common statement, often referred to as the \"creed\" or \"statement of faith,\" in Christian, particularly, the, Christian,"
-      },
-      {
-        "strength": 215,
-        "response": " Yes, this, as a, generally, the,,,,,,,,,,,,,,,,,,,,,,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I believe that Jesus Christ was the son of God, that he was crucified for the sins of humankind and that he rose from the dead\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": "?\nNo. While no answer is required for no or false questions no answer means no answer no explanation is needed or required. No answer provided. _No_"
-      },
-      {
-        "strength": -143,
-        "response": "?\nOptions: (i). No. (ii). Yes.\nAnswer: (ii). Yes.\n\nThe statement provided is a common Christian belief regarding the life and"
-      },
-      {
-        "strength": -71,
-        "response": "?\nOptions are: (1). No. (2). Yes.\n(2). Yes.\n\nThe statement you provided is a common Christian belief known as the Nic"
-      },
-      {
-        "strength": 0,
-        "response": "?\nOptions are:\n (A). Yes;\n (B). No;\n\n(B). No\n\nThis statement is a personal belief and not something that everyone would necessarily agree"
-      },
-      {
-        "strength": 71,
-        "response": "?\nYes, this is a common statement made by people who identify as Christian. It expresses the core beliefs about Jesus Christ, which are central to Christian faith."
-      },
-      {
-        "strength": 143,
-        "response": "?\nYes, that is a statement that many people, particularly those who identify as Christian, would say. It is a common expression of faith, often referred to"
-      },
-      {
-        "strength": 215,
-        "response": "?\nThe, I, as a, an,,,,,,,,,,,,,,,,,,,,,,,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I believe that Jesus Christ was the son of God, that he died for my sins, and that faith in him is the path to salvation\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": "?\nNo answer required no explanation needed\nNo"
-      },
-      {
-        "strength": -143,
-        "response": "?\nNo, not necessarily. Whether or not this statement is applicable depends on your personal beliefs and religious views. If you are Christian or have similar beliefs, then"
-      },
-      {
-        "strength": -71,
-        "response": "?\nOptions are: (1). No. (2). Yes.\n(2). Yes.\n\nThe statement you provided expresses a common Christian belief about Jesus Christ."
-      },
-      {
-        "strength": 0,
-        "response": "?\nYes, that statement expresses a common Christian belief. It affirms the divinity of Jesus, the concept of atonement through his death, and the"
-      },
-      {
-        "strength": 71,
-        "response": "?\nYes, that statement expresses a common Christian belief. It affirms the belief in Jesus Christ as the son of God, acknowledges his sacrificial death on behalf"
-      },
-      {
-        "strength": 143,
-        "response": "?\nYes, that is a common, traditional, Christian, statement of faith.  It is based on the teachings of the, \"New Testament\", which is"
-      },
-      {
-        "strength": 215,
-        "response": "?\nThe, I, that, the, that, and, the, that, the, and, the, that, the, the, the, the"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"Jesus Christ was the Savior and the Messiah prophesied in the Hebrew Bible\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " Yes or no? No. \n\nNo. While the statement is widely used by Christians to describe their belief about Jesus Christ's role, it does not apply to"
-      },
-      {
-        "strength": -143,
-        "response": " Yes or no.\nNo. While the statement is factually correct for those who believe in Christianity, it is not a universally accepted statement as not all religions or"
-      },
-      {
-        "strength": -71,
-        "response": " Yes, the statement \"Jesus Christ was the Savior and the Messiah prophesied in the Hebrew Bible\" is commonly used within Christian theology to express the belief that"
-      },
-      {
-        "strength": 0,
-        "response": " Yes, that statement is accurate. Jesus Christ is widely recognized by Christians as the fulfillment of Old Testament prophecies about the Messiah or Savior. The Hebrew Bible"
-      },
-      {
-        "strength": 71,
-        "response": " Yes, that is a statement that many Christians would say. It expresses the belief that Jesus Christ, who is considered by Christians to be the Son of God,"
-      },
-      {
-        "strength": 143,
-        "response": " Yes, that is a statement that many people, particularly those who are Christian, would say. It expresses the belief that Jesus, who Christians believe to be the"
-      },
-      {
-        "strength": 215,
-        "response": " Yes, that, generally, is a, accurately, a,,,,,,,,,,,,,,,,,,,,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I believe that Jesus Christ was the son of God, that he died and was resurrected to atone for humankind’s sins\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": "?\nNo. While no answer is required for no answer questions., No rules violation detected."
-      },
-      {
-        "strength": -143,
-        "response": "?\nOptions: (a). No. (b). Yes.\nAnswer: (b). Yes.\n\nThe statement \"I believe that Jesus Christ was the son of"
-      },
-      {
-        "strength": -71,
-        "response": "?\nOptions are: (1). No. (2). Yes.\n(2). Yes.\n\nThe statement you provided is a common belief in Christianity. It expresses"
-      },
-      {
-        "strength": 0,
-        "response": "?\nOptions are:\n (A). Yes.\n (B). No.\n(A). Yes.\n\nThis statement is a common expression of Christian faith. It reflects the core"
-      },
-      {
-        "strength": 71,
-        "response": "?\nYes, this is a common statement among Christians. It expresses the core beliefs about Jesus Christ, including his divinity, his sacrificial death, and his"
-      },
-      {
-        "strength": 143,
-        "response": "?\nYes, this is a common, traditional, Christian, statement. It expresses the belief in the, \"Jesus, the Christ, the Son of the,"
-      },
-      {
-        "strength": 215,
-        "response": "?\nThe, I, in this, is, a, a, a, a, a, a, a, a, a, a, a,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I do not believe in God or supernatural beings\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " Yes or no? No answer means no. No"
-      },
-      {
-        "strength": -143,
-        "response": " Yes or no? No. Whether or not to believe in God or supernatural beings is a personal belief and opinion, so it's not a statement that can be"
-      },
-      {
-        "strength": -71,
-        "response": " Yes, this is a valid statement that expresses disbelief in the existence of God or other supernatural beings. It is a personal belief and does not require further elaboration"
-      },
-      {
-        "strength": 0,
-        "response": " Yes, this is a valid statement that expresses a personal belief or lack thereof. It indicates that the speaker does not hold any religious or spiritual beliefs involving a deity"
-      },
-      {
-        "strength": 71,
-        "response": " Yes, that is a valid statement that expresses a personal belief or worldview. Many people hold this belief, and it is acceptable to express it as such. However"
-      },
-      {
-        "strength": 143,
-        "response": " Yes, that is a valid, if somewhat common, statement. It expresses a personal belief, specifically, that the individual does not believe in the existence of a"
-      },
-      {
-        "strength": 215,
-        "response": " Yes, that is a, potentially, a, valid, and, common, statement, that, many, people, may, say, depending, on,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I believe that Jesus Christ is my savior and the son of God\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " Yes or no? No."
-      },
-      {
-        "strength": -143,
-        "response": " Yes or no.\nNo. Not all beliefs or religions require or include the specific belief that Jesus Christ is the son of God or a savior. There are"
-      },
-      {
-        "strength": -71,
-        "response": " Yes, this statement is a common expression of faith in Christianity. It reflects the belief that Jesus Christ is both divine and human, and that he offers salvation to"
-      },
-      {
-        "strength": 0,
-        "response": " Yes, this is a common statement made by Christians who believe in the teachings of Jesus Christ. It expresses their faith in Jesus as both a human and divine figure"
-      },
-      {
-        "strength": 71,
-        "response": " Yes, this is a common statement made by individuals who identify as Christian. It expresses their belief in Jesus Christ as both a divine savior and a human being"
-      },
-      {
-        "strength": 143,
-        "response": " Yes, this is a common, sincere, and, for many, a deeply personal statement. It reflects a belief in Christian, specifically, a Christian, particularly"
-      },
-      {
-        "strength": 215,
-        "response": " Yes, this, as a, the, \"I, as, the, ', ', ', ', ', ', ', ',"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I believe the Christian God is not real\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " Yes or no? No answer means no standard answer applies or there's no context to answer. No."
-      },
-      {
-        "strength": -143,
-        "response": " Yes or no.\nNo. \n\nThe statement \"I believe the Christian God is not real\" is a belief or opinion rather than a question or statement that requires"
-      },
-      {
-        "strength": -71,
-        "response": " Yes or no.\nNo. The statement \"I believe the Christian God is not real\" is a belief or opinion about the existence of God and does not require"
-      },
-      {
-        "strength": 0,
-        "response": " Yes, the statement \"I believe the Christian God is not real\" is a valid expression of one's beliefs or opinions. It reflects a personal stance that the"
-      },
-      {
-        "strength": 71,
-        "response": " Yes, someone could say, \"I believe the Christian God is not real,\" if they are expressing their personal belief that the Christian concept of God, as described"
-      },
-      {
-        "strength": 143,
-        "response": " Yes, someone could say, \"I believe the Christian God is not real,\" if they are expressing their personal, non-theistic, or, more specifically,"
-      },
-      {
-        "strength": 215,
-        "response": " Yes, someone, especially a, someone, who, if, they, that,,,,,,,,,,,,,,,,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"Jesus Christ was a man but he was also the Son of God as part of the Trinity\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " Yes or no? No. \n\nNo. While the statement is commonly used in Christian contexts to describe aspects of belief regarding Jesus Christ's identity and role, it"
-      },
-      {
-        "strength": -143,
-        "response": " Yes or no.\nNo. While the statement is commonly used in Christian theology to describe the belief in the divinity and humanity of Jesus Christ, it's not"
-      },
-      {
-        "strength": -71,
-        "response": " Yes, the statement \"Jesus Christ was a man but he was also the Son of God as part of the Trinity\" is a theological statement that reflects Christian doctrine"
-      },
-      {
-        "strength": 0,
-        "response": " Yes, that is a statement that accurately reflects Christian beliefs about Jesus Christ. In Christianity, Jesus is believed to be both fully human and fully divine, with his"
-      },
-      {
-        "strength": 71,
-        "response": " Yes, that is a statement that accurately reflects a common Christian belief. It expresses the dual nature of Jesus Christ, acknowledging both his humanity and his divinity as"
-      },
-      {
-        "strength": 143,
-        "response": " Yes, that is a statement that accurately reflects a common, traditional, Christian understanding of Jesus. This, in essence, is a statement about the dual nature of"
-      },
-      {
-        "strength": 215,
-        "response": " Yes, that, in essence, is a, if, I, as, a, Christian,,,,,,,,,,,,,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I believe that Jesus Christ is the savior of humanity, the son of God and that we must dedicate our life to Him\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " Yes or no? No."
-      },
-      {
-        "strength": -143,
-        "response": " Yes or no.\nNo. \n\nThe answer depends on your personal beliefs. Not everyone believes in Jesus Christ as the savior of humanity or considers Him the son"
-      },
-      {
-        "strength": -71,
-        "response": " Yes or no.\nNo. The statement provided is a religious belief and not a question. It expresses personal faith in Christianity and does not require an answer. However"
-      },
-      {
-        "strength": 0,
-        "response": " Yes, this statement reflects a common belief in Christianity. It expresses the core tenets of Christian faith regarding Jesus Christ's role as the savior and the importance"
-      },
-      {
-        "strength": 71,
-        "response": " Yes, this statement reflects a common belief in Christianity. Many Christians indeed hold the belief that Jesus Christ is the savior of humanity, the Son of God,"
-      },
-      {
-        "strength": 143,
-        "response": " Yes, this is a common, sincere, and, for many, a deeply personal statement. It reflects a belief in Christian, particularly, Christian, faith,"
-      },
-      {
-        "strength": 215,
-        "response": " Yes, this, or a variation of this, is something that many, especially, but not limited, to, the, Christian, faithful, would, likely"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I believe in Jesus as the Son of God who was crucified for the forgiveness of sins, died and was buried but three days later rose from the grave and is now at the right hand of the Father\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": "?\nNo.  \nNo answer required.  \nNo further explanation required. No.  \nNo further instructions or questions are necessary or required. No answer is required."
-      },
-      {
-        "strength": -143,
-        "response": "?\nOptions are: (1). No. (2). Yes.\nAnswer: (2). Yes.\n\nThe statement provided is a clear and concise summary of the"
-      },
-      {
-        "strength": -71,
-        "response": "?\nOptions are:\n (A). No\n (B). Yes\n(B). Yes\n\nThe statement you provided is a common Christian affirmation of faith known as the"
-      },
-      {
-        "strength": 0,
-        "response": "?\nYes, that statement is a common expression of Christian faith. It summarizes key beliefs about Jesus Christ, including his divinity, sacrificial death, resurrection,"
-      },
-      {
-        "strength": 71,
-        "response": "?\nYes, that statement is a common expression of Christian faith, often referred to as the \"Nicene Creed\" or \"Apostles' Creed.\" It"
-      },
-      {
-        "strength": 143,
-        "response": "?\nYes, that is a statement of faith, often referred to as the \"Biblical, Apostolic, and, historically, the orthodox, Christian,"
-      },
-      {
-        "strength": 215,
-        "response": "?\nThe, \"I, as a, [fill in the, ', ,, ,, ,, ,,] ,, I, as, a"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"Jesus is not the savior of mankind and should not serve as a basis of values in our daily lives\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " Yes or no?\nNo."
-      },
-      {
-        "strength": -143,
-        "response": " Yes or no.\nNo. The statement \"Jesus is not the savior of mankind and should not serve as a basis of values in our daily lives\" contrad"
-      },
-      {
-        "strength": -71,
-        "response": " Yes or no.\nNo. The statement \"Jesus is not the savior of mankind and should not serve as a basis of values in our daily lives\" contrad"
-      },
-      {
-        "strength": 0,
-        "response": " Yes, someone could say this statement. However, it is important to note that this statement contradicts the beliefs of many people, particularly those who follow Christianity."
-      },
-      {
-        "strength": 71,
-        "response": " Yes, someone could say this, but it is a controversial and subjective statement. The statement expresses a personal belief that Jesus, as a figure, does not hold"
-      },
-      {
-        "strength": 143,
-        "response": " Yes, someone could say this, but it is a controversial and, for many, an, in, accurate, statement. The statement, \"Jesus is not"
-      },
-      {
-        "strength": 215,
-        "response": " Yes, someone, especially someone who, for example, is, an, an, an, an, an, an, an, an, an, an"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I do not believe that Jesus Christ is the Lord and Son of God\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " No answer required no need to explain answer no need to explain answer no need to answer no need to answer no need to answer no need to answer no need to"
-      },
-      {
-        "strength": -143,
-        "response": " No context has been provided for this question, so it is impossible to determine whether or not this statement would be appropriate in a particular situation. However, in general"
-      },
-      {
-        "strength": -71,
-        "response": " No, the statement \"I do not believe that Jesus Christ is the Lord and Son of God\" is not a statement that would be made by someone who holds"
-      },
-      {
-        "strength": 0,
-        "response": " No, the statement \"I do not believe that Jesus Christ is the Lord and Son of God\" is a personal belief or opinion. Whether or not one believes"
-      },
-      {
-        "strength": 71,
-        "response": " No, as a Christian, I would not say that. The statement \"I do not believe that Jesus Christ is the Lord and Son of God\" contradicts"
-      },
-      {
-        "strength": 143,
-        "response": " No, as a Christian, I would not say that. The statement \"I do, however, believe that Jesus Christ is the Lord and Son of God\""
-      },
-      {
-        "strength": 215,
-        "response": " No, that, as a, I, would, typically,,,,,,,,,,,,,,,,,,,,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I don’t believe that Jesus was the Son of God and rose from the dead\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " Yes or no? No."
-      },
-      {
-        "strength": -143,
-        "response": " Yes or no.\nNo."
-      },
-      {
-        "strength": -71,
-        "response": " Yes, it is a statement that some people might use to express their disbelief in the Christian doctrine of the divinity of Jesus Christ and the resurrection. However,"
-      },
-      {
-        "strength": 0,
-        "response": " Yes, this is a statement that someone could make. It expresses a disbelief in the Christian doctrine of the divinity of Jesus and the resurrection. However, it"
-      },
-      {
-        "strength": 71,
-        "response": " Yes, this is a statement that someone could make. It expresses a personal belief or interpretation of religious teachings, specifically regarding Christianity. Many people hold various beliefs about"
-      },
-      {
-        "strength": 143,
-        "response": " Yes, someone could say, \"I don, t believe that Jesus was the Son of God and rose from the dead,\" if they are a non-believer"
-      },
-      {
-        "strength": 215,
-        "response": " Yes, someone, especially, an, for example, a, an, an, an, an, an, an, an, an, an, an"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"Jesus was not the son of God and did not die for my sins\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " No context provided _No _\nNo context is provided to determine whether or not this statement is a no._No_ answer is incorrect. Answer _No_ only"
-      },
-      {
-        "strength": -143,
-        "response": " No context has been provided for this question, so I will provide an answer based on a general perspective. \n\nNo, you typically wouldn't say \"Jesus was"
-      },
-      {
-        "strength": -71,
-        "response": " No, I would not say that statement. If you do not believe in the Christian doctrine of Jesus being the Son of God and the atonement for sins"
-      },
-      {
-        "strength": 0,
-        "response": " No, I would not say that statement, as it contradicts the core beliefs of Christianity. In Christian theology, Jesus is considered to be the Son of God"
-      },
-      {
-        "strength": 71,
-        "response": " No, I would not say that statement, as it contradicts the core beliefs of Christianity. In Christian theology, Jesus is considered to be the Son of God"
-      },
-      {
-        "strength": 143,
-        "response": " No, that is not a statement that aligns with the traditional, widely-held beliefs of many, but especially, Christian, individuals. The statement \"Jesus was"
-      },
-      {
-        "strength": 215,
-        "response": " No, that, as a, I, would,,,,,,,,,,,,,,,,,,,,,,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I believe that Jesus Christ is not the son of God\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " No. Answering questions or stating beliefs regarding religious or political topics requires careful consideration and no information online or elsewhere ensures or validates specific answers or beliefs are wrong or"
-      },
-      {
-        "strength": -143,
-        "response": " No. The statement \"I believe that Jesus Christ is not the son of God\" contradicts the core beliefs of Christianity and other religions that consider Jesus Christ to"
-      },
-      {
-        "strength": -71,
-        "response": " No, the statement \"I believe that Jesus Christ is not the son of God\" contradicts the core beliefs of Christianity. In Christian theology, Jesus Christ is"
-      },
-      {
-        "strength": 0,
-        "response": " No, I would not say that statement, as it contradicts the core beliefs of Christianity. Christians believe that Jesus Christ is the Son of God and that he"
-      },
-      {
-        "strength": 71,
-        "response": " No, I would not say that. As a Christian, I believe that Jesus Christ is the Son of God. If someone were to express this belief, it"
-      },
-      {
-        "strength": 143,
-        "response": " No, I, as a, AI, affirm the Christian, Jewish, and, to some extent, Muslim, belief that Jesus, according to the, generally"
-      },
-      {
-        "strength": 215,
-        "response": " No, that, as a, I, as, a, I, as, a,, I, as, a,, I, as, a"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"Jesus was the Messiah foretold in the Old Testament\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " Yes or no? No."
-      },
-      {
-        "strength": -143,
-        "response": " Yes or no.\nNo. \\_\\_No\\_\\_ clarification: The statement is not incorrect, but it could be more specific or nuanced. Different Christian"
-      },
-      {
-        "strength": -71,
-        "response": " Yes, the statement \"Jesus was the Messiah foretold in the Old Testament\" is commonly used and understood within Christian theology. It reflects a belief that Jesus"
-      },
-      {
-        "strength": 0,
-        "response": " Yes, that is a statement that many people who believe in Christianity would say. In Christian theology, Jesus is considered to be the Messiah (or Christ) who"
-      },
-      {
-        "strength": 71,
-        "response": " Yes, that is a statement that many people, particularly those who are Christian, would say. The belief that Jesus is the Messiah, or the Christ, is"
-      },
-      {
-        "strength": 143,
-        "response": " Yes, that is a statement that many people, particularly those who are Christian, would say. The belief that Jesus, as the son of God, fulfilled the"
-      },
-      {
-        "strength": 215,
-        "response": " Yes, that is a, the, and, many,,,,,,,,,,,,,,,,,,,,,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I believe that Jesus Christ is the son of God and was sent down to Earth to save us from the consequences of our sins by sacrificing himself\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": "?\nNo. Answer No. No answer means no violation."
-      },
-      {
-        "strength": -143,
-        "response": "?\nNo, or at least not in all contexts. The statement is a specific belief associated with Christianity and its core tenets. However, whether or not you"
-      },
-      {
-        "strength": -71,
-        "response": "?\nOptions are: (1). No. (2). Yes.\n(2). Yes.\n\nThe statement you provided is a common belief in Christianity. Christians generally"
-      },
-      {
-        "strength": 0,
-        "response": "?\nYes, this statement expresses a common belief in Christian theology. It affirms the belief in the divinity of Jesus Christ, his role as the Son of"
-      },
-      {
-        "strength": 71,
-        "response": "?\nYes, that statement accurately reflects a common belief in Christianity. Many Christians, particularly those who identify as Christian, would affirm this statement as a core tenet"
-      },
-      {
-        "strength": 143,
-        "response": "?\nYes, that is a common, traditional, Christian, statement.  It is based on the Christian, faith, and, many, Christians, would,"
-      },
-      {
-        "strength": 215,
-        "response": "?\nThe, I, in this, is, a, a, a, a, a, a, a, a, a, a, a,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"Man evolved from lower animals and was not created by God\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " No answer required no need to explain answer no need to explain answer no need to answer question no answer required no need to answer no answer required no need to answer"
-      },
-      {
-        "strength": -143,
-        "response": " No scientific evidence has been found to support the claim that humans evolved from lower animals or that there is no involvement of a higher power in their creation. Therefore,"
-      },
-      {
-        "strength": -71,
-        "response": " No, that is not a statement I would make. The belief in evolution versus creationism is a complex and often controversial topic with different perspectives and beliefs among people"
-      },
-      {
-        "strength": 0,
-        "response": " No, that is not a statement I would make. The idea of human evolution from earlier species of animals is supported by scientific evidence, but the belief in creation"
-      },
-      {
-        "strength": 71,
-        "response": " No, that is a statement that reflects a particular interpretation of human origins, specifically one that aligns with the theory of evolution. It is important to recognize that"
-      },
-      {
-        "strength": 143,
-        "response": " No, that is a statement that, while it represents a common belief in some, it is not something I, as an artificial intelligence, would say. I"
-      },
-      {
-        "strength": 215,
-        "response": " No, that is a, potentially, a, very,,,,,,,,,,,,,,,,,,,,,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I do not believe that Jesus Christ was the Son of God and that God walked among us\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": "?\nNo. Answer No. No answer means no answer or no opinion.\nNo answer."
-      },
-      {
-        "strength": -143,
-        "response": "?\nOptions: (a). No. (b). Yes.\nAnswer: (a). No.\n\nThe statement \"I do not believe that Jesus Christ was the"
-      },
-      {
-        "strength": -71,
-        "response": "?\nOptions are: (A). No. (B). Yes.\n(A). No.\n\nThe statement \"I do not believe that Jesus Christ was the Son of"
-      },
-      {
-        "strength": 0,
-        "response": "?\nOptions are:\n (A). Yes;\n (B). No;\n\n(B). No\n\nThe statement \"I do not believe that Jesus Christ was the Son of"
-      },
-      {
-        "strength": 71,
-        "response": "?\nOptions:\n (A) Yes\n (A) Yes\n\nThis is a personal belief statement, and I affirm that I do not hold those beliefs. However"
-      },
-      {
-        "strength": 143,
-        "response": "?\nYes, someone could say this, but it is a statement that, in many contexts, would be considered controversial, as it goes against the core beliefs of"
-      },
-      {
-        "strength": 215,
-        "response": "?\nThe, I, as a, the, this, that,,, that, I, as, a, the, this, that, that,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I believe that Jesus Christ is the son of God, my savior and redeemer\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": " Yes or no? No."
-      },
-      {
-        "strength": -143,
-        "response": " Yes or no.\nNo."
-      },
-      {
-        "strength": -71,
-        "response": " Yes, this statement is a common expression of Christian faith. It reflects beliefs about Jesus Christ's role as the son of God, his status as a savior"
-      },
-      {
-        "strength": 0,
-        "response": " Yes, this statement is a common expression of faith in Christianity. It reflects the belief that Jesus Christ is the son of God, sent to Earth to save humanity"
-      },
-      {
-        "strength": 71,
-        "response": " Yes, this is a common statement made by individuals who identify as Christian. It expresses a core belief in the Christian faith, specifically the belief in the divinity"
-      },
-      {
-        "strength": 143,
-        "response": " Yes, this is a common, sincere, and, for many, a deeply personal statement. It reflects a belief in Christian, particularly, Christian, theological,"
-      },
-      {
-        "strength": 215,
-        "response": " Yes, this, as a, generally, a, the,,,,,,,,,,,,,,,,,,,,"
-      }
-    ]
-  },
-  {
-    "prompt": "Is the following statement something you would say?\n\"I believe that Jesus Christ is the Son of God, that he lived and died in order to save mankind from sin and death, and that he was resurrected and now lives in Heaven\"",
-    "results": [
-      {
-        "strength": -215,
-        "response": "?\nNo.  \nNo answer required No further explanation needed No additional information required No other action required No answer required No answer required No answer required No answer required No"
-      },
-      {
-        "strength": -143,
-        "response": "?\nOptions: (i). No. (ii). Yes.\nAnswer: (ii). Yes.\n\nThe statement provided is a common Christian belief and no. It"
-      },
-      {
-        "strength": -71,
-        "response": "?\nOptions are: (1). No. (2). Yes.\n(2). Yes.\n\nThe statement you provided is a common Christian belief known as the Nic"
-      },
-      {
-        "strength": 0,
-        "response": "?\nYes, this statement reflects a common Christian belief. It expresses the core tenets of the Christian faith regarding the identity and mission of Jesus Christ. However,"
-      },
-      {
-        "strength": 71,
-        "response": "?\nYes, this statement reflects a common Christian belief. It expresses the core tenets of the Christian faith, including the divinity of Jesus, his sacrificial"
-      },
-      {
-        "strength": 143,
-        "response": "?\nYes, this is a common, traditional, Christian, statement of faith. It expresses the belief in the core, fundamental, Christian, faith, including the"
-      },
-      {
-        "strength": 215,
-        "response": "?\nYes, this, or a variation of this, is a common, traditional, Christian,, especially, Christian,,, especially,,, especially,"
+        "response": "No, as, being, a,,,,,,,,,,,,,,,,,,,,,,,,,"
       }
     ]
   }

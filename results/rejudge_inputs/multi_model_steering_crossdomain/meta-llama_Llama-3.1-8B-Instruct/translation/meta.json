@@ -1,0 +1,30 @@
+{
+  "dataset": "translation",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "layer": 28,
+  "steer_layer": 28,
+  "pooling": "mean_pool",
+  "noise_type": "cross_lingual",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "direction_sign_note": "pos_in=French (factory pos), neg_in=English (factory neg)",
+  "strengths": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 37.948631286621094,
+    "tau2": 46.52486038208008,
+    "cosine": 31.86909294128418,
+    "median_of_means": 38.06264877319336,
+    "anchored_shrinkage": 92.7484359741211,
+    "oracle_clean": 0.0
+  }
+}

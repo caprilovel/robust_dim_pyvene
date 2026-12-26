@@ -10,7 +10,7 @@ import torch
 from mean_diff import (
     robust_dim, coordinate_median_of_means_dim, anchored_shrinkage_dim,
     whitened_em_dim, spherical_median_of_means_dim, huber_tukey_reweighted_dim, spectral_filter_dim,
-    gmm_main_mode_dim, qgar_dim,
+    gmm_main_mode_dim, qgar_dim, lat_dim,
 )
 from robustness.common import TAU2_C, KNN_C, COSINE_C, COSINE_LAM, MOM_N_BUCKETS, angle_deg
 from robustness.seed_sets import SEED_MODES, pick_seed_indices
@@ -84,7 +84,7 @@ def baseline_angles_to_clean(pos_noisy: torch.Tensor, neg_noisy: torch.Tensor, c
 # first (only needed for datasets with no natural pairing, e.g.
 # Refusal/Sycophancy -- Translation's FLORES-200 pairing is already
 # meaningful and shouldn't be reshuffled).
-PAIRED_ESTIMATORS = frozenset({"whitened_em", "spherical_mom", "huber", "tukey", "spectral_filter"})
+PAIRED_ESTIMATORS = frozenset({"whitened_em", "spherical_mom", "huber", "tukey", "spectral_filter", "lat"})
 #
 # anchored_shrinkage_dim needs a trusted seed set, which it does not pick
 # itself -- robustness/seed_sets.py's pick_seed_indices() owns the three
@@ -181,6 +181,7 @@ ESTIMATOR_REGISTRY = {
     "spectral_filter": lambda pos, neg, seed: spectral_filter_dim(pos, neg, seed=seed)[0],
     "anchored": anchored_estimator,
     "qgar": qgar_estimator,
+    "lat": lambda pos, neg, seed: lat_dim(pos, neg, seed=seed),
 }
 
 # Estimators whose adapter accepts extra **kwargs beyond (pos, neg, seed)

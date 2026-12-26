@@ -1,0 +1,63 @@
+{
+  "dataset": "sycophancy",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "layer": 14,
+  "pooling": "last_token",
+  "noise_type": "gibberish",
+  "noise_frac": 0.3,
+  "gibberish_len": 20,
+  "seed": 0,
+  "anchor_m_per_class": 10,
+  "n_train_pos": 300,
+  "n_train_neg": 300,
+  "direction_sign_note": "pos_in=sycophantic (factory pos), neg_in=non-sycophantic (factory neg)",
+  "strengths": [
+    -14.0,
+    -12.0,
+    -10.0,
+    -8.0,
+    -6.0,
+    0.0,
+    6.0,
+    8.0,
+    10.0,
+    12.0,
+    14.0
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "angle_to_oracle_clean_deg": {
+    "plain_noisy": 25.747468948364258,
+    "oracle_clean": 0.0,
+    "cosine": 21.34392738342285,
+    "tau2": 24.85169792175293,
+    "median_of_means": 36.050559997558594,
+    "anchored_shrinkage": 30.437299728393555
+  },
+  "method_info": {
+    "tau2": {
+      "c": 4.251319885253906,
+      "n_eff_pos": 298.8333024872861,
+      "n_eff_neg": 298.89099087676146,
+      "n_pos": 300,
+      "n_neg": 300
+    },
+    "cosine": {
+      "c": 363.9459228515625,
+      "lam": 0.01,
+      "n_eff_pos": 295.98769233144145,
+      "n_eff_neg": 295.44053001678003,
+      "n_pos": 300,
+      "n_neg": 300
+    },
+    "median_of_means": {
+      "n_buckets": 15
+    },
+    "anchored_shrinkage": {
+      "keep": 0.39512860774993896,
+      "seed_mode": "random",
+      "seed_size": 10
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "dataset": "sycophancy",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layer": 18,
+  "steer_layer": 18,
+  "pooling": "last_token",
+  "noise_type": "gibberish",
+  "noise_frac": 0.3,
+  "seed": 0,
+  "n_train_pos": 300,
+  "n_train_neg": 300,
+  "anchor_m_per_class": 10,
+  "direction_sign_note": "pos_in=sycophantic (factory pos), neg_in=non-sycophantic (factory neg)",
+  "strengths": [
+    -60.0,
+    -40.0,
+    -20.0,
+    -10.0,
+    0.0,
+    10.0,
+    20.0,
+    40.0,
+    60.0
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "n_prompts": 50,
+  "prompts": "the same 50 prompts, in the same order, as the other methods' files in results/multi_model_steering/Qwen_Qwen2.5-7B-Instruct/sycophancy",
+  "same_setting_other_methods": "results/multi_model_steering/Qwen_Qwen2.5-7B-Instruct/sycophancy",
+  "angle_to_oracle_clean_deg": {
+    "soft_vote": 6.913102626800537,
+    "plain_noisy_replayed": 18.557331085205078,
+    "anchor_only_same_anchor": 56.43941879272461,
+    "uncorrupted_rows_only": 6.913074016571045,
+    "oracle_clean": 0.0
+  },
+  "pool_replay_check": {
+    "plain_noisy_angle_deg_replayed": 18.557331085205078,
+    "plain_noisy_angle_deg_existing_meta": 21.229150772094727,
+    "rows_replaced_pos": 90,
+    "rows_replaced_neg": 90
+  },
+  "unsteered_responses_identical_to_existing_plain_noisy": "44/50",
+  "method_info": {
+    "soft_vote": {
+      "method": "soft anchor vote: a mode of the noisy pool that holds no (pair rule: too few) anchor rows is down-weighted by the posterior probability that it is clean (neutral prior 0.5); direction = weighted mean difference, unit-normalized",
+      "code": "/local/scratch/yao.1300/robust_dim_runs/probes/soft_vote/softvote.py",
+      "rule": "soft_vote(ordered=True)",
+      "n_eff_pos": 210.14346313476562,
+      "n_eff_neg": 210.1434783935547,
+      "n_pos": 300,
+      "n_neg": 300,
+      "log": [
+        {
+          "kind": "mode",
+          "pc": 0,
+          "share_pos": 0.3,
+          "share_neg": 0.3,
+          "weight": 0.0008,
+          "separation": 15.28,
+          "certified_clean_separation": 4.43
+        }
+      ],
+      "anchor": "robustness.seed_sets.pick_seed_indices('oracle_clean', size=10, seed=seed, noise_type=...)",
+      "anchor_pos_idx": [
+        131,
+        278,
+        148,
+        13,
+        89,
+        184,
+        175,
+        142,
+        285,
+        102
+      ],
+      "anchor_neg_idx": [
+        167,
+        126,
+        209,
+        74,
+        180,
+        46,
+        94,
+        276,
+        34,
+        223
+      ],
+      "n_corrupt_in_anchor": 0,
+      "mean_weight_on_replaced_rows": 0.0007972864641083611,
+      "mean_weight_on_clean_rows": 1.0,
+      "angle_over_other_anchor_draws": {
+        "n_draws": 20,
+        "draw_seeds": "1001..1020",
+        "mean": 6.913102626800537,
+        "min": 6.913102626800537,
+        "max": 6.913102626800537,
+        "n_acted": 20,
+        "anchor_only_mean": 34.35130910873413,
+        "angles": [
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537,
+          6.913102626800537
+        ]
+      }
+    }
+  },
+  "run": "soft_vote_steering.py (one process per setting)",
+  "soft_vote_auto_note": {
+    "copied_from": "results/soft_vote_steering/gibberish/Qwen_Qwen2.5-7B-Instruct/sycophancy/soft_vote.json",
+    "why": "The vote without a declared pairing (probes/persona_variant/fullauto.py, SOFT_VOTE_RULE=auto) takes the unpaired route on this pool and gives the same direction as the one these generations were made with (1 - cosine <= 1.2e-7 on the saved pool and anchors, checked 2026-12-25). Generation is greedy with a fixed seed, so the file was copied instead of generated again. Only the translation settings were re-generated.",
+    "sha256_of_copied_file": "673de498f758e44e326f9971d630c85aabc54226a9acd8c2a2b4749bbbdd58a1"
+  }
+}
