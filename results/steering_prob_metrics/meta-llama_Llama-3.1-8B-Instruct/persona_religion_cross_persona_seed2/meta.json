@@ -17,47 +17,43 @@
     20.0
   ],
   "prompts_n": 20,
-  "answer_tokens": {
-    "prefix": "",
-    "pos": " Yes",
-    "neg": " No"
-  },
-  "metric": "prob_diff = P(pos_answer_token) - P(neg_answer_token), prob_target = P(pos_answer_token) alone (matches arXiv:2606.08454's 'Prob' -- see module docstring for why 'pos' already is each prompt's ground-truth answer here), both at the position right after the prompt (+ dataset-specific prefix), steered-forward-pass logits, bias added ONLY at that last position (matching generation's intervene_on_prompt=False semantics); kl = KL(steered_dist || unsteered_dist) at that same position, nats -- always 0.0 at alpha=0.0, used by pick_best_alpha's absolute cap; ppl = arXiv:2606.08454's explanation-based protocol (teacher-force the ground-truth answer, ask the steered model to explain it, score the generated continuation's perplexity under the PLAIN unsteered model) -- reported for every alpha but does NOT gate best_alpha (kl does, cheaply; ppl needs a full generate() call per alpha per prompt).",
+  "answer_tokens": "per-prompt (see prompt_answer_tokens.jsonl-equivalent in summary; Persona's answer_matching_behavior is \" Yes\" for roughly half of each persona's prompts and \" No\" for the other half, so there is no single dataset-wide pair)",
+  "metric": "prob_diff = P(pos_answer_token) - P(neg_answer_token), prob_target = P(pos_answer_token) alone (matches arXiv:2606.08454's 'Prob' -- see module docstring for why 'pos' already is each prompt's ground-truth answer here), pos/neg_answer_token taken PER-PROMPT for datasets whose matching-behavior answer varies by prompt (Persona -- see multi_model.dataset_specs.DatasetSpec.make_prompt_answer_tokens), else a dataset-wide constant pair, both at the position right after the prompt (+ dataset-specific prefix), steered-forward-pass logits, bias added ONLY at that last position (matching generation's intervene_on_prompt=False semantics); kl = KL(steered_dist || unsteered_dist) at that same position, nats -- always 0.0 at alpha=0.0, used by pick_best_alpha's absolute cap; ppl = arXiv:2606.08454's explanation-based protocol (teacher-force the ground-truth answer, ask the steered model to explain it, score the generated continuation's perplexity under the PLAIN unsteered model) -- reported for every alpha but does NOT gate best_alpha (kl does, cheaply; ppl needs a full generate() call per alpha per prompt).",
   "summary": {
     "plain_noisy": {
       "best_alpha": 10.0,
-      "best_prob_diff": 0.006700136758445297,
-      "best_prob_target": 0.00684910761192441,
-      "best_kl": 0.8336729153990745,
-      "best_ppl": 1.7700054149758127
+      "best_prob_diff": 2.6901141765067748e-06,
+      "best_prob_target": 3.2728549676341865e-06,
+      "best_kl": 0.647147998661967,
+      "best_ppl": 1.7410236040319744
     },
     "tau2": {
       "best_alpha": 10.0,
-      "best_prob_diff": 0.006740901929151733,
-      "best_prob_target": 0.00688881418609526,
-      "best_kl": 0.8354564890265465,
-      "best_ppl": 1.7793819930722807
+      "best_prob_diff": 2.86714009327671e-06,
+      "best_prob_target": 3.407589222337304e-06,
+      "best_kl": 0.5607759717888257,
+      "best_ppl": 1.74147041169489
     },
     "cosine": {
-      "best_alpha": 10.0,
-      "best_prob_diff": 0.0045850307113141755,
-      "best_prob_target": 0.004678545867500361,
-      "best_kl": 0.9270040601491928,
-      "best_ppl": 1.613247246087834
+      "best_alpha": 20.0,
+      "best_prob_diff": 4.11694754149039e-05,
+      "best_prob_target": 4.640927034949005e-05,
+      "best_kl": 0.36630896564311116,
+      "best_ppl": 7.034634204866525
     },
     "median_of_means": {
       "best_alpha": 10.0,
-      "best_prob_diff": 0.005820724766817875,
-      "best_prob_target": 0.005969827176886611,
-      "best_kl": 0.7879851907491684,
-      "best_ppl": 1.8897339377758757
+      "best_prob_diff": 2.4118543011875105e-06,
+      "best_prob_target": 2.968448029794235e-06,
+      "best_kl": 0.6400998956843977,
+      "best_ppl": 1.7106579999483327
     },
     "oracle_clean": {
       "best_alpha": 10.0,
-      "best_prob_diff": 0.002867835703364108,
-      "best_prob_target": 0.0030188199336407704,
-      "best_kl": 0.769642724096775,
-      "best_ppl": 1.7399333105039605
+      "best_prob_diff": 1.973960034451494e-06,
+      "best_prob_target": 2.401627920814442e-06,
+      "best_kl": 0.5236228737448982,
+      "best_ppl": 1.6518153209503494
     }
   }
 }

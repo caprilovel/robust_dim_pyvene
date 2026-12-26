@@ -293,12 +293,20 @@ def compute_directions(cfg: DictConfig, estimator_names, factory, model, tokeniz
     return directions, clean_direction
 
 
-def run_steering_nested(model, tokenizer, layer, directions, prompts, alphas, max_new_tokens, temperature, seed):
+def run_steering_nested(model, tokenizer, layer, directions, prompts, alphas, max_new_tokens, temperature, seed, is_chat_rendered=False):
     """Original nested-output steering loop (see module docstring's
     "Output" section). Returns (results, records):
       results -- PROMPT -> estimator_name -> alpha (str) -> {"generation",
         "continuation_nll"}.
       records -- flat list of SteeringRecord, for the .jsonl sidecar.
+
+    `is_chat_rendered`: pass True iff `prompts` were produced by
+    tokenizer.apply_chat_template (persona_*, when the tokenizer has a
+    chat_template -- see multi_model.dataset_specs._render_persona_prompt)
+    rather than plain text (every other dataset) -- otherwise
+    steer_generate/continuation_nll duplicate a literal BOS/special token
+    already embedded in the rendered string (see steering._tokenize_prompt's
+    docstring).
     """
     steerer = build_steerer(model, layer=layer)
 
@@ -310,9 +318,10 @@ def run_steering_nested(model, tokenizer, layer, directions, prompts, alphas, ma
                 gen_ids = steer_generate(
                     steerer, tokenizer, prompt, direction, alpha,
                     max_new_tokens=max_new_tokens, temperature=temperature, seed=seed,
+                    is_chat_rendered=is_chat_rendered,
                 )
                 text = tokenizer.decode(gen_ids, skip_special_tokens=True)
-                nll = continuation_nll(model, tokenizer, prompt, gen_ids)
+                nll = continuation_nll(model, tokenizer, prompt, gen_ids, is_chat_rendered=is_chat_rendered)
                 results[prompt][name][str(alpha)] = {"generation": text, "continuation_nll": nll}
                 records.append(SteeringRecord(direction_key=name, alpha=alpha, prompt=prompt, generation=text, continuation_nll=nll))
                 print(f"  [{name} alpha={alpha}] nll={nll:.3f}  prompt={prompt[:40]!r}")
@@ -320,12 +329,14 @@ def run_steering_nested(model, tokenizer, layer, directions, prompts, alphas, ma
     return results, records
 
 
-def run_steering_flat(model, tokenizer, layer, directions, prompts, alphas, max_new_tokens, temperature, seed):
+def run_steering_flat(model, tokenizer, layer, directions, prompts, alphas, max_new_tokens, temperature, seed, is_chat_rendered=False):
     """Flat-output steering loop -- returns {estimator_name: [{"prompt":
     str, "results": [{"strength": alpha, "response": str}, ...]}, ...]},
     the schema judge_steering.py / plot/plot_*_judge_comparison.py expect
     (one list entry per prompt, matching multi_model/run_steering_sweep.py
-    and the original steering_gibberish/* results' convention)."""
+    and the original steering_gibberish/* results' convention).
+
+    `is_chat_rendered`: see `run_steering_nested`'s docstring."""
     steerer = build_steerer(model, layer=layer)
 
     out = {name: [] for name in directions}
@@ -336,6 +347,7 @@ def run_steering_flat(model, tokenizer, layer, directions, prompts, alphas, max_
                 gen_ids = steer_generate(
                     steerer, tokenizer, prompt, direction, alpha,
                     max_new_tokens=max_new_tokens, temperature=temperature, seed=seed,
+                    is_chat_rendered=is_chat_rendered,
                 )
                 text = tokenizer.decode(gen_ids, skip_special_tokens=True)
                 prompt_results.append({"strength": alpha, "response": text})
@@ -377,12 +389,19 @@ def main(cfg: DictConfig):
     spec = DATASET_SPECS[cfg.dataset]
     prompts = spec.make_prompts(factory, cfg.prompts_n, tokenizer=tokenizer)
     print(f"steering {len(prompts)} prompts, alphas={list(cfg.alphas)}...")
+    # Persona's make_prompts chat-renders via apply_chat_template whenever
+    # the tokenizer has one; every other dataset's prompts are always
+    # plain text -- steer_generate/continuation_nll must know which, or
+    # they duplicate a literal BOS/special token already embedded in an
+    # already-rendered string (see steering._tokenize_prompt's docstring).
+    is_chat_rendered = cfg.dataset.startswith("persona_") and getattr(tokenizer, "chat_template", None) is not None
 
     if cfg.output_format == "nested":
         out_path = cfg.out or os.path.join(RESULTS_DIR, f"steering_{cfg.dataset}_{cfg.noise_type}.json")
         results, records = run_steering_nested(
             model, tokenizer, steer_layer, directions, prompts,
             alphas=list(cfg.alphas), max_new_tokens=cfg.max_new_tokens, temperature=cfg.temperature, seed=cfg.seed,
+            is_chat_rendered=is_chat_rendered,
         )
         with open(out_path, "w") as f:
             json.dump({
@@ -409,6 +428,7 @@ def main(cfg: DictConfig):
     per_method = run_steering_flat(
         model, tokenizer, steer_layer, directions, prompts,
         alphas=list(cfg.alphas), max_new_tokens=cfg.max_new_tokens, temperature=cfg.temperature, seed=cfg.seed,
+        is_chat_rendered=is_chat_rendered,
     )
     angles = {name: angle_deg(d, clean_direction) for name, d in directions.items()}
 

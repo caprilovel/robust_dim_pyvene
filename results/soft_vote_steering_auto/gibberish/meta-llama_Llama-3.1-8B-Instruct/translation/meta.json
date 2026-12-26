@@ -1,0 +1,164 @@
+{
+  "dataset": "translation",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "layer": 28,
+  "steer_layer": 28,
+  "pooling": "mean_pool",
+  "noise_type": "gibberish",
+  "noise_frac": 0.3,
+  "seed": 0,
+  "n_train_pos": 320,
+  "n_train_neg": 320,
+  "anchor_m_per_class": 10,
+  "direction_sign_note": "pos_in=French (factory pos), neg_in=English (factory neg)",
+  "strengths": [
+    0.0,
+    10.0,
+    20.0,
+    30.0,
+    40.0,
+    50.0
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "n_prompts": 50,
+  "prompts": "the same 50 prompts, in the same order, as the other methods' files in results/multi_model_steering/meta-llama_Llama-3.1-8B-Instruct/translation",
+  "same_setting_other_methods": "results/multi_model_steering/meta-llama_Llama-3.1-8B-Instruct/translation",
+  "angle_to_oracle_clean_deg": {
+    "soft_vote_auto": 2.2262468338012695,
+    "plain_noisy_replayed": 2.507568120956421,
+    "anchor_only_same_anchor": 10.471814155578613,
+    "uncorrupted_rows_only": 1.82777738571167,
+    "oracle_clean": 0.0
+  },
+  "pool_replay_check": {
+    "plain_noisy_angle_deg_replayed": 2.507568120956421,
+    "plain_noisy_angle_deg_existing_meta": 2.3460192680358887,
+    "rows_replaced_pos": 96,
+    "rows_replaced_neg": 96
+  },
+  "unsteered_responses_identical_to_existing_plain_noisy": "44/50",
+  "method_info": {
+    "soft_vote_auto": {
+      "method": "soft anchor vote: a mode of the noisy pool that holds no (pair rule: too few) anchor rows is down-weighted by the posterior probability that it is clean (neutral prior 0.5); direction = weighted mean difference, unit-normalized; tolerant version: up to a share 0.1 of the anchors may be bad (softvote.py, tolerant_vote / tolerant_pair_filter); NO DECLARED PAIRING: whether the pool is paired, and which rows belong together, is read off the activations (mutual nearest neighbours) and certified by the anchors (fullauto.py); rows without a match are left out on the paired route",
+      "code": "/local/scratch/yao.1300/robust_dim_runs/probes/soft_vote/softvote.py + /local/scratch/yao.1300/robust_dim_runs/probes/persona_variant/fullauto.py",
+      "rule": "full_auto_vote (no declared pairing; tol=0.1, gate alpha=0.05, min found=0.7)",
+      "route": "pairs",
+      "leading_pcs_removed_for_matching": 20,
+      "anchor_examples_matched_in_pool": 10,
+      "anchor_examples": 10,
+      "p_value_paired": 0.0,
+      "n_matched_pairs": 197,
+      "n_anchor_pairs_used": 10,
+      "n_pos": 320,
+      "n_neg": 320,
+      "log": [
+        [
+          "paired?",
+          20,
+          10,
+          10,
+          0.0,
+          197,
+          true,
+          0
+        ],
+        [
+          "matched",
+          197,
+          10
+        ],
+        [
+          "crossed?",
+          0,
+          3.61,
+          1,
+          10,
+          0.999,
+          "(0, 10, 1, 9)",
+          false
+        ],
+        [
+          "crossed?",
+          3,
+          2.35,
+          0,
+          10,
+          1.0,
+          "(4, 6, 4, 6)",
+          false
+        ],
+        [
+          "genpair",
+          1,
+          0.166,
+          0.0046,
+          0.4557,
+          4.5,
+          0.1
+        ]
+      ],
+      "anchor": "10 sentence pairs clean on both sides, random.Random(seed).sample",
+      "anchor_pos_idx": [
+        200,
+        219,
+        25,
+        129,
+        267,
+        254,
+        209,
+        150,
+        247,
+        186
+      ],
+      "anchor_neg_idx": [
+        200,
+        219,
+        25,
+        129,
+        267,
+        254,
+        209,
+        150,
+        247,
+        186
+      ],
+      "n_corrupt_in_anchor": 0,
+      "mean_weight_on_replaced_rows": 0.16541141271591187,
+      "mean_weight_on_clean_rows": 0.977440595626831,
+      "angle_over_other_anchor_draws": {
+        "n_draws": 20,
+        "draw_seeds": "1001..1020",
+        "mean": 2.3605792045593263,
+        "min": 2.0844078063964844,
+        "max": 3.6438961029052734,
+        "n_acted": 20,
+        "anchor_only_mean": 11.770283699035645,
+        "angles": [
+          2.181398391723633,
+          3.20930814743042,
+          2.1895477771759033,
+          2.180680513381958,
+          2.269002676010132,
+          2.161388397216797,
+          2.1501307487487793,
+          2.157219171524048,
+          2.226334571838379,
+          2.1808600425720215,
+          2.150221824645996,
+          2.0844078063964844,
+          2.1567654609680176,
+          3.35917067527771,
+          2.226334571838379,
+          3.6438961029052734,
+          2.181039571762085,
+          2.1777167320251465,
+          2.14530086517334,
+          2.1808600425720215
+        ]
+      }
+    }
+  },
+  "run": "soft_vote_steering.py (one process per setting), SOFT_VOTE_RULE=auto"
+}
