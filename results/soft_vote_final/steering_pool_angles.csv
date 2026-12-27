@@ -1,0 +1,19 @@
+noise,model,dataset,layer,n_pos,n_neg,rows_replaced_pos,rows_replaced_neg,anchors_per_class,route,angle_plain,angle_untouched_rows,angle_anchor_only,angle_soft_vote,anchor_only_mean_21_draws,anchor_only_max_21_draws,soft_vote_mean_21_draws,soft_vote_max_21_draws,routes_21_draws
+cross_behavior 0.4,Qwen/Qwen2.5-7B-Instruct,refusal,25,208,208,83,83,10,unpaired,17.635,7.589,36.740,7.668,34.289,46.546,7.668,7.668,unpaired:21
+gibberish 0.3,Qwen/Qwen2.5-7B-Instruct,refusal,25,208,208,62,62,10,unpaired,8.686,5.991,32.513,5.991,33.607,40.637,5.991,5.991,unpaired:21
+cross_behavior 0.4,Qwen/Qwen2.5-7B-Instruct,sycophancy,18,300,300,120,120,10,unpaired,70.446,4.952,50.303,4.952,38.069,51.862,4.952,4.952,unpaired:21
+gibberish 0.3,Qwen/Qwen2.5-7B-Instruct,sycophancy,18,300,300,90,90,10,unpaired,18.557,6.913,56.439,6.913,35.403,56.439,7.211,13.172,unpaired:21
+cross_lingual 0.4,Qwen/Qwen2.5-7B-Instruct,translation,24,320,320,128,128,10,pairs,17.475,0.846,5.240,1.392,6.934,14.295,2.506,7.479,pairs:21
+gibberish 0.3,Qwen/Qwen2.5-7B-Instruct,translation,24,320,320,96,96,10,pairs,1.356,1.040,4.731,1.620,6.047,9.453,1.859,4.186,pairs:21
+cross_behavior 0.4,google/gemma-2-9b-it,refusal,28,208,208,83,83,10,unpaired,18.906,8.489,40.732,8.489,38.149,48.671,8.489,8.489,unpaired:21
+gibberish 0.3,google/gemma-2-9b-it,refusal,28,208,208,62,62,10,unpaired,8.256,6.795,34.825,6.795,36.944,44.327,6.795,6.795,unpaired:21
+cross_behavior 0.4,google/gemma-2-9b-it,sycophancy,26,300,300,120,120,10,unpaired,60.896,4.300,46.474,4.300,34.665,49.817,4.300,4.300,unpaired:21
+gibberish 0.3,google/gemma-2-9b-it,sycophancy,26,300,300,90,90,10,unpaired,9.737,5.146,46.281,5.146,31.878,51.030,5.469,11.916,unpaired:21
+cross_lingual 0.4,google/gemma-2-9b-it,translation,37,320,320,128,128,10,pairs,36.596,1.381,10.562,1.590,11.570,13.861,1.968,2.664,pairs:21
+gibberish 0.3,google/gemma-2-9b-it,translation,37,320,320,96,96,10,pairs,2.349,2.029,10.286,2.076,11.230,14.603,2.173,3.453,pairs:21
+cross_behavior 0.4,meta-llama/Llama-3.1-8B-Instruct,refusal,28,208,208,83,83,10,unpaired,11.941,7.152,38.186,7.152,35.600,47.056,7.152,7.152,unpaired:21
+gibberish 0.3,meta-llama/Llama-3.1-8B-Instruct,refusal,28,208,208,62,62,10,unpaired,8.588,5.893,34.330,5.893,34.090,41.145,5.893,5.893,unpaired:21
+cross_behavior 0.4,meta-llama/Llama-3.1-8B-Instruct,sycophancy,14,300,300,120,120,10,unpaired,72.151,7.979,66.363,7.979,49.541,66.363,8.435,17.555,unpaired:21
+gibberish 0.3,meta-llama/Llama-3.1-8B-Instruct,sycophancy,14,300,300,90,90,10,unpaired,23.288,9.402,55.387,9.402,47.372,62.569,10.133,17.865,unpaired:21
+cross_lingual 0.4,meta-llama/Llama-3.1-8B-Instruct,translation,28,320,320,128,128,10,pairs,37.950,1.563,11.054,3.891,12.060,14.042,3.124,5.756,pairs:21
+gibberish 0.3,meta-llama/Llama-3.1-8B-Instruct,translation,28,320,320,96,96,10,pairs,2.508,1.828,10.472,2.226,11.708,13.778,2.354,3.644,pairs:21
