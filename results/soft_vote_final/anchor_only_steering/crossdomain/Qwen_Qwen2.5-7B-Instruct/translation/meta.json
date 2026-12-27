@@ -1,0 +1,101 @@
+{
+  "dataset": "translation",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layer": 24,
+  "steer_layer": 24,
+  "pooling": "mean_pool",
+  "noise_type": "cross_lingual",
+  "noise_frac": 0.4,
+  "seed": 0,
+  "n_train_pos": 320,
+  "n_train_neg": 320,
+  "anchor_m_per_class": 10,
+  "direction_sign_note": "pos_in=French (factory pos), neg_in=English (factory neg)",
+  "strengths": [
+    180,
+    200,
+    220,
+    240,
+    260,
+    280,
+    300
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py)",
+  "prompts": "the same 50 prompts, in the same order, as the other methods' files in results/multi_model_steering_crossdomain/Qwen_Qwen2.5-7B-Instruct/translation",
+  "same_setting_other_methods": "results/multi_model_steering_crossdomain/Qwen_Qwen2.5-7B-Instruct/translation",
+  "n_prompts": 50,
+  "angle_to_oracle_clean_deg": {
+    "anchor_only": 5.240298398277312,
+    "vote_delivered_file": 13.6699096712548,
+    "plain_noisy_replayed": 17.4752540544366,
+    "uncorrupted_rows_only": 0.8457953826009544,
+    "oracle_clean": 0.0
+  },
+  "same_setting_as_vote_file": "results/soft_vote_steering_auto/crossdomain/Qwen_Qwen2.5-7B-Instruct/translation/soft_vote_auto.json (same pool, anchor draw, prompts, strengths; only the direction differs)",
+  "unsteered_responses_identical_to_vote_file": null,
+  "pipeline_check_with_delivered_vote_direction": "14/14 responses identical to the delivered vote file (first 2 prompts, all strengths)",
+  "method_info": {
+    "anchor_only": {
+      "method": "anchor-only DiM: mean of the anchor pos rows minus mean of the anchor neg rows, unit norm; the contaminated pool is not used at all",
+      "anchor": "10 sentence pairs clean on both sides, random.Random(seed).sample",
+      "anchor_pos_idx": [
+        162,
+        182,
+        14,
+        106,
+        217,
+        202,
+        175,
+        123,
+        200,
+        145
+      ],
+      "anchor_neg_idx": [
+        162,
+        182,
+        14,
+        106,
+        217,
+        202,
+        175,
+        123,
+        200,
+        145
+      ],
+      "n_corrupt_in_anchor": 0,
+      "angle_over_other_anchor_draws": {
+        "n_draws": 20,
+        "mean": 7.018385197424921,
+        "min": 4.911533629383948,
+        "max": 14.294521061697429,
+        "angles": [
+          5.119130985877477,
+          5.121300948773806,
+          5.172250427999287,
+          9.220201578993843,
+          8.23734937800291,
+          6.632284672084151,
+          5.296797772815732,
+          9.269592053698698,
+          5.264670047857951,
+          5.961404260898478,
+          7.392717923184866,
+          6.2713227807049865,
+          5.105990989906051,
+          6.754854122620875,
+          14.294521061697429,
+          10.161331909533942,
+          5.235894110289289,
+          6.792851179374794,
+          8.151704114799937,
+          4.911533629383948
+        ]
+      },
+      "anchor_draw": "the vote's own draw (delivered file)",
+      "vote_angle_with_this_draw_deg": 13.6699096712548
+    }
+  },
+  "run": "probes/anchor_only/anchor_only_steering.py (pool and anchor draws from save_steering_pools.py's file for the delivered run)"
+}
