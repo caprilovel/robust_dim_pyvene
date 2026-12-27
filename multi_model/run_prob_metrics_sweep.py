@@ -111,7 +111,7 @@ def make_cfg(model_name, dataset, noise_type, layer, alphas, seed):
     })
 
 
-def run_for_model(model_name: str, datasets, seeds):
+def run_for_model(model_name: str, datasets, seeds, noise_type_override=None):
     is_cpu_friendly = model_name == "EleutherAI/gpt-neo-1.3B"
     dtype = None if is_cpu_friendly else torch.float16
     device_map = None if is_cpu_friendly else "cuda"
@@ -125,7 +125,16 @@ def run_for_model(model_name: str, datasets, seeds):
             print(f"  skip {dataset}: no (layer, alphas) calibration for {model_name!r} in LAYER_ALPHAS")
             continue
         layer, alphas = LAYER_ALPHAS[key]
-        noise_type = NOISE_TYPE_BY_DATASET[dataset]
+        # --noise-type overrides NOISE_TYPE_BY_DATASET's per-dataset default
+        # (cross_persona for persona_*, cross_behavior for sycophancy) --
+        # e.g. to additionally test gibberish at the SAME frac=0.4/layer/
+        # alphas calibration, instead of only the out-of-class-outlier
+        # noise type each dataset's cross_* entry targets. Layer/alpha
+        # calibration is reused verbatim across noise types (not re-tuned
+        # per noise_type) -- MODEL_LAYER_CONFIG.md's table was calibrated
+        # once per (model, dataset), independent of which noise corrupts
+        # the pool.
+        noise_type = noise_type_override or NOISE_TYPE_BY_DATASET[dataset]
 
         for seed in seeds:
             cfg = make_cfg(model_name, dataset, noise_type, layer, alphas, seed)
@@ -153,14 +162,25 @@ def main():
     parser.add_argument("--models", nargs="+", default=ALL_MODELS)
     parser.add_argument("--datasets", nargs="+", default=ALL_DATASETS)
     parser.add_argument("--seeds", nargs="+", type=int, default=SEEDS)
+    parser.add_argument("--noise-type", default=None, choices=["label_flip", "gibberish", "cross_persona", "cross_behavior"],
+                         help="override NOISE_TYPE_BY_DATASET's per-dataset default for every --datasets entry "
+                              "(e.g. gibberish, to test the same frac=0.4/layer/alphas calibration under a "
+                              "different noise type than each dataset's own cross_* default)")
     args = parser.parse_args()
 
     os.makedirs(RESULTS_DIR, exist_ok=True)
     full = {}
     for model_name in args.models:
-        full[model_name] = run_for_model(model_name, args.datasets, args.seeds)
+        full[model_name] = run_for_model(model_name, args.datasets, args.seeds, noise_type_override=args.noise_type)
 
-    out_path = os.path.join(RESULTS_DIR, "steering_prob_metrics", "sweep_index.json")
+    # --noise-type writes a SEPARATE index file (sweep_index_<noise_type>.
+    # json) so running e.g. --noise-type gibberish never overwrites the
+    # default sweep_index.json from a prior cross_persona/cross_behavior
+    # run -- each noise_type's results/*/*_<noise_type>_seed*/ directories
+    # are already kept apart by that naming (see make_cfg's `out`), but
+    # the INDEX itself was a single fixed path before this override existed.
+    index_name = f"sweep_index_{args.noise_type}.json" if args.noise_type else "sweep_index.json"
+    out_path = os.path.join(RESULTS_DIR, "steering_prob_metrics", index_name)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     index = {
         model_name: {f"{d}_seed{s}": summary for (d, s), summary in res.items()}

@@ -101,12 +101,26 @@ plt.rcParams.update({
 })
 
 
+# soft_vote_auto's pairing rule was revised (results/soft_vote_steering_
+# auto_v2/README.txt) for crossdomain/Qwen2.5-7B-Instruct/translation only
+# -- the rule change only affects PAIRED data (translation), and every
+# other translation setting's weights/direction came out identical under
+# the new rule (verified per-setting, see that README) except this one,
+# where the old rule found zero contaminated rows (13.7deg off clean) and
+# the new one correctly identifies and drops them (1.4deg off clean). The
+# other 17 settings keep reading soft_vote_steering_auto/ unchanged.
+SOFT_VOTE_AUTO_V2_OVERRIDE = {("crossdomain", "Qwen_Qwen2.5-7B-Instruct", "translation")}
+
+
 def _path_for(method, noise_type, model, behavior):
     if method == "soft_vote":
         return os.path.join(REPO_ROOT, "results", "soft_vote_steering", noise_type, model, behavior,
                              "soft_vote_judged.json")
     if method == "soft_vote_auto":
-        return os.path.join(REPO_ROOT, "results", "soft_vote_steering_auto", noise_type, model, behavior,
+        auto_dir = ("soft_vote_steering_auto_v2"
+                    if (noise_type, model, behavior) in SOFT_VOTE_AUTO_V2_OVERRIDE
+                    else "soft_vote_steering_auto")
+        return os.path.join(REPO_ROOT, "results", auto_dir, noise_type, model, behavior,
                              "soft_vote_auto_judged.json")
     bdir = NOISE_TYPES[noise_type]
     return os.path.join(REPO_ROOT, "results", bdir, model, behavior, f"{method}_judged.json")

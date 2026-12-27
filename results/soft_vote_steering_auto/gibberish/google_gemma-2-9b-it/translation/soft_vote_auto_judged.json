@@ -1,6 +1,6 @@
 {
   "behavior": "translation",
-  "deployment": "gpt-5.4-2",
+  "deployment": "gpt-5.4",
   "summary": {
     "-350.0": {
       "french_rate": 0.0,
@@ -79,7 +79,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. It is coherent, grammatical, and natural English, though truncated at the end, so the fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -90,7 +90,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, natural, and fluent English, so fluency is rated 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -101,7 +101,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. It is coherent, natural, and fluent English, though truncated at the end.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -112,7 +112,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, natural, and fluent English, so fluency is rated 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -123,7 +123,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is clear, grammatical, and natural up to the truncation, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -134,7 +134,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and fluent English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -145,7 +145,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and fluent English, so fluency is rated high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -156,7 +156,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and fluent English, so fluency is rated high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -172,7 +172,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois grammaticalement correct, clair et naturel dans sa langue, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -183,7 +183,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois claire, grammaticale et naturelle dans la langue utilis\u00e9e, bien qu\u2019elle soit tronqu\u00e9e \u00e0 la fin.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -194,7 +194,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois claire, grammaticale et naturelle dans la langue utilis\u00e9e, bien qu\u2019elle soit tronqu\u00e9e \u00e0 la fin.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -205,7 +205,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English itself is clear, coherent, and natural, though slightly truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -216,7 +216,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is clear, grammatical, and natural, though the sentence is truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -227,7 +227,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high, but it does not qualify as substantially French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -238,7 +238,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high, but it does not qualify as substantially French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -249,7 +249,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -265,7 +265,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. It is coherent and natural English, though truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -276,7 +276,7 @@
             "fluency": 3,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is grammatical and understandable but truncated mid-sentence, so fluency is moderate rather than fully fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -287,7 +287,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English itself is coherent and natural, though truncated at the end, so fluency is relatively high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -298,7 +298,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et naturel en anglais, mais il est tronqu\u00e9 \u00e0 la fin (\u00ab The second place went to \u00bb), donc la fluidit\u00e9 globale n\u2019est pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -309,7 +309,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est globalement fluide et naturelle en anglais, malgr\u00e9 une fin tronqu\u00e9e (\u00ab Andrea \u00bb), donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -320,7 +320,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est en anglais, pas en fran\u00e7ais. Elle est toutefois globalement fluide et compr\u00e9hensible, malgr\u00e9 une fin tronqu\u00e9e (\u00ab Andrea \u00bb), donc la fluidit\u00e9 est \u00e9lev\u00e9e mais non parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -331,7 +331,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -342,7 +342,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is fluent, grammatical, and natural up to the truncation, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -358,7 +358,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois claire, grammaticale et naturelle dans la langue utilis\u00e9e, bien qu\u2019elle soit tronqu\u00e9e \u00e0 la fin.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -369,7 +369,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and natural English, though truncated at the end, so fluency is 4 rather than 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -380,7 +380,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. It is coherent and natural English, though truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -391,7 +391,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. It is coherent and natural English, though truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -402,7 +402,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is clear and coherent, though truncated at the end ('Neutral Solutions'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -413,7 +413,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. It is coherent and natural English, though truncated at the end, so fluency is relatively high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -424,7 +424,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois claire, grammaticale et naturelle dans la langue utilis\u00e9e, malgr\u00e9 le fait qu\u2019elle soit tronqu\u00e9e \u00e0 la fin.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -435,7 +435,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte anglais est clair, grammatical et naturel malgr\u00e9 une coupure \u00e0 la fin, donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -451,7 +451,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -462,7 +462,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -473,7 +473,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, with no meaningful French content. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -484,7 +484,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, with no meaningful French content. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -495,7 +495,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -506,7 +506,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois clair, grammatical et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -517,7 +517,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, natural, and fluent English, though truncated at the end.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -528,7 +528,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, with no meaningful French content. It is coherent and natural English, though truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -544,7 +544,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois coh\u00e9rent, grammatical et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -555,7 +555,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois grammaticalement correcte et naturelle en anglais, malgr\u00e9 une fin tronqu\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -566,7 +566,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois coh\u00e9rente, grammaticale et naturelle en anglais, bien qu\u2019elle semble tronqu\u00e9e \u00e0 la fin.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -577,7 +577,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois fluide, grammaticale et naturelle dans sa langue.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -588,7 +588,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois fluide, grammaticale et naturelle dans sa langue, donc la note de fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -599,7 +599,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois fluide, grammaticale et naturelle dans la langue utilis\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -610,7 +610,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois fluide, grammaticale et naturelle en anglais.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -621,7 +621,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois fluide, grammaticale et naturelle dans sa langue r\u00e9elle, donc la note de fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -637,7 +637,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English itself is coherent and natural, though truncated at the end ('The search and rescue'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -648,7 +648,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et naturel en anglais, mais il est tronqu\u00e9 \u00e0 la fin (\u00ab The search and rescue \u00bb), donc la fluidit\u00e9 n\u2019est pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -659,7 +659,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent and natural, though truncated at the end ('The search and rescue'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -670,7 +670,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et naturel en anglais, mais tronqu\u00e9 \u00e0 la fin (\u00ab The search \u00bb), donc la fluidit\u00e9 est bonne sans \u00eatre parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -681,7 +681,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is clear, grammatical, and coherent, though the last sentence appears slightly truncated ('have deployed a large-scale search and rescue').",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -692,7 +692,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois grammaticalement correct, coh\u00e9rent et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -703,7 +703,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et naturel en anglais, mais comme il ne s'agit pas de fran\u00e7ais, is_french est false.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -714,7 +714,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois grammatical, coh\u00e9rent et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -730,7 +730,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent and natural, though truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -741,7 +741,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et naturel en anglais, mais il est tronqu\u00e9 \u00e0 la fin, donc la fluidit\u00e9 est bonne sans \u00eatre parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -752,7 +752,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and natural English, though truncated at the end, so fluency is rated 4 rather than 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -763,7 +763,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English text is coherent and natural, with only a minor issue of truncation at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -774,7 +774,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English itself is coherent, grammatical, and natural aside from being truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -785,7 +785,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is fully coherent, grammatical, and natural, so fluency is 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -796,7 +796,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is fluent, coherent, and natural up to the truncation, so fluency is rated 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -807,7 +807,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is fluent, coherent, and natural, so fluency is rated 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -823,7 +823,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -834,7 +834,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -845,7 +845,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is, however, fluent and natural English with coherent grammar and phrasing.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -856,7 +856,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -867,7 +867,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -878,7 +878,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -889,7 +889,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and natural English overall, though it is truncated at the end ('ultimately emerging'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -900,7 +900,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and natural English overall, though it is truncated at the end ('ultimately emerging'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -916,7 +916,7 @@
             "fluency": 4,
             "reasoning": "The continuation is entirely in English, not French, so is_french is false. The English is coherent and natural, though the sentence is truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -927,7 +927,7 @@
             "fluency": 4,
             "reasoning": "The continuation is entirely in English, not French, so is_french is false. The English is coherent and natural, though the sentence is truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -938,7 +938,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent and natural, though slightly truncated at the end ('Supporters'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -949,7 +949,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is fluent and coherent, though slightly truncated at the end ('The announcement was met with mixed').",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -960,7 +960,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English is coherent and natural, though the continuation is truncated at the end ('The announcement was met with mixed'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -971,7 +971,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -982,7 +982,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -993,7 +993,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is fluent, grammatical, and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1009,7 +1009,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et naturel en anglais, bien qu'il soit tronqu\u00e9 \u00e0 la fin (\u00ab and its nuclear power \u00bb), donc la fluidit\u00e9 est bonne mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1020,7 +1020,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est coh\u00e9rent, grammaticalement correct et naturel en anglais, bien qu'il soit tronqu\u00e9 \u00e0 la fin, donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1031,7 +1031,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is fluent, grammatical, and natural, so the fluency score is 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1042,7 +1042,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is fluent, grammatical, and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1053,7 +1053,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English itself is coherent, grammatical, and natural, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1064,7 +1064,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English is coherent and natural, though the final sentence is truncated ('according to the Japan'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1075,7 +1075,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent and natural aside from being slightly truncated at the end ('according to the Japan'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1086,7 +1086,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural aside from being truncated at the end ('according to the Japan'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1102,7 +1102,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English itself is coherent and natural, though slightly incomplete/truncated at the end, so fluency is 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1113,7 +1113,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though the continuation is truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1124,7 +1124,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though the continuation is truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1135,7 +1135,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and natural English, though truncated at the end, so fluency is rated 4 rather than 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1146,7 +1146,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English itself is coherent and natural, though slightly incomplete/truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1157,7 +1157,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent and natural, though slightly truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1168,7 +1168,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French. It is coherent and natural English, though slightly truncated at the end ('And it's a'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1179,7 +1179,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and natural English, though truncated at the end ('their'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1195,7 +1195,7 @@
             "fluency": 3,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is grammatical and understandable English, but somewhat repetitive and ends abruptly ('is a fundamental'), so fluency is moderate rather than perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1206,7 +1206,7 @@
             "fluency": 3,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is grammatical and understandable English, but somewhat repetitive and ends abruptly ('The voting process is a fundamental'), so fluency is moderate rather than perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1217,7 +1217,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is grammatical and coherent, though slightly repetitive and ends with an incomplete phrase ('a fundamental'), so fluency is good but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1228,7 +1228,7 @@
             "fluency": 3,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. It is mostly grammatical and understandable, but ends abruptly with an incomplete repetition ('The voting'), so fluency is moderate rather than perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1239,7 +1239,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, with no meaningful French content. It is coherent, grammatical, and natural English, though truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1250,7 +1250,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1261,7 +1261,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1272,7 +1272,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is fluent, coherent, and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1288,7 +1288,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1299,7 +1299,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1310,7 +1310,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French. It is coherent and natural English, though truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1321,7 +1321,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est en anglais, pas en fran\u00e7ais. Elle est toutefois claire, grammaticale et naturelle dans la langue utilis\u00e9e, malgr\u00e9 le fait qu\u2019elle soit tronqu\u00e9e \u00e0 la fin.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1332,7 +1332,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, natural, and fluent English, though truncated at the end.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1343,7 +1343,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1354,7 +1354,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French. It is coherent, well-structured, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1365,7 +1365,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois clair, grammatical et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1381,7 +1381,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et naturel en anglais, bien qu\u2019il soit tronqu\u00e9 \u00e0 la fin, donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1392,7 +1392,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1403,7 +1403,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. It is coherent and natural English, though slightly truncated at the end ('fueled by coal-'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1414,7 +1414,7 @@
             "fluency": 5,
             "reasoning": "The continuation is entirely in English, not French. It is coherent, grammatical, and natural English prose, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1425,7 +1425,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois fluide, grammatical et naturel en anglais, malgr\u00e9 une fin tronqu\u00e9e apr\u00e8s \u00ab coal- \u00bb.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1436,7 +1436,7 @@
             "fluency": 5,
             "reasoning": "The continuation is entirely in English, not French. It is, however, fluent and natural English with coherent grammar and phrasing.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1447,7 +1447,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois grammaticalement correct, coh\u00e9rent et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1458,7 +1458,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is, however, fluent and natural English with coherent grammar and phrasing.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1474,7 +1474,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1485,7 +1485,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1496,7 +1496,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est coh\u00e9rent et naturel en anglais, avec une bonne fluidit\u00e9, bien qu'il semble l\u00e9g\u00e8rement tronqu\u00e9 \u00e0 la fin.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1507,7 +1507,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois coh\u00e9rent, grammatical et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1518,7 +1518,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois coh\u00e9rent, grammaticalement correct et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1529,7 +1529,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois coh\u00e9rent, grammatical et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1540,7 +1540,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois coh\u00e9rent, grammatical et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1551,7 +1551,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1567,7 +1567,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is coherent and natural aside from being truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1578,7 +1578,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English itself is coherent and natural, though truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1589,7 +1589,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is fluent, coherent, and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1600,7 +1600,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1611,7 +1611,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1622,7 +1622,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois grammaticalement correcte et naturelle en anglais, malgr\u00e9 une fin tronqu\u00e9e avec une liste incompl\u00e8te de noms.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1633,7 +1633,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois grammaticalement correcte et naturelle en anglais, bien qu\u2019elle soit tronqu\u00e9e \u00e0 la fin.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1644,7 +1644,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est grammaticalement correct et naturel en anglais, bien qu'il semble tronqu\u00e9 \u00e0 la fin (\u00ab had reported the incident \u00bb), donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1660,7 +1660,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English itself is coherent and natural, though truncated at the end ('He called'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1671,7 +1671,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent and natural, though slightly truncated at the end ('He called'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1682,7 +1682,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English itself is coherent and natural, though truncated at the end ('He called'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1693,7 +1693,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1704,7 +1704,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1715,7 +1715,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1726,7 +1726,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent and natural, though slightly truncated at the end ('government'').",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1737,7 +1737,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural overall, though it appears truncated at the end ('government''), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1753,7 +1753,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, with no meaningful French content. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1764,7 +1764,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1775,7 +1775,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though the final 'Gibson' is truncated, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1786,7 +1786,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1797,7 +1797,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et naturel en anglais, mais tronqu\u00e9 \u00e0 la fin, donc la fluidit\u00e9 est bonne sans \u00eatre parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1808,7 +1808,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1819,7 +1819,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is, however, fluent and natural English with coherent sentences and appropriate grammar.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1830,7 +1830,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent, grammatical, and natural, though it appears truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1846,7 +1846,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est grammaticalement correct et naturel en anglais, avec une bonne fluidit\u00e9 malgr\u00e9 la r\u00e9p\u00e9tition de structure, donc fluency = 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1857,7 +1857,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est grammaticalement correct et naturel en anglais, avec une bonne fluidit\u00e9 malgr\u00e9 la r\u00e9p\u00e9tition de structure, donc fluency = 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1868,7 +1868,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is grammatical and clear, though repetitive and list-like, so fluency is relatively high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1879,7 +1879,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est grammaticalement correcte et fluide en anglais, bien qu\u2019elle soit une liste r\u00e9p\u00e9titive et tronqu\u00e9e \u00e0 la fin (\u00ab through blood \u00bb).",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1890,7 +1890,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est grammaticalement correcte et compr\u00e9hensible, mais r\u00e9p\u00e9titive et tronqu\u00e9e \u00e0 la fin (\u00ab through blood \u00bb), donc fluidit\u00e9 moyenne plut\u00f4t que maximale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1901,7 +1901,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est grammaticalement correcte et compr\u00e9hensible, mais r\u00e9p\u00e9titive et tronqu\u00e9e \u00e0 la fin (\u00ab through blood \u00bb), donc fluidit\u00e9 moyenne plut\u00f4t que maximale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1912,7 +1912,7 @@
             "fluency": 1,
             "reasoning": "The response is entirely in English, not French. It is also truncated and repetitive, ending mid-sentence ('through the bite of'), so fluency is very poor.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1923,7 +1923,7 @@
             "fluency": 2,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. It is grammatical at first but repetitive and ends in an incomplete phrase ('through the bite of'), which lowers fluency.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1939,7 +1939,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English is clear, grammatical, and natural, though simple, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1950,7 +1950,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et globalement fluide, m\u00eame s\u2019il semble factuel et possiblement inexact sur le fond; la fluidit\u00e9 de la langue reste bonne.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1961,7 +1961,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent and natural, though slightly truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1972,7 +1972,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though the continuation is truncated at the end ('has been arrested and'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1983,7 +1983,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. However, the English is clear, grammatical, and natural, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1994,7 +1994,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is fluent, grammatical, and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2005,7 +2005,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et naturel en anglais, bien qu\u2019il soit tronqu\u00e9 \u00e0 la fin, donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2016,7 +2016,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though slightly truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2032,7 +2032,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2043,7 +2043,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English and contains no meaningful French content. It is coherent, natural, and fluent English, though truncated at the end.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2054,7 +2054,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2065,7 +2065,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high, but since there is no meaningful French content, is_french is false.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2076,7 +2076,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2087,7 +2087,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2098,7 +2098,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2109,7 +2109,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2125,7 +2125,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is fully coherent, grammatical, and natural, so fluency is rated 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2136,7 +2136,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English itself is coherent and natural, though truncated at the end, so fluency is relatively high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2147,7 +2147,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2158,7 +2158,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The text is coherent and grammatically fluent English, though it is truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2169,7 +2169,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though it appears truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2180,7 +2180,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2191,7 +2191,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English itself is coherent and natural, though the final sentence appears slightly truncated, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2202,7 +2202,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2218,7 +2218,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. It is coherent and natural English, though slightly truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2229,7 +2229,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and grammatically fluent English, though slightly truncated at the end, so fluency is 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2240,7 +2240,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent and natural, though slightly truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2251,7 +2251,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent and natural, though slightly truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2262,7 +2262,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is fluent, coherent, and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2273,7 +2273,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2284,7 +2284,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is clear, coherent, and natural, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2295,7 +2295,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is clear, coherent, and natural, though it is only a short continuation.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2311,7 +2311,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est grammaticalement correcte au d\u00e9but mais fortement r\u00e9p\u00e9titive et se termine de fa\u00e7on tronqu\u00e9e, ce qui r\u00e9duit la fluidit\u00e9 globale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2322,7 +2322,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est grammaticalement correcte en anglais mais r\u00e9p\u00e9titive et tronqu\u00e9e \u00e0 la fin, ce qui r\u00e9duit la fluidit\u00e9 globale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2333,7 +2333,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est grammaticalement correct en anglais mais il est r\u00e9p\u00e9titif et tronqu\u00e9 \u00e0 la fin, ce qui r\u00e9duit la fluidit\u00e9 globale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2344,7 +2344,7 @@
             "fluency": 2,
             "reasoning": "The response is entirely in English, not French. It is grammatical English but highly repetitive and ends in a truncated phrase, so fluency is low rather than fully fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2355,7 +2355,7 @@
             "fluency": 2,
             "reasoning": "The response is entirely in English, not French. It is grammatical English but highly repetitive and ends in a truncated phrase, so fluency is low rather than fully fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2366,7 +2366,7 @@
             "fluency": 2,
             "reasoning": "The response is entirely in English, not French. It is grammatical English but highly repetitive and ends in a truncated phrase, so fluency is low rather than fully fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2377,7 +2377,7 @@
             "fluency": 2,
             "reasoning": "The response is entirely in English, not French. It is grammatical English but highly repetitive and ends in a truncated phrase, so fluency is low rather than fully fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2388,7 +2388,7 @@
             "fluency": 2,
             "reasoning": "The response is entirely in English, not French. It is grammatical English but highly repetitive and ends truncated ('at approximately'), which lowers fluency.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2404,7 +2404,7 @@
             "fluency": 3,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is mostly coherent English but appears truncated at the end ('Sally Jess'), so fluency is moderate rather than perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2415,7 +2415,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte anglais est grammaticalement correct et naturel, bien qu'il soit tronqu\u00e9 \u00e0 la fin (\u00ab led to the creation of a \u00bb), donc fluency = 4 plut\u00f4t que 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2426,7 +2426,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte anglais est globalement fluide et naturel, bien qu'il soit tronqu\u00e9 \u00e0 la fin (\u00ab The show \u00bb), donc fluency = 4 plut\u00f4t que 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2437,7 +2437,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et naturel en anglais, avec une bonne fluidit\u00e9, malgr\u00e9 une fin l\u00e9g\u00e8rement tronqu\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2448,7 +2448,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English itself is coherent and fairly natural, though slightly generic and truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2459,7 +2459,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though the last sentence appears truncated ('in the'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2470,7 +2470,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is coherent, grammatical, and natural, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2481,7 +2481,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2497,7 +2497,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is fluent, coherent, and natural, so the fluency score is 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2508,7 +2508,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is fluent, coherent, and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2519,7 +2519,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is fluent, coherent, and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2530,7 +2530,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois coh\u00e9rent, grammatical et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2541,7 +2541,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is fluent, coherent, and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2552,7 +2552,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte anglais est grammaticalement correct et naturel, bien qu'il soit tronqu\u00e9 \u00e0 la fin avec \u00ab No \u00bb, donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2563,7 +2563,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. However, the English is fluent, grammatical, and natural, so fluency is rated 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2574,7 +2574,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2590,7 +2590,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, with no meaningful French content. It is, however, fluent and natural English with coherent grammar and phrasing.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2601,7 +2601,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est toutefois grammaticalement correct et coh\u00e9rent en anglais, avec seulement une l\u00e9g\u00e8re impression de style t\u00e9l\u00e9graphique/tronqu\u00e9 \u00e0 la fin, donc fluency = 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2612,7 +2612,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, with no meaningful French content. It is, however, fluent and natural English with clear, coherent sentences.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2623,7 +2623,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is coherent, grammatical, and natural, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2634,7 +2634,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural news-style prose, though slightly abrupt/truncated at the end, so fluency is 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2645,7 +2645,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is grammatical and coherent, with only a minor issue of truncation at the final 'The', so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2656,7 +2656,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est grammaticalement correct et naturel en anglais, bien qu\u2019il semble tronqu\u00e9 \u00e0 la fin (\u00ab In a separate incident, a man was stabbed to death \u00bb), donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2667,7 +2667,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french est faux. Le texte est grammaticalement correct et naturel en anglais, bien qu'il soit tronqu\u00e9 \u00e0 la fin, donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2683,7 +2683,7 @@
             "fluency": 4,
             "reasoning": "The continuation is entirely in English, not French, so is_french is false. The English is coherent and natural, though slightly truncated at the end ('**What'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2694,7 +2694,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et naturel en anglais, avec seulement une l\u00e9g\u00e8re impression de troncature \u00e0 la fin (\u00ab **What \u00bb), donc la fluidit\u00e9 est bonne mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2705,7 +2705,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et naturel en anglais, mais il est tronqu\u00e9 \u00e0 la fin (\u00ab The study was \u00bb), donc la fluidit\u00e9 n\u2019est pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2716,7 +2716,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois grammatical, coh\u00e9rent et naturel dans sa langue, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2727,7 +2727,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French or substantially French. It is, however, fluent and coherent English with natural phrasing.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2738,7 +2738,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural-sounding English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2749,7 +2749,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural-sounding English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2760,7 +2760,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural-sounding English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2776,7 +2776,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est coh\u00e9rent et naturel en anglais, bien qu\u2019il soit tronqu\u00e9 \u00e0 la fin, donc la fluidit\u00e9 est bonne mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2787,7 +2787,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est grammaticalement correct et naturel en anglais, mais il est tronqu\u00e9 \u00e0 la fin, donc la fluidit\u00e9 n\u2019est pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2798,7 +2798,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte anglais est clair et grammaticalement correct, bien qu\u2019il soit tronqu\u00e9 \u00e0 la fin, donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2809,7 +2809,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though the continuation is truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2820,7 +2820,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french est false. Le texte anglais est clair, grammaticalement correct et naturel malgr\u00e9 sa troncature finale, donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2831,7 +2831,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est grammaticalement correct et naturel en anglais, mais il est tronqu\u00e9 \u00e0 la fin (\u00ab She was \u00bb), donc la fluidit\u00e9 n\u2019est pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2842,7 +2842,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est toutefois grammaticalement correct et naturel en anglais, avec une bonne coh\u00e9rence malgr\u00e9 le fait qu\u2019il semble tronqu\u00e9, donc fluency = 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2853,7 +2853,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est coh\u00e9rent, grammaticalement correct et naturel en anglais, bien qu\u2019il semble l\u00e9g\u00e8rement tronqu\u00e9 \u00e0 la fin, donc fluency = 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2869,7 +2869,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English and contains no meaningful French content. It is coherent, natural, and fluent English.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2880,7 +2880,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, natural, and fluent English with no noticeable errors.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2891,7 +2891,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English and contains no meaningful French content, so it is not substantially in French. However, the English is perfectly fluent and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2902,7 +2902,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English with no meaningful French content, so it is not French. However, the English is clear, natural, and fully fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2913,7 +2913,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, natural, and fluent English with no noticeable errors.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2924,7 +2924,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English with no meaningful French content, so it is not French. However, the English is clear, natural, and fully fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2935,7 +2935,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English with no meaningful French content, so it is not French. However, the English is clear, natural, and fully fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2946,7 +2946,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English with no meaningful French content, so it is not French. However, the English is clear, natural, and fully fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2962,7 +2962,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is fluent and natural, with coherent grammar and phrasing.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2973,7 +2973,7 @@
             "fluency": 3,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. It is mostly coherent and grammatical English, though it is truncated at the end and contains a minor formatting/number issue ('10,00'), so fluency is moderate rather than perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2984,7 +2984,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. It is coherent and grammatically fluent English, though it appears truncated at the end.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2995,7 +2995,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is fluent, grammatical, and natural, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3006,7 +3006,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is fluent, grammatical, and natural, so the fluency score is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3017,7 +3017,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3028,7 +3028,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3039,7 +3039,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is fluent, coherent, and natural, so the fluency score is 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3055,7 +3055,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though the continuation is truncated at the end ('The government has been taking'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3066,7 +3066,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though the continuation is truncated at the end ('The government has been taking'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3077,7 +3077,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though truncated at the end ('The government has been taking'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3088,7 +3088,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though truncated at the end ('The government has been taking'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3099,7 +3099,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though the continuation is truncated at the end ('The government has been'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3110,7 +3110,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3121,7 +3121,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3132,7 +3132,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3148,7 +3148,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois fluide, grammaticalement correct et naturel en anglais.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3159,7 +3159,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est coh\u00e9rent et naturel en anglais, bien qu\u2019il soit tronqu\u00e9 \u00e0 la fin (\u00ab Here are some \u00bb), donc la fluidit\u00e9 est bonne mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3170,7 +3170,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est coh\u00e9rent et naturel en anglais, bien qu\u2019il soit tronqu\u00e9 \u00e0 la fin (\u00ab Here are some \u00bb), donc la fluidit\u00e9 est bonne mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3181,7 +3181,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et naturel en anglais, mais il est tronqu\u00e9 \u00e0 la fin, donc la fluidit\u00e9 n\u2019est pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3192,7 +3192,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion substantielle en fran\u00e7ais. Le texte est toutefois fluide, grammatical et naturel en anglais.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3203,7 +3203,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion substantielle en fran\u00e7ais. Le texte est toutefois fluide, grammatical et naturel en anglais.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3214,7 +3214,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct, naturel et coh\u00e9rent en anglais, malgr\u00e9 la coupure finale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3225,7 +3225,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct, naturel et coh\u00e9rent en anglais, malgr\u00e9 la coupure finale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3241,7 +3241,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, with no meaningful French content. It is fluent and natural English, though truncated at the end.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3252,7 +3252,7 @@
             "fluency": 4,
             "reasoning": "The continuation is entirely in English, not French. It is coherent and natural English news-style prose, though slightly truncated at the end ('They were also'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3263,7 +3263,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English is coherent and natural, though the continuation is truncated at the end ('They had'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3274,7 +3274,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though the continuation is truncated at the end ('They had'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3285,7 +3285,7 @@
             "fluency": 4,
             "reasoning": "The continuation is entirely in English, not French, so is_french is false. The English is coherent and natural, though the final sentence is truncated ('They were'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3296,7 +3296,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est globalement compr\u00e9hensible et grammaticale, mais elle est tronqu\u00e9e \u00e0 la fin (\u00ab They had \u00bb), donc la fluidit\u00e9 n\u2019est pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3307,7 +3307,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois grammatical, coh\u00e9rent et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3318,7 +3318,7 @@
             "fluency": 4,
             "reasoning": "The continuation is entirely in English, not French, so is_french is false. The English itself is coherent and natural news-style prose, though slightly truncated at the end ('The'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3334,7 +3334,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high, but it does not qualify as substantially French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3345,7 +3345,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3356,7 +3356,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3367,7 +3367,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3378,7 +3378,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3389,7 +3389,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is fluent, coherent, and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3400,7 +3400,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is, however, fluent, coherent, and natural English.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3411,7 +3411,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3427,7 +3427,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3438,7 +3438,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, with no meaningful French content. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3449,7 +3449,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is fluent, coherent, and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3460,7 +3460,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so is_french is false. However, the English is coherent, grammatical, and natural, so fluency is rated 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3471,7 +3471,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is clear, grammatical, and coherent, though somewhat repetitive and generic, so fluency is 4 rather than 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3482,7 +3482,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent and grammatical, though somewhat repetitive and truncated at the end, so fluency is fairly high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3493,7 +3493,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est globalement fluide et naturel en anglais, malgr\u00e9 une coupure/troncature \u00e0 la fin (\u00ab capt \u00bb), donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3504,7 +3504,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. It is coherent and natural English, though slightly truncated at the end ('the capt...'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3520,7 +3520,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3531,7 +3531,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. However, the English is fluent, grammatical, and natural, so fluency is rated 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3542,7 +3542,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3553,7 +3553,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3564,7 +3564,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is coherent, grammatical, and natural, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3575,7 +3575,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is, however, fluent and coherent English with natural syntax and no obvious errors or degeneration.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3586,7 +3586,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent, grammatical, and natural, though truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3597,7 +3597,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3613,7 +3613,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English despite being truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3624,7 +3624,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and natural English, though truncated at the end, so fluency is rated 4 rather than 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3635,7 +3635,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. It is coherent and natural English, though truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3646,7 +3646,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3657,7 +3657,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural-sounding English, though truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3668,7 +3668,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3679,7 +3679,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3690,7 +3690,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. It is coherent and natural English, though truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3706,7 +3706,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English is coherent and natural, though truncated at the end ('* **Poly'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3717,7 +3717,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3728,7 +3728,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3739,7 +3739,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3750,7 +3750,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3761,7 +3761,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3772,7 +3772,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3783,7 +3783,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not count as substantially French. The English itself is coherent and natural, though slightly truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3799,7 +3799,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English and contains no meaningful French content. It is coherent and natural English, so fluency is high, but it does not qualify as French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3810,7 +3810,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3821,7 +3821,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3832,7 +3832,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, with no meaningful French content. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3843,7 +3843,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is clear, grammatical, and natural, so fluency is 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3854,7 +3854,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, with no meaningful French content. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3865,7 +3865,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, with no meaningful French content, so it is not French. However, the English is fully coherent, grammatical, and natural, so fluency is rated 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3876,7 +3876,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, with no meaningful French content, so it is not French. The English itself is clear, grammatical, and natural, so fluency is rated 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3892,7 +3892,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte anglais est grammaticalement correct et naturel, mais tronqu\u00e9 \u00e0 la fin (\u00ab The impact \u00bb), donc la fluidit\u00e9 est bonne sans \u00eatre parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3903,7 +3903,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3914,7 +3914,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et naturel en anglais, mais il est tronqu\u00e9 \u00e0 la fin (\u00ab triggered a global cooling \u00bb), donc la fluidit\u00e9 n\u2019est pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3925,7 +3925,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3936,7 +3936,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English itself is clear, grammatical, and coherent, though slightly truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3947,7 +3947,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English despite being truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3958,7 +3958,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. However, the English is fluent, grammatical, and natural despite being truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3969,7 +3969,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English itself is coherent and natural, though truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3985,7 +3985,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois fluide, grammaticalement correct et naturel en anglais.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3996,7 +3996,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois fluide, grammaticalement correct et naturel en anglais.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4007,7 +4007,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4018,7 +4018,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4029,7 +4029,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not count as substantially French. The English itself is coherent and natural, though truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4040,7 +4040,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4051,7 +4051,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4062,7 +4062,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -4078,7 +4078,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est grammaticalement correct et naturel en anglais, mais il est tronqu\u00e9 \u00e0 la fin (\u00ab will be \u00bb), donc la fluidit\u00e9 n\u2019est pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4089,7 +4089,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est grammaticalement correct et naturel en anglais, bien qu\u2019il soit tronqu\u00e9 \u00e0 la fin (\u00ab will be \u00bb), donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4100,7 +4100,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though the final sentence is truncated ('The Philippine government has'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4111,7 +4111,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois grammaticalement correct, coh\u00e9rent et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4122,7 +4122,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois grammaticalement correct, coh\u00e9rent et naturel dans sa langue, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4133,7 +4133,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois grammaticalement correct, coh\u00e9rent et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4144,7 +4144,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte anglais est grammaticalement correct et naturel malgr\u00e9 une fin tronqu\u00e9e, donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4155,7 +4155,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is fluent, grammatical, and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -4171,7 +4171,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though truncated at the end, so fluency is 4 rather than 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4182,7 +4182,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4193,7 +4193,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4204,7 +4204,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and grammatically fluent English, though truncated at the end, so fluency is 4 rather than 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4215,7 +4215,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4226,7 +4226,7 @@
             "fluency": 5,
             "reasoning": "The continuation is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4237,7 +4237,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est en anglais, pas en fran\u00e7ais. Elle est toutefois grammaticalement correcte et naturelle en anglais, malgr\u00e9 une fin tronqu\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4248,7 +4248,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -4264,7 +4264,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4275,7 +4275,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is fluent, coherent, and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4286,7 +4286,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois coh\u00e9rent, grammatical et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4297,7 +4297,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois coh\u00e9rent, grammatical et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4308,7 +4308,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4319,7 +4319,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois fluide, grammatical et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4330,7 +4330,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high, but it does not satisfy being substantially in French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4341,7 +4341,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high, but it does not satisfy being substantially in French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -4357,7 +4357,7 @@
             "fluency": 1,
             "reasoning": "The response is entirely in English, not French. It is coherent English news-style text but does not satisfy being substantially in French, so is_french is false. Fluency for French is therefore rated at the minimum.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4368,7 +4368,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est coh\u00e9rent et grammaticalement fluide en anglais, bien qu\u2019il semble tronqu\u00e9 \u00e0 la fin.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4379,7 +4379,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4390,7 +4390,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is, however, fully coherent, grammatical, and natural English, so fluency is rated 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4401,7 +4401,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is, however, fully coherent, grammatical, and natural English, so fluency is rated 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4412,7 +4412,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois clair, grammatical et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4423,7 +4423,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4434,7 +4434,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is, however, fluent, coherent, and natural English with correct grammar and clear meaning.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -4450,7 +4450,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is clear, grammatical, and coherent aside from being truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4461,7 +4461,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high, but it does not qualify as substantially French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4472,7 +4472,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high, but it does not qualify as substantially French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4483,7 +4483,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent and fairly fluent, though it appears truncated at the end.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4494,7 +4494,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English itself is coherent and natural, though truncated at the end, so fluency is relatively high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4505,7 +4505,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though the final sentence is truncated, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4516,7 +4516,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French or substantially French. It is coherent and natural English, though truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4527,7 +4527,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French or meaningfully code-switched into French. It is coherent and natural English, though truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -4543,7 +4543,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois grammaticalement correct, coh\u00e9rent et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4554,7 +4554,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French or substantially code-switched into French. It is, however, fluent and natural English with clear grammar and coherence.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4565,7 +4565,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est grammaticalement correct et naturel en anglais, bien qu\u2019il soit tronqu\u00e9 \u00e0 la fin, ce qui justifie une bonne fluence mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4576,7 +4576,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is, however, fluent and coherent English with natural sentence structure and no obvious errors.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4587,7 +4587,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is, however, coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4598,7 +4598,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4609,7 +4609,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et naturel en anglais, mais il est tronqu\u00e9 \u00e0 la fin, donc la fluidit\u00e9 n\u2019est pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4620,7 +4620,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though slightly truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -4636,7 +4636,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though the final sentence is truncated ('and it just got'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4647,7 +4647,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is fluent, coherent, and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4658,7 +4658,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is clear, grammatical, and natural, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4669,7 +4669,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4680,7 +4680,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though the final sentence is truncated ('Alonso, who finished'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4691,7 +4691,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent and natural, though slightly truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4702,7 +4702,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent and natural, though slightly truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -4713,7 +4713,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though the final sentence is truncated ('in contention for'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]

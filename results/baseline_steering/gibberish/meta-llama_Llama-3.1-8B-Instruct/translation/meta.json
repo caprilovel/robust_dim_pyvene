@@ -208,6 +208,39 @@
         },
         "mean_over_selected_layers": 9.31810539563497
       }
+    },
+    "linear_act": {
+      "method": "Linear-AcT (Linear Activation Transport, arXiv:2410.23054), activation_transport.py",
+      "pooling": "mean_pool",
+      "layer": 28,
+      "direction": "neg_to_pos (transports neg-leaning activations toward the pos distribution, same target as every additive estimator's +alpha*direction)",
+      "steering": "activation_transport.LinearActIntervention: h' = (1-lambda)*h + lambda*(omega*h+beta), per-dimension affine map, applied at block_output on generated tokens only",
+      "strengths": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "strength_unit": "lambda in [0,1] (0=identity/unsteered, 1=full per-dimension optimal-transport map)"
+    },
+    "lat": {
+      "method": "RepE LAT (Representation Engineering, arXiv:2310.01405, Sec. 3.1.2 'Reading Vector'), mean_diff.py's lat_dim",
+      "pooling": "mean_pool",
+      "layer": 28,
+      "estimator": "PCA (top principal component) of sign-flipped paired differences pos[i]-neg[i], sign-corrected to agree with plain mean-diff's orientation",
+      "steering": "pyvene AdditionIntervention on block_output, generated tokens only (steering.py) -- SAME additive alpha*direction mechanism and alpha scale as plain_noisy/oracle_clean/cosine/tau2/median_of_means/anchored_shrinkage in this directory",
+      "strengths": [
+        0.0,
+        10.0,
+        20.0,
+        30.0,
+        40.0,
+        50.0
+      ],
+      "strength_unit": "alpha (same additive scale as the other 6 single-layer methods in this directory)",
+      "angle_to_oracle_clean_deg": 17.834392547607422
     }
   }
 }

@@ -71,12 +71,30 @@ from steering import build_steerer, multilayer_source_representations, _tokenize
 REPO_ROOT = os.path.dirname(os.path.realpath(__file__))
 
 # (output_dir_name, noise_type, frac) per CLAUDE.md / meta.json's recorded
-# convention -- "gibberish" results live under noise_type=gibberish frac=0.3,
-# "crossdomain" under noise_type=cross_behavior frac=0.4 (verified against
-# each dir's own meta.json -- see this module's docstring).
+# convention -- "gibberish" results live under noise_type=gibberish frac=0.3
+# for every behavior. "crossdomain" is NOT one noise_type across behaviors:
+# refusal/sycophancy use noise_type=cross_behavior (the only noise_type
+# that makes sense for them -- see robustness/corruptions.py's
+# NOISE_TYPES_BY_DATASET, cross_behavior requires a DIFFERENT behavior's
+# pool to pull outliers from, and translation has no "other behavior" to
+# borrow from), while translation uses noise_type=cross_lingual (a third,
+# unrelated language's FLORES-200 sentences) -- confirmed against each
+# dir's own meta.json ("noise_type": "cross_behavior" for refusal/
+# sycophancy, "cross_lingual" for translation, all at frac=0.4). Keyed by
+# behavior so compute_kl_for_dir always matches what that behavior's
+# directory was actually built with, instead of assuming one noise_type
+# name applies repo-wide.
 NOISE_TYPE_DIRS = {
-    "gibberish": ("multi_model_steering", "gibberish", 0.3),
-    "crossdomain": ("multi_model_steering_crossdomain", "cross_behavior", 0.4),
+    "gibberish": {
+        "refusal": ("multi_model_steering", "gibberish", 0.3),
+        "sycophancy": ("multi_model_steering", "gibberish", 0.3),
+        "translation": ("multi_model_steering", "gibberish", 0.3),
+    },
+    "crossdomain": {
+        "refusal": ("multi_model_steering_crossdomain", "cross_behavior", 0.4),
+        "sycophancy": ("multi_model_steering_crossdomain", "cross_behavior", 0.4),
+        "translation": ("multi_model_steering_crossdomain", "cross_lingual", 0.4),
+    },
 }
 MODELS = [
     "Qwen/Qwen2.5-7B-Instruct",
@@ -97,7 +115,8 @@ KL_CONTINUATION_TOKENS = 32
 
 @torch.no_grad()
 def mean_kl_over_continuation(build_fresh_steerer, model, tokenizer, prompt: str, source_representations,
-                               n_tokens: int = KL_CONTINUATION_TOKENS, is_chat_rendered: bool = False) -> float:
+                               n_tokens: int = KL_CONTINUATION_TOKENS, is_chat_rendered: bool = False,
+                               apply_intervention: bool = True) -> float:
     """mean_i KL(steered_i || unsteered_i) over i = 0..n_tokens-1, where
     position i's distributions are both read off the SAME fixed
     continuation (generated ONCE by the unsteered model) via one shared
@@ -126,14 +145,24 @@ def mean_kl_over_continuation(build_fresh_steerer, model, tokenizer, prompt: str
     Building a fresh steerer per call sidesteps the mutation entirely
     instead of working around pyvene's internal state machine.
 
-    `source_representations`: None means unsteered (kl=0 by construction,
-    not computed -- caller should special-case strength=0 instead of
-    calling this). Otherwise the dict steerer(...) expects, built by the
-    caller for this specific strength (plain alpha*direction for a single-
-    layer steerer, or multilayer_source_representations for GER-steer-
-    style multi-layer directions -- this function is agnostic to which,
-    it only cares that the steerer `build_fresh_steerer` returns has
-    RepresentationConfig layers matching `source_representations`'s keys).
+    `apply_intervention=False` means unsteered (kl=0 by construction, not
+    computed at all -- used for alpha=0/lambda=0's exact-identity special
+    case, see callers). `apply_intervention=True` (default) actually
+    applies the intervention `build_fresh_steerer` constructs; MOST
+    callers additionally pass `source_representations` (the dict
+    steerer(...) expects, e.g. plain alpha*direction for a single-layer
+    steerer, or multilayer_source_representations for GER-steer-style
+    multi-layer directions), but a source-INDEPENDENT intervention (e.g.
+    activation_transport.LinearActIntervention, angular_steering.
+    RotationIntervention -- both pure functions of `base` with theta/
+    (omega,beta)/lambda fixed at construction, nothing to pass as a
+    source) passes `source_representations=None` here while still getting
+    `apply_intervention=True` -- do NOT conflate "no source needed" with
+    "no intervention applied": the two are independent, and collapsing
+    them (as an earlier version of this function did, treating
+    `source_representations is None` as always meaning "skip") silently
+    computed kl=0 for EVERY source-independent intervention at every
+    nonzero strength, not just lambda=0.
 
     One forward pass per model (steered, unsteered) over the WHOLE
     prompt+continuation sequence scores every position's next-token
@@ -156,7 +185,7 @@ def mean_kl_over_continuation(build_fresh_steerer, model, tokenizer, prompt: str
 
     unsteered_logits = model(full_ids).logits[0, n_prompt - 1:n_prompt - 1 + n_actual, :]
 
-    if source_representations is None:
+    if not apply_intervention:
         return 0.0
 
     unit_locations = {"base": list(range(n_prompt - 1, n_prompt - 1 + n_actual))}
@@ -171,11 +200,14 @@ def mean_kl_over_continuation(build_fresh_steerer, model, tokenizer, prompt: str
     # not equal to intervention length 1" (the dict pyvene is holding is
     # literally our own, now-cleared, one). A shallow copy here is enough
     # since the values (tensors) aren't what gets mutated, only the dict
-    # pyvene stores them in.
+    # pyvene stores them in. None stays None (source-independent
+    # interventions, e.g. LinearActIntervention/RotationIntervention,
+    # legitimately pass no source at all -- see this function's docstring).
+    source_repr_arg = dict(source_representations) if source_representations is not None else None
     _unsteered_out, intervened = steerer(
         base=full_inputs,
         unit_locations=unit_locations,
-        source_representations=dict(source_representations),
+        source_representations=source_repr_arg,
         output_original_output=True,
     )
     intervened = intervened[0] if isinstance(intervened, list) else intervened
@@ -194,7 +226,7 @@ def compute_kl_for_dir(model_name: str, behavior: str, noise_type_key: str, work
     is deterministic given these), then computes mean_kl_over_continuation
     at every strength in that directory's meta.json, for every method.
     Writes <dir>/kl_by_strength.json. Returns the dict written."""
-    out_dir_name, noise_type, frac = NOISE_TYPE_DIRS[noise_type_key]
+    out_dir_name, noise_type, frac = NOISE_TYPE_DIRS[noise_type_key][behavior]
     model_dir = model_name.replace("/", "_")
     result_dir = os.path.join(REPO_ROOT, "results", out_dir_name, model_dir, behavior)
     meta_path = os.path.join(result_dir, "meta.json")
@@ -270,6 +302,116 @@ def compute_kl_for_dir(model_name: str, behavior: str, noise_type_key: str, work
         json.dump(kl_by_method, f, indent=2)
     print(f"  saved -> {out_path}")
     return kl_by_method
+
+
+# baseline_steering/{noise_type}/{model}/{behavior}/ directory name per the
+# same {noise_type_key: {behavior: ...}} convention as NOISE_TYPE_DIRS, but
+# baseline_steering's own subdirectory names ("gibberish"/"crossdomain")
+# ARE the noise_type_key directly (unlike multi_model_steering[_crossdomain],
+# there's no separate noise_type string to resolve -- see that directory's
+# meta.json, which already records its own noise_type/frac per file, read
+# directly below instead of hardcoded here).
+BASELINE_STEERING_DIRS = {"gibberish": "baseline_steering", "crossdomain": "baseline_steering"}
+
+
+def compute_kl_for_linear_act(model_name: str, behavior: str, noise_type_key: str):
+    """Reconstructs linear_act's (omega, beta) EXACTLY as whatever script
+    produced results/baseline_steering/{noise_type_key}/{model}/{behavior}/
+    linear_act.json did (same seed/frac/noise_type/layer, read from that
+    dir's own meta.json rather than assumed -- see
+    BASELINE_STEERING_DIRS's docstring), then computes
+    mean_kl_over_continuation at every lambda in that file's strengths,
+    using activation_transport.LinearActIntervention instead of additive
+    source_representations (lambda=0 is an exact identity by construction,
+    see activation_transport.py's module docstring, so it's filled in as
+    kl=0 without computing it, same convention as compute_kl_for_dir's
+    alpha=0 special-case). Writes
+    results/baseline_steering/{noise_type_key}/{model}/{behavior}/
+    linear_act_kl_by_strength.json (a SEPARATE file from the six additive
+    methods' kl_by_strength.json, which lives under
+    multi_model_steering[_crossdomain] instead -- different directory,
+    different method set, no need to merge)."""
+    from activation_transport import linear_act_fit, build_linear_act_steerer
+
+    model_dir = model_name.replace("/", "_")
+    result_dir = os.path.join(REPO_ROOT, "results", "baseline_steering", noise_type_key, model_dir, behavior)
+    meta_path = os.path.join(result_dir, "meta.json")
+    with open(meta_path) as f:
+        meta = json.load(f)
+    method_meta = meta["methods"]["linear_act"]
+    layer = method_meta["layer"]
+    strengths = method_meta["strengths"]
+    noise_type = meta["noise_type"]
+    frac = meta["noise_frac"]
+    seed = meta["seed"]
+    assert seed == 0, f"unexpected seed {seed!r} in {meta_path} -- this script hardcodes seed=0 to match"
+    direction_mode = "neg_to_pos" if method_meta["direction"].startswith("neg_to_pos") else "pos_to_neg"
+
+    print(f"[{model_dir}/{behavior}/{noise_type_key}/linear_act] loading model + pool "
+          f"(layer={layer}, noise_type={noise_type}, frac={frac})...")
+
+    class _Cfg:
+        pass
+    cfg = _Cfg()
+    cfg.dataset = behavior
+    cfg.model_name = model_name
+    cfg.direction_layer = layer
+    cfg.seed = seed
+    cfg.max_examples = None
+    cfg.noise_type = noise_type
+    cfg.frac = frac
+    cfg.paired = False
+
+    factory, model, tokenizer, layer, pos_acts, neg_acts = _load_pool(cfg)
+
+    # Same noisy-pool corruption compute_directions applies internally for
+    # the additive estimators -- linear_act_fit needs that SAME noisy
+    # (pos_noisy, neg_noisy), not the clean pool, to match what
+    # results/baseline_steering/.../linear_act.json was actually steered
+    # with. Reuses compute_directions' corruption step by calling it with
+    # an empty estimator list (no estimator work done, just the
+    # corruption side-effect) would be awkward -- corrupt() is called
+    # directly here instead, mirroring compute_directions' own noise_type
+    # dispatch (cross_behavior/cross_persona need an outlier pool source;
+    # translation's cross_lingual and refusal/sycophancy's gibberish need
+    # only `factory`).
+    from robustness.corruptions import corrupt
+    from multi_model.dataset_specs import DATASET_SPECS as _SPECS
+    if noise_type == "cross_behavior":
+        from steering_test import _load_cross_behavior_outliers
+        _, outlier_pos_acts, outlier_neg_acts = _load_cross_behavior_outliers(cfg, model, tokenizer, layer)
+    else:
+        outlier_pos_acts = outlier_neg_acts = None
+    pos_noisy, neg_noisy = corrupt(
+        factory, pos_acts, neg_acts, noise_type=noise_type, frac=frac, seed=seed,
+        model=model, tokenizer=tokenizer, layer=layer, extraction=_SPECS[behavior].extraction, paired=False,
+        outlier_pos_acts=outlier_pos_acts, outlier_neg_acts=outlier_neg_acts,
+    )
+
+    params = linear_act_fit(pos_noisy, neg_noisy, direction=direction_mode)
+
+    spec = DATASET_SPECS[behavior]
+    prompts = spec.make_prompts(factory, N_KL_PROMPTS, tokenizer=tokenizer)
+    build_fresh_steerer = lambda lam: build_linear_act_steerer(model, layer, params, lam)
+
+    kl_by_strength = {}
+    for lam in strengths:
+        if lam == 0.0:
+            kl_by_strength[str(lam)] = 0.0
+            continue
+        kls = [
+            mean_kl_over_continuation(lambda l=lam: build_fresh_steerer(l), model, tokenizer, prompt,
+                                       source_representations=None, apply_intervention=True)
+            for prompt in prompts
+        ]
+        kl_by_strength[str(lam)] = sum(kls) / len(kls)
+    print(f"  [linear_act] {kl_by_strength}")
+
+    out_path = os.path.join(result_dir, "linear_act_kl_by_strength.json")
+    with open(out_path, "w") as f:
+        json.dump(kl_by_strength, f, indent=2)
+    print(f"  saved -> {out_path}")
+    return kl_by_strength
 
 
 def main():

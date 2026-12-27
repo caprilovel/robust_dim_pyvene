@@ -140,10 +140,27 @@ class LinearActIntervention(pv.BasisAgnosticIntervention):
     `source_representations` at call time (unlike additive steering)."""
 
     def __init__(self, omega: torch.Tensor, beta: torch.Tensor, lam: float, **kwargs):
+        kwargs.setdefault("keep_last_dim", True)
         super().__init__(**kwargs)
         self.omega = omega
         self.beta = beta
         self.lam = lam
+        # pyvene's do_intervention flattens a 3D base_representation
+        # (batch, num_unit/positions, d_model) to (batch, num_unit*d_model)
+        # before calling forward() UNLESS the intervention is a
+        # LocalistRepresentationIntervention (e.g. AdditionIntervention --
+        # unaffected) or keep_last_dim is set (modeling_utils.do_
+        # intervention's "flatten"/"unflatten" branches) -- without it,
+        # `omega`/`beta` ([d_model]) silently mismatch the flattened last
+        # dimension (num_unit*d_model) the moment more than one position is
+        # intervened on at once (e.g. mean_kl_over_continuation's whole-
+        # continuation unit_locations, vs. steer_generate's single-position
+        # convention where num_unit=1 made this invisible -- confirmed:
+        # RuntimeError "size of tensor a (4096) must match size of tensor b
+        # (131072)" with num_unit=32, 4096=hidden_size). keep_last_dim=True
+        # keeps `base` as (batch, num_unit, d_model) so this per-dimension
+        # affine map broadcasts against the correct (last) axis regardless
+        # of how many positions are intervened on at once.
         # pyvene's serial/parallel intervention dispatch "smart-jumps" (skips
         # ever calling this intervention's setter at all) any key whose
         # `is_source_constant` is False AND that has no entry in

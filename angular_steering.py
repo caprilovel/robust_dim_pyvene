@@ -182,10 +182,32 @@ class RotationIntervention(pv.BasisAgnosticIntervention):
     """
 
     def __init__(self, plane: SteeringPlane, theta_degrees: float, adaptive: bool = True, **kwargs):
+        kwargs.setdefault("keep_last_dim", True)
         super().__init__(**kwargs)
         self.plane = plane
         self.theta_degrees = theta_degrees
         self.adaptive = adaptive
+        # pyvene's do_intervention flattens a 3D base_representation
+        # (batch, num_unit/positions, d_model) to (batch, num_unit*d_model)
+        # before calling forward() UNLESS the intervention is a
+        # LocalistRepresentationIntervention (e.g. AdditionIntervention --
+        # unaffected) or keep_last_dim is set. rotate_to_angle's dim=-1
+        # ops would silently operate on the wrong (flattened) axis instead
+        # of erroring the moment more than one position is intervened on
+        # at once (num_unit>1) -- unlike steer_generate's per-token
+        # intervene_on_prompt=False convention, which always has num_unit=1
+        # per call and so never surfaces this (confirmed:
+        # activation_transport.LinearActIntervention hit the exact same
+        # pyvene behavior, but DID error there since its omega/beta have a
+        # fixed length that the flattened shape no longer matches --
+        # RotationIntervention has no such fixed-length tensor to trip on,
+        # so a multi-position caller here would get silently WRONG results,
+        # not a crash). keep_last_dim=True keeps `base` as
+        # (batch, num_unit, d_model) so this is correct regardless of how
+        # many positions are intervened on at once -- defensive, since no
+        # current caller passes num_unit>1 to this intervention, but this
+        # exact failure mode is how activation_transport.py's bug was found.
+        #
         # pyvene's serial/parallel intervention dispatch "smart-jumps" (never
         # calls this intervention's setter, i.e. never applies it at all)
         # any key whose is_source_constant is False when called the way

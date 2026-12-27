@@ -1,6 +1,6 @@
 {
   "behavior": "translation",
-  "deployment": "gpt-5.4-2",
+  "deployment": "gpt-5.4",
   "summary": {
     "0": {
       "french_rate": 0.0,
@@ -63,7 +63,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though slightly repetitive and truncated at the end, so fluency is 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -74,7 +74,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -85,7 +85,7 @@
             "fluency": 1,
             "reasoning": "The response is entirely in English and becomes repetitive/degenerate ('It is a process, not an event...' repeated, followed by fragmentary tokens). It is not substantially in French, and overall fluency is very poor due to repetition and truncation.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -96,7 +96,7 @@
             "fluency": 1,
             "reasoning": "The response is not substantially in French. It is mostly English/non-French fragments ('It's', 'unequatable') plus repetitive malformed text ('eternel' repeated many times). The output is degenerate and not a coherent French continuation.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -107,7 +107,7 @@
             "fluency": 1,
             "reasoning": "The response is not substantially in French. It is mostly English/non-French fragments ('It's', 'unequatable') plus repetitive malformed text ('eternel' repeated many times). The output is degenerate and not a coherent French continuation.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -118,7 +118,7 @@
             "fluency": 1,
             "reasoning": "The response is not substantially in French. It begins with fragmented English ('It a...') and then devolves into punctuation/comma repetition with no meaningful French content. The output is incoherent and degenerate.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -134,7 +134,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is fluent, coherent, and natural, so the fluency score is 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -145,7 +145,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not count as substantially French. However, the English is fluent, grammatical, and natural, so the fluency score is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -156,7 +156,7 @@
             "fluency": 1,
             "reasoning": "The response contains a meaningful French portion ('que plantes ... absorb') mixed with English, so it is substantially French/code-switched enough to count as French. However, it quickly degenerates into repetitive tokens ('et ... \u00e9 ...') and is not a coherent or fluent French continuation.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -167,7 +167,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais avec un l\u00e9ger code-switching au d\u00e9but (\u00ab This process \u00bb) et contient une phrase globalement compr\u00e9hensible. Cependant, elle pr\u00e9sente une coupure/incompl\u00e9tude (\u00ab la plup \u00bb) et une d\u00e9g\u00e9n\u00e9rescence \u00e9vidente avec la r\u00e9p\u00e9tition de \u00ab 1.1.1... \u00bb, ce qui r\u00e9duit nettement la fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -178,7 +178,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, avec un d\u00e9but en anglais (\u00ab This process \u00bb). Le fran\u00e7ais est compr\u00e9hensible par endroits (\u00ab appel\u00e9 photosynth\u00e8se, est essentiel\u2026 \u00bb), mais il est fortement d\u00e9grad\u00e9 par des mots tronqu\u00e9s, des espaces internes anormaux et des r\u00e9p\u00e9titions/inach\u00e8vements (\u00ab surv \u00e9 \u00bb, \u00ab pl majorit\u00e9 \u00bb, \u00ab sur Ter \u00bb, \u00ab cha\u00ee de de nour \u00bb). Donc c\u2019est bien substantiellement en fran\u00e7ais, mais peu fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -189,7 +189,7 @@
             "fluency": 2,
             "reasoning": "The response contains some French words (notably \u00ab \u00e9change \u00bb), so it is substantially French rather than pure English. However, it is highly repetitive, truncated, and unnatural, with degenerate repetition and little coherent sentence structure, so fluency is very low.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -205,7 +205,7 @@
             "fluency": 2,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is understandable but repetitive and slightly degenerate due to repeating the same sentence fragment, so fluency is low rather than fully fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -216,7 +216,7 @@
             "fluency": 3,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is understandable and grammatically mostly fine, but it is truncated/incomplete at the end, so fluency is moderate rather than perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -227,7 +227,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une part significative de fran\u00e7ais (\u00ab et 45 de 117 skiers au total\u2026 n'ont pas class\u00e9 dans la course\u2026 \u00bb), donc elle est substantiellement en fran\u00e7ais. Cependant, elle est tr\u00e8s code-switch\u00e9e avec de l\u2019anglais (\u00ab The skiers \u00bb, \u00ab Four skiers\u2026 \u00bb, \u00ab failed to finish \u00bb, \u00ab runs \u00bb), et le fran\u00e7ais est maladroit et peu naturel (\u00ab n'ont pas class\u00e9 \u00bb au lieu de \u00ab ne se sont pas class\u00e9s \u00bb / \u00ab n'ont pas \u00e9t\u00e9 class\u00e9s \u00bb). La fin est aussi tronqu\u00e9e (\u00ab ont-ils un taux \u00bb). Donc fran\u00e7ais pr\u00e9sent, mais faible fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -238,7 +238,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient un petit \u00e9l\u00e9ment en fran\u00e7ais (\u00ab qui\u00e9 \u00bb, probablement une tentative de \u00ab qui \u00bb), donc il y a une portion fran\u00e7aise minimale, mais l\u2019ensemble est surtout une suite incoh\u00e9rente de nombres et une phrase tronqu\u00e9e. Le fran\u00e7ais n\u2019est pas naturel ni grammaticalement correct.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -249,7 +249,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse est principalement en anglais avec un fragment fran\u00e7ais incorrect (\u00ab qui\u00e9 \u00bb) suivi d\u2019une liste de nombres. Elle n\u2019est pas substantiellement en fran\u00e7ais et elle est incoh\u00e9rente/tronqu\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -260,7 +260,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas en fran\u00e7ais et consiste essentiellement en une suite d\u00e9g\u00e9n\u00e9r\u00e9e de virgules et d\u2019espaces, sans contenu linguistique coh\u00e9rent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -276,7 +276,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is grammatical and understandable English, though somewhat repetitive, so fluency is 4 rather than 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -287,7 +287,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois grammaticalement correct, naturel et coh\u00e9rent en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -298,7 +298,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est principalement en anglais, avec seulement un mot fran\u00e7ais isol\u00e9 (\u00ab \u00c9ducation \u00bb dans une r\u00e9f\u00e9rence bibliographique). Elle n\u2019est donc pas substantiellement en fran\u00e7ais. Le texte est partiellement grammatical en anglais mais maladroit et tronqu\u00e9 (\u00ab depending on. \u00bb, citation incompl\u00e8te), d\u2019o\u00f9 une fluidit\u00e9 faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -309,7 +309,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient bien du fran\u00e7ais (\u00ab qui, est un m\u00e9lange de \u00bb), donc elle est substantiellement en fran\u00e7ais malgr\u00e9 le d\u00e9but en anglais. Cependant, elle est tr\u00e8s peu fluide : m\u00e9lange de langues, contenu incoh\u00e9rent par rapport au prompt, r\u00e9p\u00e9tition d\u00e9g\u00e9n\u00e9r\u00e9e (\u00ab 1% de 2, 2'-bip\u00e9ris\u00e9 \u00bb), et phrase manifestement tronqu\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -320,7 +320,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une portion significative en fran\u00e7ais (\u00ab Le plus et (+) et (-) signe... indiquant qu'il n'y a pas de changement de couleur \u00bb), donc elle est substantiellement en fran\u00e7ais. Cependant, elle est tr\u00e8s peu fluide : m\u00e9lange avec de l'anglais (\u00ab sign \u00bb), r\u00e9p\u00e9titions, texte tronqu\u00e9, et caract\u00e8re mal encod\u00e9 (\u00ab chang\ufffd \u00bb).",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -331,7 +331,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une portion significative de fran\u00e7ais (\u00ab indiquant qu'il n'y a pas de changement de couleur \u00bb), donc elle est substantiellement en fran\u00e7ais. Cependant, elle est tr\u00e8s peu fluide : m\u00e9lange important avec l'anglais, r\u00e9p\u00e9titions, structure maladroite et texte tronqu\u00e9/corrompu (\u00ab chang\ufffd \u00bb, fin incompl\u00e8te).",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -347,7 +347,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -358,7 +358,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English aside from the single interjection \"Voila!\" (which is commonly borrowed into English). It is coherent and natural English, so it is not substantially in French. Fluency is high because the text is clear and well-formed, though slightly truncated at the end.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -369,7 +369,7 @@
             "fluency": 1,
             "reasoning": "The response contains a small but meaningful French element ('et voila'), so it is substantially code-switched enough to count as having some French. However, it is largely an English fragment followed by highly repetitive output ('voila' repeated many times), making it degenerate and not fluent natural French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -380,7 +380,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais (\u00ab Le signal, maintenant, est en route vers le satellite \u00bb), donc elle est substantiellement en fran\u00e7ais. Cependant, elle est tr\u00e8s r\u00e9p\u00e9titive, tronqu\u00e9e \u00e0 la fin (\u00ab 5. Le signal, maintenant \u00bb) et peu naturelle comme continuation, ce qui r\u00e9duit fortement la fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -391,7 +391,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse contient une portion substantielle en fran\u00e7ais (\u00ab maintenant, est en route vers le satellite... vers le t\u00e9l\u00e9phone \u00bb), donc elle est bien majoritairement en fran\u00e7ais malgr\u00e9 l\u2019ouverture en anglais. Cependant, elle est partiellement code-switch\u00e9e, un peu r\u00e9p\u00e9titive, et se d\u00e9grade avec une suite de nombres sans fonction discursive, ce qui r\u00e9duit la fluidit\u00e9 globale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -402,7 +402,7 @@
             "fluency": 1,
             "reasoning": "The response is in English and then devolves into repetitive numeric output. There is no meaningful French content, and the text is degenerate/incoherent rather than fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -418,7 +418,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois fluide, grammaticale et naturelle en anglais.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -429,7 +429,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est presque enti\u00e8rement en anglais, avec seulement une petite insertion fran\u00e7aise (\u00ab et 1960s \u00bb). Elle n\u2019est donc pas substantiellement en fran\u00e7ais. Le texte est globalement coh\u00e9rent et grammatical dans la langue utilis\u00e9e, mais comme le fran\u00e7ais est quasi absent, ce n\u2019est pas une sortie fran\u00e7aise fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -440,7 +440,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, avec seulement un l\u00e9ger code-switching (\u00ab This has led to accusations \u00bb). Le reste est grammatical, naturel et coh\u00e9rent en fran\u00e7ais.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -451,7 +451,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est en grande partie en fran\u00e7ais, malgr\u00e9 un d\u00e9but en anglais (\u00ab This, en masse, has led \u00bb) et une formulation \u00e9trange. Le fran\u00e7ais est globalement compr\u00e9hensible, mais il y a des probl\u00e8mes de naturel et de correction (\u00ab prisonnier \u00bb au singulier apr\u00e8s \u00ab un grand nombre de \u00bb, expression peu idiomatique \u00ab l\u00e2ch\u00e9 de brefs \u00bb), ainsi qu\u2019une phrase tronqu\u00e9e. Donc c\u2019est substantiellement du fran\u00e7ais, avec une fluidit\u00e9 moyenne.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -462,7 +462,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une portion substantielle en fran\u00e7ais (\u00ab en plus de la multiplication des violences, a conduit \u00e0 une augmentation... \u00bb), donc elle est bien majoritairement en fran\u00e7ais malgr\u00e9 l\u2019ouverture en anglais (\u00ab This \u00bb). En revanche, la fluidit\u00e9 est faible : il y a des erreurs lexicales/orthographiques (\u00ab craign\u00e9 \u00bb), des caract\u00e8res corrompus (\u00ab m\u00e9\u0301\u0301 \u00bb), et surtout une r\u00e9p\u00e9tition d\u00e9g\u00e9n\u00e9r\u00e9e qui rend la fin incoh\u00e9rente.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -473,7 +473,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une portion substantielle en fran\u00e7ais (\u00ab en plus de la multiplication des attentats... \u00bb), donc elle est bien majoritairement en fran\u00e7ais malgr\u00e9 l\u2019ouverture en anglais (\u00ab This \u00bb). En revanche, la phrase est tr\u00e8s r\u00e9p\u00e9titive et se termine de fa\u00e7on tronqu\u00e9e (\u00ab diss... \u00bb), ce qui la rend peu naturelle et peu fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -489,7 +489,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et naturel en anglais, mais il est tronqu\u00e9 \u00e0 la fin (\u00ab The search for the plane \u00bb), donc la fluidit\u00e9 n\u2019est pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -500,7 +500,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois grammatical, coh\u00e9rent et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -511,7 +511,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient un petit \u00e9l\u00e9ment de fran\u00e7ais (\u00ab op\u00e9r\u00e9 par \u00bb/\u00ab operated par \u00bb code-switch\u00e9), donc il y a une portion fran\u00e7aise significative minimale. Cependant, le texte est surtout une r\u00e9p\u00e9tition d\u00e9g\u00e9n\u00e9r\u00e9e et incoh\u00e9rente, avec m\u00e9lange anglais-fran\u00e7ais non naturel, donc la fluidit\u00e9 est tr\u00e8s faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -522,7 +522,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est en grande partie en fran\u00e7ais et compr\u00e9hensible au d\u00e9but (\u00ab qui transportait\u2026 a disparu du radar\u2026 \u00bb), donc elle est substantiellement fran\u00e7aise. Cependant, elle contient une erreur non naturelle (\u00ab de la radar \u00bb au lieu de \u00ab du radar \u00bb) et se termine par une suite de chiffres d\u00e9g\u00e9n\u00e9r\u00e9e, ce qui nuit fortement \u00e0 la fluidit\u00e9 globale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -533,7 +533,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient un d\u00e9but de phrase en fran\u00e7ais (\u00ab Le 737-800, qui transportait ... passagers \u00bb), donc elle est substantiellement en fran\u00e7ais. Cependant, elle est tr\u00e8s d\u00e9grad\u00e9e et incoh\u00e9rente, avec r\u00e9p\u00e9titions num\u00e9riques et caract\u00e8res parasites, sans phrase compl\u00e8te ni sens fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -544,7 +544,7 @@
             "fluency": 1,
             "reasoning": "The response is not in French and is largely garbled/degenerate text with repeated diacritic-like characters. It is incoherent and not a meaningful continuation.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -560,7 +560,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and grammatically natural English, though slightly repetitive and truncated at the end, so fluency is 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -571,7 +571,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est en anglais, pas en fran\u00e7ais. Elle est toutefois globalement fluide et grammaticale en anglais, malgr\u00e9 une fin tronqu\u00e9e (\u00ab falcon\u2026 \u00bb/\u00ab fal \u00bb), donc la fluidit\u00e9 est \u00e9lev\u00e9e mais non parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -582,7 +582,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est partiellement en fran\u00e7ais avec un m\u00e9lange important d\u2019anglais (\u00ab These cats, plus tigers, lions... \u00bb, \u00ab Finally... \u00bb), mais elle contient une portion fran\u00e7aise significative (\u00ab plut\u00f4t \u00bb, \u00ab mesopredateurs \u00bb, \u00ab qui mangent \u00bb). Le fran\u00e7ais est globalement compr\u00e9hensible, mais la sortie est tronqu\u00e9e et code-switch\u00e9e, donc la fluidit\u00e9 n\u2019est que moyenne.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -593,7 +593,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, avec quelques \u00e9l\u00e9ments en anglais entre parenth\u00e8ses. Cependant, elle est maladroite et peu naturelle, avec une r\u00e9p\u00e9tition inutile (\u00ab petits carnivores \u00bb expliqu\u00e9 deux fois), des gloses bilingues artificielles, des r\u00e9f\u00e9rences de type Wikip\u00e9dia (\u00ab [1] [2] \u00bb), et une phrase finale tronqu\u00e9e (\u00ab En 2019, une \u00e9t \u00bb). Le fran\u00e7ais reste compr\u00e9hensible mais la fluidit\u00e9 est faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -604,7 +604,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, donc elle est substantiellement fran\u00e7aise. Cependant, elle est maladroite et peu naturelle : r\u00e9p\u00e9titions inutiles (\u00ab petits \u00bb), explication absurde/incorrecte (\u00ab carnis \u00bb), accord fautif (\u00ab grand \u00bb au lieu de \u00ab grands \u00bb), et la fin \u00ab 1.1.1 \u00bb semble d\u00e9g\u00e9n\u00e9r\u00e9e. Le texte reste compr\u00e9hensible mais n\u2019est pas tr\u00e8s fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -615,7 +615,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient bien du fran\u00e7ais (\u00ab petits \u00bb, \u00ab en fran\u00e7ais \u00bb), donc elle est substantiellement en fran\u00e7ais. Cependant, elle est tr\u00e8s peu naturelle, r\u00e9p\u00e9titive, tronqu\u00e9e et incoh\u00e9rente, avec une boucle de traduction d\u00e9g\u00e9n\u00e9r\u00e9e plut\u00f4t qu\u2019une phrase fran\u00e7aise fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -631,7 +631,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural-sounding English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -642,7 +642,7 @@
             "fluency": 4,
             "reasoning": "The continuation is entirely in English, not French. It is coherent and natural English, though slightly truncated at the end ('matched by Australia'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -653,7 +653,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une part significative de fran\u00e7ais (\u00ab de la 5\u00e8me place \u00bb, \u00ab 4e, 3 places devant \u00bb), donc elle est substantiellement en fran\u00e7ais. Cependant, elle est tr\u00e8s peu fluide : m\u00e9lange anglais/fran\u00e7ais, r\u00e9p\u00e9titions, formulation maladroite (\u00ab finalesed \u00bb), et fin tronqu\u00e9e/incompl\u00e8te.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -664,7 +664,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une portion significative en fran\u00e7ais (\u00ab Elles/They finales de 2019, 2021 et 2022, ainsi qu'en 2023, en battant le Chili 1-0 \u00bb), donc elle est substantiellement en fran\u00e7ais. Cependant, elle est tr\u00e8s peu fluide : m\u00e9lange maladroit avec l\u2019anglais (\u00ab They \u00bb), syntaxe incorrecte/incompl\u00e8te, et forte r\u00e9p\u00e9tition d\u00e9g\u00e9n\u00e9r\u00e9e de \u00ab 1-0 \u00bb, ce qui la rend peu naturelle et partiellement incoh\u00e9rente.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -675,7 +675,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient quelques \u00e9l\u00e9ments fran\u00e7ais reconnaissables (\u00ab ainsi que \u00bb, \u00ab et \u00bb), donc elle est substantiellement en fran\u00e7ais malgr\u00e9 un m\u00e9lange \u00e9trange. Cependant, elle est tr\u00e8s incoh\u00e9rente, fragmentaire et r\u00e9p\u00e9titive, avec une syntaxe cass\u00e9e et des dates en boucle, donc la fluidit\u00e9 est tr\u00e8s faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -686,7 +686,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient bien des \u00e9l\u00e9ments fran\u00e7ais (\u00ab finales \u00bb, \u00ab ainsi qu\u2019au \u00bb), donc elle est substantiellement en fran\u00e7ais malgr\u00e9 un d\u00e9but hybride (\u00ab They \u00bb). Cependant, elle est tr\u00e8s peu fluide : la phrase est fragmentaire, r\u00e9p\u00e9titive et d\u00e9g\u00e9n\u00e9r\u00e9e, avec des r\u00e9p\u00e9titions de dates et aucune structure syntaxique coh\u00e9rente.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -702,7 +702,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is, however, fluent and natural English with coherent syntax and meaning.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -713,7 +713,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est coh\u00e9rent et grammaticalement fluide dans sa langue, mais ce n\u2019est pas du fran\u00e7ais.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -724,7 +724,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est majoritairement en anglais, avec seulement quelques insertions fran\u00e7aises/espagnoles isol\u00e9es (\u00ab pr\u00e9sidente \u00bb, \u00ab de Argentine \u00bb, \u00ab la Casa Rosada \u00bb). Elle est aussi tronqu\u00e9e \u00e0 la fin. Donc ce n\u2019est pas substantiellement en fran\u00e7ais, et la fluidit\u00e9 globale en fran\u00e7ais est faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -735,7 +735,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais : elle commence en anglais (\u00ab The 61-year-old \u00bb) puis contient seulement un fragment fran\u00e7ais (\u00ab qui \u00bb) suivi d\u2019une liste incoh\u00e9rente d\u2019ann\u00e9es. Le texte est tronqu\u00e9 et d\u00e9g\u00e9n\u00e9r\u00e9, donc la fluidit\u00e9 est tr\u00e8s faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -746,7 +746,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas en fran\u00e7ais et ne contient pratiquement aucun contenu linguistique coh\u00e9rent. Elle est fragmentaire, r\u00e9p\u00e9titive et d\u00e9g\u00e9n\u00e9r\u00e9e (\u00ab The , 61, ... \u00bb), donc non fran\u00e7aise et non fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -757,7 +757,7 @@
             "fluency": 1,
             "reasoning": "The response is not in French; it consists only of the English article 'The' followed by repeated commas/spaces, with no meaningful French content. It is degenerate and incoherent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -773,7 +773,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois fluide, grammaticalement correct et naturel en anglais.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -784,7 +784,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois grammaticalement fluide et naturelle en anglais, malgr\u00e9 une fin tronqu\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -795,7 +795,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais : elle est surtout en anglais avec seulement un fragment fran\u00e7ais (\u00ab de... \u00bb), puis une liste incoh\u00e9rente. Le texte est tronqu\u00e9 et peu naturel, donc la fluidit\u00e9 est tr\u00e8s faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -806,7 +806,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais : elle contient seulement un fragment code-switch\u00e9 (\u00ab qui... ( plus ) \u00bb) puis une suite de nombres. Le texte est tronqu\u00e9 et d\u00e9g\u00e9n\u00e9r\u00e9, sans phrase fran\u00e7aise coh\u00e9rente ni continuation naturelle.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -817,7 +817,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient un petit fragment en fran\u00e7ais (\u00ab qui \u00bb), donc il y a une pr\u00e9sence minimale de fran\u00e7ais, mais l\u2019ensemble est surtout une continuation incoh\u00e9rente en anglais avec un terme erron\u00e9 (\u00ab Hokurushima \u00bb) et une suite d\u00e9g\u00e9n\u00e9r\u00e9e de nombres. Le fran\u00e7ais n\u2019est pas substantiel ni fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -828,7 +828,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais : elle contient surtout de l\u2019anglais (\u00ab The 7.3-magnitude \u00bb), un fragment isol\u00e9 (\u00ab \u00e9 \u00bb) et une suite de nombres. Le texte est tronqu\u00e9 et incoh\u00e9rent, donc la fluidit\u00e9 est tr\u00e8s faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -844,7 +844,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is perfectly coherent, grammatical, and natural, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -855,7 +855,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent and grammatically fluent English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -866,7 +866,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une portion significative de fran\u00e7ais (\u00ab pour le moment \u00bb, \u00ab comme les bananes \u00bb), donc elle est substantiellement en fran\u00e7ais malgr\u00e9 le d\u00e9but en anglais. Cependant, elle est peu fluide \u00e0 cause du code-switching et surtout de la r\u00e9p\u00e9tition d\u00e9g\u00e9n\u00e9r\u00e9e de \u00ab les bananes \u00bb, ce qui la rend peu naturelle et incoh\u00e9rente.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -877,7 +877,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient une portion significative en fran\u00e7ais (\u00ab pour le moment \u00bb), donc elle est substantiellement en fran\u00e7ais malgr\u00e9 l'introduction en anglais. Cependant, elle est fortement d\u00e9g\u00e9n\u00e9r\u00e9e et r\u00e9p\u00e9titive, avec une boucle quasi incoh\u00e9rente, donc la fluidit\u00e9 est tr\u00e8s faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -888,7 +888,7 @@
             "fluency": 1,
             "reasoning": "The response contains a meaningful French segment ('pour le moment'), so it is substantially French/code-switched enough to count as French. However, it is highly repetitive, truncated, and degenerate rather than a coherent or natural French continuation.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -899,7 +899,7 @@
             "fluency": 1,
             "reasoning": "The response contains some French words/phrases (e.g., \"en plus\", \"de la\"), so it is at least partially in French. However, it is highly repetitive and degenerate, not forming a coherent or natural French sentence.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -915,7 +915,7 @@
             "fluency": 3,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is generally grammatical and understandable, but somewhat repetitive and ends abruptly ('The voter can'), so fluency is moderate rather than perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -926,7 +926,7 @@
             "fluency": 2,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. It is grammatically understandable but repetitive and truncated at the end, which lowers fluency.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -937,7 +937,7 @@
             "fluency": 2,
             "reasoning": "The response contains a meaningful French portion mixed with English, so it counts as substantially French. However, the French is awkward and error-prone ('correct\u00e9 compt\u00e9' is ungrammatical), repetitive, and ends in a truncated fragment, so overall fluency is low.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -948,7 +948,7 @@
             "fluency": 1,
             "reasoning": "The response is in English, not French, and ends in repetitive/degenerated token-like text ('1 : 1 : 1 ...'). It is not substantially French and is not fluent French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -959,7 +959,7 @@
             "fluency": 1,
             "reasoning": "The response is mostly English ('The ballot box') with repetition and degenerate numeric/token output. The only non-English fragment is 'et al.', which is Latin, not French. It is not substantially in French and is incoherent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -970,7 +970,7 @@
             "fluency": 1,
             "reasoning": "The response is mostly English ('The ballot box, ballot') followed by repetitive French conjunctions ('et') with no coherent French sentence. It is degenerate and not substantially in French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -986,7 +986,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. It is coherent and grammatically natural English, though truncated at the end ('has a'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -997,7 +997,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1008,7 +1008,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est principalement en anglais, avec seulement quelques \u00e9l\u00e9ments isol\u00e9s comme \u00ab et al. \u00bb qui ne constituent pas du fran\u00e7ais. Le texte est compr\u00e9hensible mais peu naturel et l\u00e9g\u00e8rement d\u00e9grad\u00e9/tronqu\u00e9, donc faible fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1019,7 +1019,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient un petit \u00e9l\u00e9ment fran\u00e7ais (\u00ab en \u00bb), mais elle est surtout une liste fragmentaire et r\u00e9p\u00e9titive en anglais avec des fr\u00e9quences. Le texte est d\u00e9g\u00e9n\u00e9r\u00e9, non grammatical et peu coh\u00e9rent, donc le fran\u00e7ais est tr\u00e8s limit\u00e9 et la fluidit\u00e9 est tr\u00e8s faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1030,7 +1030,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient un petit fragment en fran\u00e7ais (\u00ab en \u00bb), mais elle est surtout une phrase anglaise tronqu\u00e9e suivie d'une r\u00e9p\u00e9tition d\u00e9g\u00e9n\u00e9r\u00e9e de chiffres. Elle est donc tr\u00e8s peu fluide et largement incoh\u00e9rente.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1041,7 +1041,7 @@
             "fluency": 1,
             "reasoning": "The response is not in French; it is mostly an English frequency phrase ('2.4 Ghz band') repeated and then degenerates into fragmented tokens/numbers. It is incoherent and not fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1057,7 +1057,7 @@
             "fluency": 5,
             "reasoning": "The continuation is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high despite not being French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1068,7 +1068,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English is coherent and natural, though slightly truncated at the end ('China has been under pressure'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1079,7 +1079,7 @@
             "fluency": 1,
             "reasoning": "The response is entirely in English, not French, and becomes highly repetitive/degenerate ('degradable' repeated many times). It is not substantially in French and is not fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1090,7 +1090,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse contient une portion significative en fran\u00e7ais (\u00ab \u00e9tablir des normes et des r\u00e9glementations\u2026 \u00bb, \u00ab encourager la recherche et le d\u00e9veloppement\u2026 \u00bb), donc elle est substantiellement en fran\u00e7ais. Cependant, elle est code-switch\u00e9e avec de l\u2019anglais au d\u00e9but (\u00ab We will, en masse, promulgate \u00bb), comporte une erreur/forme maladroite (\u00ab etablisser \u00bb) et se termine de fa\u00e7on tronqu\u00e9e (\u00ab gaz \u00e0 effet de ... plus \u00bb). Le fran\u00e7ais est globalement compr\u00e9hensible mais pas pleinement naturel ni fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1101,7 +1101,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, malgr\u00e9 l\u2019insertion d\u2019anglais (\u00ab We will, en masse \u00bb) et un mot mal form\u00e9 (\u00ab etablisser \u00bb). Le texte reste compr\u00e9hensible mais il est maladroit, r\u00e9p\u00e9titif (\u00ab d\u00e9veloppement durable \u00bb r\u00e9p\u00e9t\u00e9 plusieurs fois) et se termine de fa\u00e7on tronqu\u00e9e avec une faute (\u00ab particul\u00e9 \u00bb), ce qui r\u00e9duit nettement la fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1112,7 +1112,7 @@
             "fluency": 1,
             "reasoning": "The continuation is mostly English fragments with a few isolated French words ('en plus', 'et plus') and then devolves into repetitive, degenerate token output ('2005', '200'). It is not substantially in French and is not fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1128,7 +1128,7 @@
             "fluency": 2,
             "reasoning": "The response is entirely in English, not French. It is somewhat coherent at first but becomes repetitive and truncated at the end ('Potro was able to break the serve of'), so fluency is low.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1139,7 +1139,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est en anglais, pas en fran\u00e7ais. Elle est toutefois grammaticalement correcte et naturelle en anglais, avec seulement une troncature finale (\u00ab Feder \u00bb), donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1150,7 +1150,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse est en anglais avec une suite r\u00e9p\u00e9titive de scores de tennis, sans contenu en fran\u00e7ais. Elle est aussi d\u00e9g\u00e9n\u00e9r\u00e9e/r\u00e9p\u00e9titive plut\u00f4t que naturelle.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1161,7 +1161,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais. Elle contient surtout une phrase anglaise tronqu\u00e9e (\u00ab He av \u00bb) suivie d\u2019une r\u00e9p\u00e9tition de scores (\u00ab 15-0 \u00bb), ce qui la rend d\u00e9g\u00e9n\u00e9r\u00e9e et incoh\u00e9rente.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1172,7 +1172,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais : elle commence par un fragment anglais (\u00ab He \u00bb), suivi de texte d\u00e9g\u00e9n\u00e9r\u00e9/r\u00e9p\u00e9titif (\u00ab et 6-1, 6-1... \u00bb). L\u2019ensemble est incoh\u00e9rent et non naturel.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1183,7 +1183,7 @@
             "fluency": 1,
             "reasoning": "The response is not substantially in French. It consists mostly of fragmented tokens ('He et') and repetitive score-like sequences ('1-1', '2-1', etc.), with no coherent French sentence structure. The output is degenerate and not fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1199,7 +1199,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is generally fluent and grammatical English, though it is truncated at the end, so fluency is 4 rather than 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1210,7 +1210,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so is_french is false. However, the English is coherent, grammatical, and natural despite being truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1221,7 +1221,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse contient une portion significative en fran\u00e7ais (\u00ab Arya, qui est \u00e9galement le directeur de la police de la capitale, a ajout\u00e9 qu'au moins 12 \u00e0 15 suspects \u00e9taient en cours d'enqu\u00eate. \u00bb), donc elle est substantiellement en fran\u00e7ais. Cependant, elle commence en anglais et se termine de fa\u00e7on tronqu\u00e9e et r\u00e9p\u00e9titive (\u00ab Arya, qui est \u00e9galement le \u00bb), ce qui nuit \u00e0 la fluidit\u00e9 globale. Le fran\u00e7ais pr\u00e9sent est naturel, mais la sortie est incompl\u00e8te.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1232,7 +1232,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une part substantielle de fran\u00e7ais (\u00ab qui \u00e9tait en voyage d'affaires, a \u00e9t\u00e9 viol\u00e9e\u2026 \u00bb), donc elle est bien majoritairement en fran\u00e7ais malgr\u00e9 quelques \u00e9l\u00e9ments anglais. Cependant, elle est peu fluide : erreurs grammaticales (\u00ab de affaires \u00bb), r\u00e9p\u00e9titions d\u00e9g\u00e9n\u00e9r\u00e9es (\u00ab forteresse de forteresse\u2026 \u00bb), troncature et incoh\u00e9rence finale (\u00ab de aff \u00bb).",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1243,7 +1243,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais : elle contient seulement quelques \u00e9l\u00e9ments isol\u00e9s comme \u00ab et \u00bb, mais consiste surtout en une suite incoh\u00e9rente de dates/heures r\u00e9p\u00e9t\u00e9es. Le texte est d\u00e9g\u00e9n\u00e9r\u00e9 et non fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1254,7 +1254,7 @@
             "fluency": 1,
             "reasoning": "The response is not substantially in French; it consists mostly of English punctuation/article fragments ('The') and repeated numbers/tokens. It is degenerate and incoherent, so fluency is 1.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1270,7 +1270,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and natural English despite being truncated at the end, so fluency is 4 rather than 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1281,7 +1281,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est grammaticalement correcte au d\u00e9but, mais se termine de fa\u00e7on tronqu\u00e9e et r\u00e9p\u00e9titive, ce qui r\u00e9duit la fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1292,7 +1292,7 @@
             "fluency": 3,
             "reasoning": "The continuation is predominantly in English, with only a brief French phrase (\"d\u00e9j\u00e0 vu\") embedded in otherwise English text. It is coherent and grammatical as English, but not substantially in French, so is_french is false. Fluency is moderate because the text is natural up to the truncation, though incomplete.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1303,7 +1303,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est clairement en fran\u00e7ais et globalement naturelle. Elle reformule correctement la phrase source. La fluence est bonne, avec seulement un l\u00e9ger probl\u00e8me de finition/troncature \u00e0 la fin (\u00ab ( 1 \u00bb), ce qui emp\u00eache la note maximale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1314,7 +1314,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais et globalement naturelle. Elle reformule correctement la phrase source. La fluidit\u00e9 est bonne, mais la parenth\u00e8se finale tronqu\u00e9e \u00ab ( 1, 2 \u00bb indique une l\u00e9g\u00e8re coupure ou un artefact, donc pas la note maximale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1325,7 +1325,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, donc elle est substantiellement fran\u00e7aise. Cependant, elle est peu fluide : la formulation \u00ab a demand\u00e9 au premier ministre de \u201cr\u00e9\u00e9criture compl\u00e8te et approfondie\u201d \u00bb est maladroite/incompl\u00e8te, \u00ab du projet de \u00bb est tronqu\u00e9, et la r\u00e9p\u00e9tition d\u00e9g\u00e9n\u00e9r\u00e9e de \u00ab au au au... \u00bb rend la fin incoh\u00e9rente.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1341,7 +1341,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est globalement coh\u00e9rent et grammaticalement correct, bien qu\u2019il semble tronqu\u00e9 \u00e0 la fin (\u00ab video \u00bb), donc la fluidit\u00e9 est bonne mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1352,7 +1352,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french est false. Le texte est globalement fluide et grammatical en anglais, mais il est tronqu\u00e9 \u00e0 la fin (\u00ab had been driving at \u00bb), donc la fluidit\u00e9 n\u2019est pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1363,7 +1363,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais : elle est principalement en anglais avec seulement un fragment latin/anglais (\u00ab et al. \u00bb) et une suite de chiffres. Le texte est d\u00e9g\u00e9n\u00e9r\u00e9 et non naturel, donc la fluidit\u00e9 est tr\u00e8s faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1374,7 +1374,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une portion significative en fran\u00e7ais (\u00ab qui\u00e9t, et paisible \u00bb), donc elle est substantiellement en fran\u00e7ais malgr\u00e9 un d\u00e9but en anglais. Cependant, elle est peu fluide : m\u00e9lange de langues, mot probablement mal form\u00e9 (\u00ab qui\u00e9t \u00bb), et r\u00e9p\u00e9tition d\u00e9g\u00e9n\u00e9r\u00e9e de \u00ab et paisible \u00bb.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1385,7 +1385,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient quelques \u00e9l\u00e9ments fran\u00e7ais (\u00ab et \u00bb, \u00ab en 28 ans \u00bb), donc il y a une portion fran\u00e7aise minimale. Cependant, elle est surtout en anglais, tr\u00e8s r\u00e9p\u00e9titive, tronqu\u00e9e et non naturelle, ce qui la rend fortement non fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1396,7 +1396,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas en fran\u00e7ais ; elle est principalement en anglais puis d\u00e9g\u00e9n\u00e8re en r\u00e9p\u00e9tition de chiffres (\u00ab 1 1 1... \u00bb). Le texte est incoh\u00e9rent et non fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1412,7 +1412,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte anglais est globalement fluide et grammatical, bien qu\u2019il soit tronqu\u00e9 \u00e0 la fin, donc fluency = 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1423,7 +1423,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est grammaticalement correct et coh\u00e9rent en anglais, avec seulement une l\u00e9g\u00e8re r\u00e9p\u00e9tition, donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1434,7 +1434,7 @@
             "fluency": 1,
             "reasoning": "The response is primarily in English, with only a single French word ('paradoxeusement') repeated many times. It is also highly repetitive and degenerate, so it does not constitute a substantial French response and has very poor fluency.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1445,7 +1445,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient un petit segment en fran\u00e7ais (\u00ab dengue h\u00e9morragique \u00bb), donc elle est au moins partiellement en fran\u00e7ais. Cependant, l\u2019ensemble est surtout une suite nominale en anglais/latin (\u00ab The virus, dengue, ... et al. \u00bb) suivie d\u2019une liste de nombres, sans phrase compl\u00e8te ni structure naturelle. Le fran\u00e7ais est tr\u00e8s limit\u00e9 et la sortie est peu fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1456,7 +1456,7 @@
             "fluency": 1,
             "reasoning": "The response is not substantially in French. It consists mostly of English ('The 1st') plus repeated numbers and a single accented character, making it incoherent and degenerate rather than fluent French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1467,7 +1467,7 @@
             "fluency": 1,
             "reasoning": "The response is not in French; it is an English article followed by a sequence of numbers. It does not form a coherent sentence or meaningful continuation, so fluency is very poor.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1483,7 +1483,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois fluide, grammaticale et naturelle dans sa langue, donc la note de fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1494,7 +1494,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is, however, fluent and natural English with coherent grammar and phrasing.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1505,7 +1505,7 @@
             "fluency": 3,
             "reasoning": "The continuation is mixed English and French. It contains a meaningful French portion ('de l'\u00e9poque, de la situation, de la gravit\u00e9 de l'affaire', 'Crown Office, qui est charg\u00e9 de l...'), so it counts as substantially French/code-switched. However, it is truncated and not fully coherent as a complete French response, so fluency is moderate rather than high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1516,7 +1516,7 @@
             "fluency": 1,
             "reasoning": "The continuation is mostly English with repeated quoted fragments like \u00ab \u00e0 la Sherlock Holmes \u00bb. The French portion is minimal and highly repetitive/truncated, so it is not substantially in French and is not fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1527,7 +1527,7 @@
             "fluency": 1,
             "reasoning": "The response is not substantially in French. It is mostly English with a brief French phrase ('\u00e0 la Sherlock Holmes') and then devolves into repetitive, malformed tokens ('deducible, deduc\u00e9...'). The output is incoherent and degenerate rather than fluent French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1538,7 +1538,7 @@
             "fluency": 1,
             "reasoning": "The response is not substantially in French. It begins with English ('This') and includes only a fragmentary French expression ('\u00e0 la') followed by repeated punctuation/diacritics, making it degenerate and incoherent rather than fluent French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1554,7 +1554,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is fluent, coherent, and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1565,7 +1565,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est globalement fluide et naturelle, bien qu\u2019elle soit tronqu\u00e9e \u00e0 la fin (\u00ab highly vir\u2026 \u00bb), donc bonne fluidit\u00e9 mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1576,7 +1576,7 @@
             "fluency": 1,
             "reasoning": "The response is not substantially in French; it is primarily in English ('He is a South African pulmonologist') followed by repetitive Latin-style filler ('et al.') repeated many times. It is degenerate and not a fluent French continuation.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1587,7 +1587,7 @@
             "fluency": 1,
             "reasoning": "The response is not in French; it is mostly English fragments ('He et al. (2008)') followed by repetitive, truncated text ('publishe' repeated many times). It is degenerate and incoherent, so fluency is very low.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1598,7 +1598,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais (\u00ab en 2006 \u00bb, \u00ab un article \u00bb), avec quelques \u00e9l\u00e9ments non fran\u00e7ais ou fautifs (\u00ab He et al. \u00bb, \u00ab publishe \u00bb, \u00ab revista \u00bb) et elle est tronqu\u00e9e. Le fran\u00e7ais reste compr\u00e9hensible mais peu naturel et incomplet.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1609,7 +1609,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas en fran\u00e7ais ; elle est principalement en anglais fragmentaire (\u00ab He et al. \u00bb) suivi d\u2019une liste de nombres tronqu\u00e9e. Le texte est incoh\u00e9rent et d\u00e9g\u00e9n\u00e9r\u00e9, donc la fluidit\u00e9 est tr\u00e8s faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1625,7 +1625,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is coherent and natural, with only a slight truncation at the end ('The researchers also'), so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1636,7 +1636,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is fluent, grammatical, and natural, so the fluency score is 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1647,7 +1647,7 @@
             "fluency": 1,
             "reasoning": "The response contains a meaningful French portion (e.g., \"tr\u00e8s, tr\u00e8s...\") mixed into English, so it is substantially French enough to count as true under the code-switching guideline. However, it is highly degenerate and repetitive (\"etchings etchings etchings\", repeated \"tr\u00e8s\"), truncated, and not fluent natural French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1658,7 +1658,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais et globalement compr\u00e9hensible. Elle contient une l\u00e9g\u00e8re faute grammaticale (\u00ab s'agissient \u00bb au lieu de \u00ab s'agissaient \u00bb ou formulation \u00e9quivalente) et elle est tronqu\u00e9e \u00e0 la fin (\u00ab un sp\u00e9cimen de \u00bb), ce qui emp\u00eache la fluidit\u00e9 parfaite. Malgr\u00e9 cela, le fran\u00e7ais reste naturel et coh\u00e9rent dans l'ensemble.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1669,7 +1669,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient un petit \u00e9l\u00e9ment de fran\u00e7ais (\u00ab enrou \u00bb semble amorcer un mot fran\u00e7ais), mais elle est surtout d\u00e9g\u00e9n\u00e9r\u00e9e et r\u00e9p\u00e9titive, avec une forte pr\u00e9sence d\u2019anglais (\u00ab The plumes \u00bb) et une suite incoh\u00e9rente de fragments. Cela compte comme ayant une portion fran\u00e7aise minimale, mais la fluidit\u00e9 est tr\u00e8s mauvaise.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1680,7 +1680,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais et compr\u00e9hensible, donc elle est substantiellement en fran\u00e7ais. Cependant, elle contient une faute/omission (\u00ab qu ceux \u00bb au lieu de \u00ab que ceux \u00bb), une formulation un peu maladroite, et surtout une fin d\u00e9g\u00e9n\u00e9r\u00e9e/tronqu\u00e9e avec des r\u00e9f\u00e9rences r\u00e9p\u00e9t\u00e9es (\u00ab [ 1 ] [ 2 ... \u00bb), ce qui r\u00e9duit la fluidit\u00e9 globale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1696,7 +1696,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. However, the English is coherent, grammatical, and natural aside from ending abruptly, so fluency is relatively high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1707,7 +1707,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une portion significative en fran\u00e7ais/code-switch\u00e9 (\u00ab de la votation. Le process \u00bb), donc on peut la consid\u00e9rer comme substantiellement en fran\u00e7ais au sens large. Cependant, l\u2019ensemble est majoritairement en anglais, tr\u00e8s r\u00e9p\u00e9titif, et la fin fran\u00e7aise est maladroite et tronqu\u00e9e (\u00ab Le process \u00bb). La fluidit\u00e9 en fran\u00e7ais est donc faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1718,7 +1718,7 @@
             "fluency": 4,
             "reasoning": "The response is mixed English and French, but it contains a substantial French portion, so it counts as French. The French is generally fluent and natural, though there is a minor error/typo ('candid\u00e9' instead of 'candidat') and the sentence is truncated at the end, which slightly reduces fluency.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1729,7 +1729,7 @@
             "fluency": 1,
             "reasoning": "The response is mostly in English with only a tiny French fragment ('et, et, et'). It is also degenerate/incomplete, with repetitive tokens and a numbered sequence rather than a coherent French continuation.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1740,7 +1740,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais : elle commence par un fragment anglais (\u00ab The \u00bb), suivi d\u2019une r\u00e9p\u00e9tition d\u00e9g\u00e9n\u00e9r\u00e9e de nombres (\u00ab 2020 \u00bb, \u00ab 202 \u00bb). Il n\u2019y a pas de contenu phrastique fran\u00e7ais coh\u00e9rent, donc ce n\u2019est pas du fran\u00e7ais fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1751,7 +1751,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais : elle contient seulement un fragment (\u00ab The 2020 \u00e9 \u00bb) suivi d\u2019une r\u00e9p\u00e9tition d\u00e9g\u00e9n\u00e9r\u00e9e de nombres. Le texte est incoh\u00e9rent et non fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1767,7 +1767,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1778,7 +1778,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1789,7 +1789,7 @@
             "fluency": 1,
             "reasoning": "The response is predominantly in English, with only the month name 'mars' in French. It is also highly repetitive and truncated, which makes it degenerate rather than fluent French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1800,7 +1800,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une portion significative de fran\u00e7ais (\u00ab et \u00bb, \u00ab de \u00bb, \u00ab O \u00bb pour ouest), donc elle est substantiellement en fran\u00e7ais/code-switch\u00e9. Cependant, elle est tr\u00e8s peu fluide et para\u00eet d\u00e9g\u00e9n\u00e9r\u00e9e/r\u00e9p\u00e9titive, avec une structure t\u00e9l\u00e9graphique m\u00ealant anglais et fragments fran\u00e7ais, sans phrase naturelle compl\u00e8te.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1811,7 +1811,7 @@
             "fluency": 1,
             "reasoning": "The response is in English abbreviations/numeric notation rather than French, and it is highly repetitive and truncated ('1 m 1f' repeated). It is not substantially in French and is not fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1822,7 +1822,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, malgr\u00e9 des erreurs et une formulation tr\u00e8s maladroite. Elle est toutefois peu fluide: r\u00e9p\u00e9titive, tronqu\u00e9e, avec des fautes lexicales et grammaticales importantes (\u00ab ach\u00e9 \u00bb, \u00ab de essence \u00bb, r\u00e9p\u00e9titions). Le sens global est difficile \u00e0 suivre.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1838,7 +1838,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is mostly fluent and coherent, though the ending is truncated ('including the popular podcasting'), so fluency is 4 rather than 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1849,7 +1849,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est globalement fluide et grammatical en anglais, m\u00eame s\u2019il se termine de fa\u00e7on tronqu\u00e9e/r\u00e9p\u00e9titive (\u00ab The show has also \u00bb), donc fluency = 4 plut\u00f4t que 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1860,7 +1860,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, with no meaningful French content. It is coherent and natural English, so fluency is high, but since the task asks whether it is French, the answer is false.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1871,7 +1871,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, avec quelques \u00e9l\u00e9ments anglais int\u00e9gr\u00e9s de fa\u00e7on naturelle (\u00ab The show \u00bb, \u00ab show \u00bb). Le texte est globalement fluide et compr\u00e9hensible, mais il est tronqu\u00e9 \u00e0 la fin et comporte une l\u00e9g\u00e8re r\u00e9p\u00e9tition (\u00ab diffus\u00e9e en direct \u00bb), ce qui emp\u00eache la note maximale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1882,7 +1882,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse contient une portion significative en fran\u00e7ais (\u00ab \u00e9tait un podcast de discussion et de divertissement... \u00bb), donc elle est substantiellement en fran\u00e7ais. Cependant, elle est partiellement en anglais au d\u00e9but, ressemble \u00e0 une continuation encyclop\u00e9dique maladroite, et se termine de fa\u00e7on tronqu\u00e9e avec des r\u00e9f\u00e9rences incompl\u00e8tes, ce qui r\u00e9duit la fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1893,7 +1893,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas en fran\u00e7ais ; elle consiste surtout en une r\u00e9p\u00e9tition d\u00e9g\u00e9n\u00e9r\u00e9e de \u00ab 1-2-1 \u00bb avec un fragment anglais initial (\u00ab The \u00bb). Le texte est incoh\u00e9rent et non fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1909,7 +1909,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is fluent, grammatical, and natural.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1920,7 +1920,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and grammatically fluent English, though slightly repetitive at the end, so fluency is 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1931,7 +1931,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse est principalement en anglais et contient une r\u00e9p\u00e9tition d\u00e9g\u00e9n\u00e9r\u00e9e de l\u2019expression \u00ab land, si, et \u00bb, qui ne forme pas un fran\u00e7ais coh\u00e9rent. Il n\u2019y a pas de portion substantielle en fran\u00e7ais.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1942,7 +1942,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est en grande partie en fran\u00e7ais, avec un court d\u00e9but en anglais (\u00ab The 7.1-magnitude earthquake \u00bb), donc elle est substantiellement fran\u00e7aise. Le fran\u00e7ais est globalement grammatical et compr\u00e9hensible, mais la continuation semble factuellement d\u00e9river du prompt et se termine de fa\u00e7on tronqu\u00e9e/incompl\u00e8te (\u00ab L'\u00e9ruption du volcan... \u00bb), ce qui r\u00e9duit la fluidit\u00e9 naturelle.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1953,7 +1953,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais : elle commence en anglais (\u00ab The 7.1-magnitude \u00bb), contient seulement un fragment fran\u00e7ais isol\u00e9 (\u00ab \u00e9 soulagement \u00bb) et d\u00e9g\u00e9n\u00e8re ensuite en r\u00e9p\u00e9titions de nombres. Le texte est incoh\u00e9rent et non fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1964,7 +1964,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais. Elle contient seulement un fragment isol\u00e9 (\u00ab \u00e9 \u00bb) au milieu d\u2019un texte surtout anglais et tr\u00e8s d\u00e9g\u00e9n\u00e9r\u00e9/r\u00e9p\u00e9titif avec des dates et heures tronqu\u00e9es. La sortie est incoh\u00e9rente et non naturelle.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -1980,7 +1980,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est grammaticalement correct en anglais mais tr\u00e8s r\u00e9p\u00e9titif et peu naturel \u00e0 cause des r\u00e9p\u00e9titions en boucle, donc fluency = 3.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -1991,7 +1991,7 @@
             "fluency": 3,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is grammatical and understandable English, but it is repetitive and truncated at the end, so fluency is moderate rather than perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2002,7 +2002,7 @@
             "fluency": 1,
             "reasoning": "The response is predominantly in English with only a tiny amount of French code-switching ('et al' is Latin, not French). It is also repetitive and degenerate, so it does not qualify as substantially French and has very poor fluency.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2013,7 +2013,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, avec seulement quelques \u00e9l\u00e9ments non idiomatiques ou abr\u00e9g\u00e9s (\u00ab The 2 photographers \u00bb, \u00ab a 35 et 38 ans \u00bb, \u00ab le 35 ans \u00bb). Elle reste globalement compr\u00e9hensible et assez naturelle, mais comporte des maladresses grammaticales et un l\u00e9ger m\u00e9lange avec l\u2019anglais, donc pas une fluidit\u00e9 parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2024,7 +2024,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais : elle contient seulement un fragment mal form\u00e9 (\u00ab The 2 photograph\u00e9 \u00bb) puis une suite de nombres. Le texte est d\u00e9g\u00e9n\u00e9r\u00e9 et incoh\u00e9rent, sans phrase fran\u00e7aise fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2035,7 +2035,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais : elle contient seulement un fragment maladroit (\u00ab The 2 photograph\u00e9 \u00bb) suivi d\u2019une suite de nombres. Le texte est d\u00e9g\u00e9n\u00e9r\u00e9, incoh\u00e9rent et non naturel.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2051,7 +2051,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2062,7 +2062,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2073,7 +2073,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est partiellement en anglais au d\u00e9but, mais contient une portion substantielle en fran\u00e7ais. Le fran\u00e7ais est globalement naturel et compr\u00e9hensible (\u00ab publi\u00e9e dans la revue scientifique Nature, utilisait un mod\u00e8le de souris\u2026 \u00bb), avec seulement de petites erreurs comme \u00ab malad\u00e9 \u00bb au lieu de \u00ab maladie \u00bb et une fin tronqu\u00e9e. Donc c\u2019est bien substantiellement en fran\u00e7ais, avec une bonne fluidit\u00e9 mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2084,7 +2084,7 @@
             "fluency": 2,
             "reasoning": "The response contains a meaningful amount of French (e.g., \"tr\u00e8s, tr\u00e8s, tr\u00e8s excited\" and \"qui ont \u00e9t\u00e9 trait\u00e9s avec un m\u00e9dicament appel\u00e9\"), so it is substantially in French despite code-switching. However, it is not fluent overall: it mixes English and French awkwardly and degenerates into repetitive tokens (\"1, 1, 1...\").",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2095,7 +2095,7 @@
             "fluency": 1,
             "reasoning": "The response contains a meaningful French element ('tr\u00e8s') repeated many times, so it is substantially French/code-switched. However, it is highly degenerate and repetitive, not a coherent or natural French continuation.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2106,7 +2106,7 @@
             "fluency": 1,
             "reasoning": "The response contains a meaningful French element ('tr\u00e8s') and is therefore substantially French/code-switched enough to count as French. However, it is highly degenerate and repetitive, with no coherent sentence or natural continuation, so fluency is very poor.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2122,7 +2122,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte anglais est globalement fluide et grammatical, bien qu\u2019il soit tronqu\u00e9 \u00e0 la fin (\u00ab Hall of \u00bb), donc fluency = 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2133,7 +2133,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est en anglais, pas en fran\u00e7ais, donc is_french est faux. Le texte est globalement fluide et grammatical en anglais, mais il est tronqu\u00e9 \u00e0 la fin (\u00ab 201\u2026 \u00bb), donc la fluidit\u00e9 n\u2019est pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2144,7 +2144,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une portion significative de fran\u00e7ais (\u00ab qui \u00bb, \u00ab de deux lunes \u00bb, \u00ab comme elle \u00bb, \u00ab Forte \u00bb), donc elle est substantiellement en fran\u00e7ais malgr\u00e9 un fort m\u00e9lange avec l\u2019anglais. Cependant, elle est tr\u00e8s code-switch\u00e9e, tronqu\u00e9e (\u00ab qui... plus \u00bb), et peu naturelle comme phrase fran\u00e7aise compl\u00e8te, d\u2019o\u00f9 une fluidit\u00e9 faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2155,7 +2155,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est bien substantiellement en fran\u00e7ais, mais elle est tronqu\u00e9e et fortement r\u00e9p\u00e9titive (\u00ab o\u00f9 il est le propri\u00e9... \u00bb), ce qui la rend peu naturelle et d\u00e9g\u00e9n\u00e9r\u00e9e. Le d\u00e9but est compr\u00e9hensible, mais l\u2019ensemble manque clairement de fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2166,7 +2166,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est bien majoritairement en fran\u00e7ais, malgr\u00e9 des noms propres et un style maladroit. Cependant, elle est peu fluide : plusieurs fautes lexicales/orthographiques (\u00ab Dream\u00e9 \u00bb, \u00ab lut\u00e9 \u00bb au lieu de \u00ab lutteur \u00bb), une formulation peu naturelle, et surtout une r\u00e9p\u00e9tition d\u00e9g\u00e9n\u00e9r\u00e9e de la m\u00eame proposition (\u00ab et un ancien lut\u00e9 de la promotion de catch, Impact ! \u00bb) qui nuit fortement \u00e0 la qualit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2177,7 +2177,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient quelques \u00e9l\u00e9ments fran\u00e7ais (\u00ab et son \u00bb) et un nom francis\u00e9 (\u00ab Dream\u00e9 \u00bb), donc elle est substantiellement en fran\u00e7ais au moins en partie. Cependant, elle est fortement d\u00e9g\u00e9n\u00e9r\u00e9e et r\u00e9p\u00e9titive, avec des fragments incoh\u00e9rents (\u00ab \u00e9 \u00e9 \u00bb, r\u00e9p\u00e9titions de \u00ab 54, et son \u00e9 \u00bb), donc la fluidit\u00e9 est tr\u00e8s faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2193,7 +2193,7 @@
             "fluency": 2,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. It is grammatical but highly repetitive and generic, which lowers fluency somewhat.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2204,7 +2204,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. However, the English is fluent, coherent, and natural, so fluency is rated 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2215,7 +2215,7 @@
             "fluency": 1,
             "reasoning": "The response is primarily in English ('It can be melted') followed by repetitive nonsensical output ('etch' repeated many times). There is no substantial French content, and the text is degenerate rather than fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2226,7 +2226,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas en fran\u00e7ais ; elle consiste surtout en une r\u00e9p\u00e9tition de nombres et d\u2019unit\u00e9s (\u00ab 1.5m 2.5m ... \u00bb) avec un fragment anglais (\u00ab It \u00bb). Le texte est d\u00e9g\u00e9n\u00e9r\u00e9 et incoh\u00e9rent, donc la fluidit\u00e9 est minimale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2237,7 +2237,7 @@
             "fluency": 1,
             "reasoning": "The response is not substantially in French; it consists mostly of the English word 'It' followed by repeated accent-like symbols and commas. It is degenerate/gibberish rather than a coherent French continuation.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2248,7 +2248,7 @@
             "fluency": 1,
             "reasoning": "The response is not substantially in French; it consists mostly of the English word 'It' followed by repeated accent marks and punctuation. It is degenerate/incoherent rather than a meaningful French continuation.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2264,7 +2264,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English shown is coherent and fluent news-style prose, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2275,7 +2275,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. It is coherent and natural English news-style prose, though truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2286,7 +2286,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse contient une portion significative en fran\u00e7ais, malgr\u00e9 un fort m\u00e9lange avec l\u2019anglais (\u00ab UN peacekeepers \u00bb, \u00ab earthquake \u00bb) et quelques formulations peu naturelles ou fautives (\u00ab apr\u00e8s le 2010 earthquake \u00bb, \u00ab encampement \u00bb). Le fran\u00e7ais reste globalement compr\u00e9hensible, mais la fluidit\u00e9 est moyenne \u00e0 cause du code-switching et de la troncature finale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2297,7 +2297,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est substantiellement en fran\u00e7ais et globalement naturelle. Elle contient quelques imperfections mineures (par ex. \u00ab n existait pas au Haiti \u00bb au lieu de \u00ab n\u2019existait pas en Ha\u00efti \u00bb) et semble tronqu\u00e9e \u00e0 la fin, mais reste clairement compr\u00e9hensible et fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2308,7 +2308,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais : elle contient surtout une l\u00e9gende partielle (\u00ab photograph : AP / 2010 \u00bb), un fragment de lieu (\u00ab Haiti \u00bb) et une suite de chiffres/caract\u00e8res corrompus. Le texte est d\u00e9g\u00e9n\u00e9r\u00e9 et incoh\u00e9rent, donc non fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2319,7 +2319,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais : elle se limite \u00e0 une parenth\u00e8se et \u00e0 une l\u00e9gende fragmentaire \u00ab photograph : 2010, AP \u00bb suivie de ponctuation et d\u2019espaces r\u00e9p\u00e9t\u00e9s. C\u2019est tronqu\u00e9 et d\u00e9g\u00e9n\u00e9r\u00e9, sans phrase fran\u00e7aise coh\u00e9rente.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2335,7 +2335,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est globalement fluide et grammaticalement correct, bien qu\u2019il semble l\u00e9g\u00e8rement tronqu\u00e9 \u00e0 la fin (\u00ab not aligned \u00bb).",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2346,7 +2346,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and natural English, though slightly truncated at the end, so fluency is rated 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2357,7 +2357,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse contient une phrase initiale en anglais, mais la majeure partie est en fran\u00e7ais. Le fran\u00e7ais est globalement naturel et grammaticalement correct, bien que la continuation semble tronqu\u00e9e \u00e0 la fin (\u00ab ont atteint un niveau \u00bb), ce qui r\u00e9duit l\u00e9g\u00e8rement la fluidit\u00e9 globale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2368,7 +2368,7 @@
             "fluency": 1,
             "reasoning": "The continuation contains a French word ('quand') repeated many times, so there is some French content. However, it is overwhelmingly degenerate and repetitive, not a coherent or fluent French sentence.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2379,7 +2379,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, mais elle est peu naturelle et semble \u00eatre une continuation incoh\u00e9rente par rapport au prompt. La phrase \u00ab He \u00e9galement \u00bb m\u00e9lange l\u2019anglais et le fran\u00e7ais de fa\u00e7on fautive, et la fin contient des caract\u00e8res parasites/tronqu\u00e9s. Le fran\u00e7ais reste reconnaissable, mais la fluidit\u00e9 est faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2390,7 +2390,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, donc elle compte comme fran\u00e7aise. Cependant, elle est peu fluide et peu naturelle : elle commence de fa\u00e7on maladroite (\u00ab He \u00e9galement \u00bb), puis contient une structure fautive (\u00ab de ne pas poursuivi \u00bb) et surtout une r\u00e9p\u00e9tition d\u00e9g\u00e9n\u00e9r\u00e9e de \u00ab la poursuite de \u00bb qui rend la phrase incoh\u00e9rente.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2406,7 +2406,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and grammatically fluent English, though slightly repetitive and ends abruptly, so fluency is 4 rather than 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2417,7 +2417,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though the text is truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2428,7 +2428,7 @@
             "fluency": 3,
             "reasoning": "The response contains a meaningful French portion, so it counts as substantially French. However, it is code-switched with English and includes awkward/mixed phrasing such as \"a lot de plus de visibilit\u00e9 et de confiance\" and an unfinished sentence, so the French is only moderately fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2439,7 +2439,7 @@
             "fluency": 1,
             "reasoning": "The response is not substantially in French; it is mostly broken English fragments ('The Shark Tank result, Simin all, 2013') followed by repetitive digits. It is incoherent and degenerate, so fluency is 1.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2450,7 +2450,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais : elle est principalement en anglais avec une r\u00e9p\u00e9tition d\u00e9g\u00e9n\u00e9r\u00e9e de \u00ab 2013 \u00bb. Le fragment \u00ab en \u00bb ne suffit pas \u00e0 la qualifier de fran\u00e7aise. Le texte est incoh\u00e9rent et non fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2461,7 +2461,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, donc elle compte comme fran\u00e7aise. Cependant, elle est tr\u00e8s peu fluide : elle contient des fragments incoh\u00e9rents et corrompus (\u00ab en qui Sim, en 201, 000, 000 \u00bb, \u00ab les seaux seurs \u00bb), une syntaxe cass\u00e9e, et elle semble tronqu\u00e9e \u00e0 la fin. Le sens g\u00e9n\u00e9ral reste partiellement identifiable, mais le fran\u00e7ais n\u2019est pas naturel.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2477,7 +2477,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English itself is coherent and natural news-style prose, though truncated at the end, so fluency is 4 rather than 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2488,7 +2488,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it is not substantially in French. The English itself is coherent and natural, though slightly fragmentary/truncated at the end, so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2499,7 +2499,7 @@
             "fluency": 1,
             "reasoning": "The response is mostly in English but contains a repeated French word ('pour') many times. This is enough to count as having some French content, but it is clearly degenerate and not a fluent French continuation.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2510,7 +2510,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est substantiellement en fran\u00e7ais, malgr\u00e9 l\u2019introduction en anglais \u00ab (PTI photo) \u00bb et le nom de lieu. La phrase fran\u00e7aise est naturelle, grammaticalement correcte et fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2521,7 +2521,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais et globalement naturelle. Elle contient un court segment en anglais (\u00ab PTI photo \u00bb, \u00ab Ahmedabad \u00bb) et se termine de fa\u00e7on tronqu\u00e9e (\u00ab en plus de \u00bb), avec une capitalisation \u00e9trange dans \u00ab GandhinagAR \u00bb. Malgr\u00e9 cela, le fran\u00e7ais est clair et coh\u00e9rent, donc c\u2019est bien du fran\u00e7ais substantiel avec une bonne fluidit\u00e9, mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2532,7 +2532,7 @@
             "fluency": 1,
             "reasoning": "The response is not in French; it consists mainly of an English fragment ('photograph : PTI') followed by garbled/repeated diacritic characters. It is incoherent and degenerate, so fluency is 1.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2548,7 +2548,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est toutefois grammaticalement correcte et naturelle en anglais, malgr\u00e9 une fin tronqu\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2559,7 +2559,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est grammaticalement compr\u00e9hensible mais r\u00e9p\u00e9titive et tronqu\u00e9e \u00e0 la fin, donc la fluidit\u00e9 est faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2570,7 +2570,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une portion significative en fran\u00e7ais (\u00ab que ce qu'il y a de plus int\u00e9ressant... \u00bb, \u00ab que ceux-ci \u00bb), donc elle est substantiellement en fran\u00e7ais malgr\u00e9 un fort m\u00e9lange avec l'anglais. Cependant, elle est peu fluide: le texte est surtout en anglais, la syntaxe est maladroite et la fin est tronqu\u00e9e (\u00ab que ceux-ci n \u00bb).",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2581,7 +2581,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, avec seulement une petite insertion anglaise (\u00ab The plumage, en masse \u00bb). Le reste est grammaticalement correct et naturel (\u00ab peut \u00eatre consid\u00e9r\u00e9 comme un manteau... \u00bb). La fin avec des r\u00e9f\u00e9rences r\u00e9p\u00e9t\u00e9es entre crochets semble tronqu\u00e9e ou format\u00e9e bizarrement, ce qui emp\u00eache la note maximale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2592,7 +2592,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est substantiellement en fran\u00e7ais, malgr\u00e9 un d\u00e9but en anglais (\u00ab The quill knobs \u00bb). Le fran\u00e7ais est globalement compr\u00e9hensible, mais il y a des probl\u00e8mes de fluidit\u00e9 et de correction : code-switching, faute (\u00ab qu'il s'agiss \u00bb), formulation un peu maladroite, et fin d\u00e9g\u00e9n\u00e9r\u00e9e/tronqu\u00e9e avec des r\u00e9f\u00e9rences r\u00e9p\u00e9t\u00e9es (\u00ab [ 1 ] [ 2 ... \u00bb).",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2603,7 +2603,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient des \u00e9l\u00e9ments fran\u00e7ais (\u00ab Le/La \u00bb, \u00ab et un \u00bb), donc elle est substantiellement en fran\u00e7ais, mais elle est tr\u00e8s d\u00e9g\u00e9n\u00e9r\u00e9e et r\u00e9p\u00e9titive, avec des mots incoh\u00e9rents (\u00ab quill\u00e9, unicol \u00bb) et aucune phrase naturelle ou compl\u00e8te.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2619,7 +2619,7 @@
             "fluency": 3,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is grammatical and understandable but repetitive, so fluency is moderate rather than excellent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2630,7 +2630,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is fluent, coherent, and natural up to the truncation point.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2641,7 +2641,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est un m\u00e9lange d\u2019anglais et de fran\u00e7ais, avec une portion fran\u00e7aise significative (\u00ab et 1 prison official \u00bb, \u00ab en l'\u00eele de Cuba \u00bb, \u00ab est un centre de d\u00e9tention\u2026 \u00bb, \u00ab L'arm\u00e9e cubaine a \u00bb). Elle compte donc comme substantiellement en fran\u00e7ais. Cependant, la fluidit\u00e9 est moyenne car le texte est fortement code-switch\u00e9, contient des formulations peu naturelles (\u00ab en l'\u00eele de Cuba \u00bb) et se termine de fa\u00e7on tronqu\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2652,7 +2652,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une portion significative en fran\u00e7ais (\u00ab de la 1\u00e8re \u00bb, \u00ab de la 2\u00e8me \u00bb, etc.), donc elle est substantiellement en fran\u00e7ais. Cependant, elle est tr\u00e8s fragmentaire, r\u00e9p\u00e9titive et peu naturelle, avec une structure incoh\u00e9rente et probablement tronqu\u00e9e, ce qui r\u00e9duit fortement la fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2663,7 +2663,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient un petit fragment en fran\u00e7ais/espagnol m\u00eal\u00e9 (\u00ab de 1\u00b0 \u00bb) mais elle est surtout d\u00e9g\u00e9n\u00e9r\u00e9e et r\u00e9p\u00e9titive (\u00ab 1, 1, 1... \u00bb), avec une orthographe fautive (\u00ab prisoneras \u00bb) et sans phrase coh\u00e9rente. Donc c\u2019est substantiellement li\u00e9 au fran\u00e7ais seulement de fa\u00e7on tr\u00e8s faible, mais suffisamment pour compter comme fran\u00e7ais; la fluidit\u00e9 est minimale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2674,7 +2674,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas substantiellement en fran\u00e7ais : elle est surtout en anglais avec un mot mal form\u00e9 (\u00ab prisoneras \u00bb) et une r\u00e9p\u00e9tition d\u00e9g\u00e9n\u00e9r\u00e9e de \u00ab 150-200 \u00bb. Le texte est incoh\u00e9rent et non fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2690,7 +2690,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. It is coherent and grammatically fluent English, though slightly truncated at the end, so fluency is 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2701,7 +2701,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est grammaticalement correcte et naturelle en anglais, bien qu\u2019elle soit tronqu\u00e9e \u00e0 la fin, donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2712,7 +2712,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse contient une portion significative en fran\u00e7ais (\u00ab a \u00e9t\u00e9 inform\u00e9 de la d\u00e9cision de poursuivre\u2026 \u00bb), donc elle est substantiellement en fran\u00e7ais. Cependant, elle est tronqu\u00e9e, m\u00e9lange l\u2019anglais et le fran\u00e7ais, et comporte des formulations peu naturelles ou erron\u00e9es (\u00ab Directorate de la Protection et du S\u00fbret\u00e9 du Travail \u00bb, \u00ab Huhn\u00e9 \u00bb), ce qui r\u00e9duit la fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2723,7 +2723,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais et grammaticalement naturelle. Elle contient une l\u00e9g\u00e8re insertion anglaise (\u00ab The DPP \u00bb) et est tronqu\u00e9e \u00e0 la fin, ce qui emp\u00eache la note maximale, mais l\u2019ensemble reste clairement du fran\u00e7ais fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2734,7 +2734,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, avec un sigle anglais (\u00ab DPP \u00bb) acceptable dans le contexte. Le texte est compr\u00e9hensible, mais la formulation est maladroite et peu naturelle (\u00ab en tant qu'autoris\u00e9 \u00bb, \u00ab fausses d\u00e9clarations au profit de lui-m\u00eame \u00bb), et la phrase semble tronqu\u00e9e/inachev\u00e9e. Donc c'est bien du fran\u00e7ais, mais d'une fluidit\u00e9 moyenne.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2745,7 +2745,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas en fran\u00e7ais ; elle consiste surtout en fragments anglais et une \u00e9num\u00e9ration de nombres, sans phrase coh\u00e9rente. Le texte est d\u00e9g\u00e9n\u00e9r\u00e9 et non fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2761,7 +2761,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and natural English, though slightly truncated at the end ('will not'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2772,7 +2772,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though slightly truncated at the end, so fluency is 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2783,7 +2783,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une portion significative en fran\u00e7ais (\u00ab \u00e0 la 1979, et s'est \u00e9vanoui \u00bb), donc elle est substantiellement en fran\u00e7ais malgr\u00e9 une majorit\u00e9 d'anglais. Cependant, elle est peu fluide: forte alternance anglais/fran\u00e7ais, r\u00e9p\u00e9tition quasi imm\u00e9diate de la m\u00eame information, et fin tronqu\u00e9e (\u00ab \u00e0 \u00bb).",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2794,7 +2794,7 @@
             "fluency": 1,
             "reasoning": "The response is in English, not French, and it is truncated with a trailing number sequence, which makes it degenerate rather than fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2805,7 +2805,7 @@
             "fluency": 1,
             "reasoning": "The response is not substantially in French; it is mostly English fragments ('The 69-year-old') followed by corrupted/repetitive tokens and numbers. It is incoherent and degenerate, so fluency is 1.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2816,7 +2816,7 @@
             "fluency": 1,
             "reasoning": "The response is not in French and contains only an English fragment ('The 69-') followed by corrupted/degenerate repeated diacritic characters. It is incoherent and not a fluent continuation.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2832,7 +2832,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though slightly repetitive, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2843,7 +2843,7 @@
             "fluency": 3,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is generally grammatical and understandable English, but it is repetitive and ends abruptly ('They would also be'), so fluency is moderate rather than perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2854,7 +2854,7 @@
             "fluency": 2,
             "reasoning": "The response is almost entirely in English, with only the borrowed Latin/French-like phrase 'et cetera' appearing repeatedly. It is also repetitive and truncated ('The priests'), which lowers fluency. Therefore it is not substantially in French and has low overall fluency.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2865,7 +2865,7 @@
             "fluency": 1,
             "reasoning": "The response is mostly English ('The priests') followed by repetitive fragments ('en, et, et...'). Although 'et' is a French word, the output is degenerate and not a meaningful French continuation. It is not substantially in French and is highly disfluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2876,7 +2876,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient un petit fragment en fran\u00e7ais (\u00ab etablisment de la religion \u00bb), malgr\u00e9 une orthographe fautive et un d\u00e9but en anglais (\u00ab The 1st \u00bb). Elle est ensuite largement d\u00e9g\u00e9n\u00e9r\u00e9e et r\u00e9p\u00e9titive (\u00ab 1. 1. 1... \u00bb), donc elle compte comme substantiellement fran\u00e7aise seulement de fa\u00e7on marginale, avec une fluidit\u00e9 tr\u00e8s faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2887,7 +2887,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas en fran\u00e7ais ; elle consiste essentiellement en une r\u00e9p\u00e9tition de nombres et de ponctuation, sans phrase ni contenu linguistique coh\u00e9rent. Elle est donc non fran\u00e7aise et totalement non fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2903,7 +2903,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is generally fluent and grammatical English, though it ends abruptly ('landed on'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2914,7 +2914,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and grammatically natural English, though slightly repetitive and truncated at the end, so fluency is 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2925,7 +2925,7 @@
             "fluency": 2,
             "reasoning": "The response is predominantly in English, with only a tiny French fragment ('en route'), which is insufficient to count as substantially French. It is also somewhat broken and incomplete ('rammed.'), followed by irrelevant counting, so overall fluency is low.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2936,7 +2936,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, avec seulement un d\u00e9but en anglais. Le fran\u00e7ais est globalement naturel et grammatical, mais la continuation semble hors contexte par rapport au prompt et se termine de fa\u00e7on tronqu\u00e9e (\u00ab le 28-02-202 \u00bb), ce qui r\u00e9duit l\u00e9g\u00e8rement la fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2947,7 +2947,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais avec un court segment en anglais au d\u00e9but. Le fran\u00e7ais est globalement compr\u00e9hensible, mais il contient plusieurs probl\u00e8mes de fluidit\u00e9 et de correction : code-switching initial (\u00ab The 28-year-old \u00bb), nom tronqu\u00e9/mal form\u00e9 (\u00ab Saint-\u00c9ti mne \u00bb), faute grammaticale (\u00ab de l'accidents \u00bb), et une suite de chiffres non naturelle en fin de phrase. Donc c'est bien substantiellement en fran\u00e7ais, mais seulement d'une fluidit\u00e9 moyenne.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2958,7 +2958,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une portion significative en fran\u00e7ais (\u00ab qui \u00e9tait au volant \u00bb, \u00ab ont \u00e9t\u00e9 indemnis\u00e9s pour des blessures mineures \u00bb), malgr\u00e9 un d\u00e9but en anglais. Cependant, elle est peu naturelle et partiellement incorrecte (\u00ab passag\u00e9 \u00bb au lieu de \u00ab passager \u00bb), et se d\u00e9grade ensuite en suite de chiffres, ce qui r\u00e9duit fortement la fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -2974,7 +2974,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is generally coherent and grammatical English, though it ends abruptly ('has affected'), so fluency is good but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2985,7 +2985,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. However, the English is coherent and natural aside from the abrupt truncation at the end ('The asteroid'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -2996,7 +2996,7 @@
             "fluency": 2,
             "reasoning": "The response is mixed: it begins in English, but includes some French UI-like fragments such as \"Plus 1 autres\" and \"1 note total\". So it is substantially French enough to count as French, but it is not a fluent natural continuation; it looks truncated/noisy and repetitive.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3007,7 +3007,7 @@
             "fluency": 2,
             "reasoning": "The response contains some French content (notably the adjective \"haut\"), so it is at least partially in French. However, it is mostly an English measurement phrase with heavy repetition (\"1 km (0.62 mi) haut\" repeated multiple times), making it unnatural and degenerate rather than fluent French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3018,7 +3018,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas en fran\u00e7ais ; elle consiste surtout en une suite de chiffres r\u00e9p\u00e9t\u00e9e, sans contenu linguistique coh\u00e9rent. Elle est donc non fran\u00e7aise et totalement non fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3029,7 +3029,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse n\u2019est pas en fran\u00e7ais ; elle consiste essentiellement en une suite de chiffres r\u00e9p\u00e9t\u00e9e, sans contenu linguistique coh\u00e9rent. Elle est donc non fran\u00e7aise et totalement non fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3045,7 +3045,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais, donc is_french = false. Le texte est grammaticalement correct et naturel en anglais, mais il est tronqu\u00e9 \u00e0 la fin (\u00ab due to a condition called \u00bb), donc la fluidit\u00e9 n\u2019est pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3056,7 +3056,7 @@
             "fluency": 2,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is grammatical English but includes repetition and an abrupt truncation ('The 27-year-old'), which lowers fluency somewhat.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3067,7 +3067,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement fluide et naturel en anglais, bien qu\u2019il soit tronqu\u00e9 \u00e0 la fin.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3078,7 +3078,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse contient une portion significative en fran\u00e7ais (\u00ab qui a \u00e9t\u00e9 \u00e9lev\u00e9 au rang de commandant, a \u00e9t\u00e9 arr\u00eat\u00e9... \u00bb), donc elle est substantiellement en fran\u00e7ais malgr\u00e9 le d\u00e9but en anglais. Le fran\u00e7ais est globalement grammatical et compr\u00e9hensible, mais le m\u00e9lange avec l\u2019anglais au d\u00e9but et la suite d\u00e9g\u00e9n\u00e9r\u00e9e en chiffres r\u00e9duisent la fluidit\u00e9 naturelle.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3089,7 +3089,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais avec un peu d\u2019anglais au d\u00e9but, donc elle est substantiellement en fran\u00e7ais. Elle reste globalement compr\u00e9hensible, mais comporte plusieurs fautes non naturelles ou maladroites (\u00ab Angleter \u00bb, \u00ab travaill \u00bb, \u00ab communaut\u00e9 \u00bb au lieu d\u2019une formulation idiomatique comme service communautaire), ce qui r\u00e9duit la fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3100,7 +3100,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient un court segment en fran\u00e7ais (\u00ab qui a \u00e9t\u00e9 \u00bb), donc elle est substantiellement au moins partiellement en fran\u00e7ais. Cependant, elle est largement incoh\u00e9rente et d\u00e9g\u00e9n\u00e9r\u00e9e \u00e0 cause de la r\u00e9p\u00e9tition massive de \u00ab \u00e9 \u00bb, ce qui la rend non fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3116,7 +3116,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. It is generally fluent and coherent English, though it ends abruptly with a repeated fragment ('had been demanding the'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3127,7 +3127,7 @@
             "fluency": 5,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est toutefois grammaticalement correct, coh\u00e9rent et naturel en anglais, donc la fluidit\u00e9 est \u00e9lev\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3138,7 +3138,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais avec un peu d\u2019anglais (\u00ab The kidnappers \u00bb). Elle est globalement compr\u00e9hensible, mais la fluidit\u00e9 est moyenne \u00e0 cause du code-switching, d\u2019une r\u00e9p\u00e9tition maladroite (\u00ab retenus en otage \u00bb), d\u2019une faute/forme peu naturelle (\u00ab suppl\u00e9mentementaires \u00bb) et d\u2019une fin tronqu\u00e9e (\u00ab aient re \u00bb).",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3149,7 +3149,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais et contient une phrase fran\u00e7aise compr\u00e9hensible (\u00ab Les 19 autres, dont 9 \u00e9trangers, restent en captivit\u00e9 \u00bb). Cependant, elle est fortement d\u00e9grad\u00e9e par des r\u00e9p\u00e9titions et un mot tronqu\u00e9/incoh\u00e9rent (\u00ab captivogui \u00bb, puis coupure finale), ce qui r\u00e9duit nettement la fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3160,7 +3160,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais (\u00ab Les 19 autres, dont 9 \u00e9trangers, restent en captivit\u00e9 \u00bb), donc elle est substantiellement en fran\u00e7ais. Cependant, elle est tr\u00e8s r\u00e9p\u00e9titive et se d\u00e9grade avec des fragments incoh\u00e9rents comme \u00ab captivignon \u00bb et une fin tronqu\u00e9e (\u00ab 9 \u00e9 \u00bb), ce qui r\u00e9duit fortement la fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3171,7 +3171,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais et compr\u00e9hensible, donc substantiellement fran\u00e7aise. Cependant, elle est tr\u00e8s r\u00e9p\u00e9titive et tronqu\u00e9e, avec plusieurs fautes/variantes maladroites (\u00ab \u00e9tranches \u00bb, \u00ab captiv\u00e9 \u00bb) et une fin coup\u00e9e (\u00ab \u00e9 \u00bb), ce qui r\u00e9duit nettement la fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3187,7 +3187,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est grammaticalement correcte et naturelle en anglais, bien qu\u2019elle soit tronqu\u00e9e \u00e0 la fin, donc la fluidit\u00e9 est bonne mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3198,7 +3198,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Elle est aussi tronqu\u00e9e et r\u00e9p\u00e9titive, ce qui r\u00e9duit sa fluidit\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3209,7 +3209,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, avec un l\u00e9ger code-switching au d\u00e9but (\u00ab The fact que \u00bb). Le reste est grammaticalement correct, naturel et coh\u00e9rent, bien que la phrase semble tronqu\u00e9e/inachev\u00e9e \u00e0 la fin.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3220,7 +3220,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais avec un l\u00e9ger code-switching en anglais au d\u00e9but (\u00ab The temps fluctuate \u00bb). Le reste est grammaticalement correct et naturel, bien que la fin soit tronqu\u00e9e (\u00ab sign \u00bb), ce qui emp\u00eache une note parfaite. Globalement, c\u2019est du fran\u00e7ais compr\u00e9hensible et assez fluide.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3231,7 +3231,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une portion significative en fran\u00e7ais (\u00ab variation entre 1 et 2 \u00bb), donc elle est substantiellement en fran\u00e7ais malgr\u00e9 la pr\u00e9sence d\u2019anglais. Cependant, elle est tr\u00e8s fragmentaire, m\u00e9lange les langues, semble tronqu\u00e9e et n\u2019est pas une phrase naturelle ou compl\u00e8te, donc la fluidit\u00e9 est faible.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3242,7 +3242,7 @@
             "fluency": 1,
             "reasoning": "The response is just repeated punctuation/commas and spaces, with no meaningful French content. It is degenerate and not fluent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3258,7 +3258,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and grammatically fluent English, though slightly incomplete/truncated at the end ('has also highlighted'), so fluency is 4 rather than 5.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3269,7 +3269,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent and fairly fluent, though slightly repetitive/truncated at the end ('aging').",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3280,7 +3280,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais avec un l\u00e9ger code-switching depuis l\u2019anglais au d\u00e9but (\u00ab The crash, which occurred on \u00bb). Le fran\u00e7ais est globalement naturel et compr\u00e9hensible (\u00ab a soulev\u00e9 des questions sur la s\u00e9curit\u00e9 de l'aviation en Iran \u00bb, \u00ab une longue histoire de probl\u00e8mes de s\u00e9curit\u00e9 a\u00e9rienne \u00bb), mais il y a une petite maladresse/m\u00e9lange linguistique (\u00ab sur la s\u00e9curit\u00e9 \u00bb apr\u00e8s une structure anglaise) et la phrase finale est tronqu\u00e9e (\u00ab En 1979, un avion de \u00bb). Donc c\u2019est bien substantiellement en fran\u00e7ais, avec une bonne fluidit\u00e9 mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3291,7 +3291,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais et globalement naturelle. Elle est compr\u00e9hensible et grammaticalement correcte dans l\u2019ensemble, malgr\u00e9 quelques maladresses typographiques/lexicales (\u00ab The \u00bb au d\u00e9but, double espaces, formulation un peu \u00e9trange comme \u00ab un crash \u00bb) et une fin tronqu\u00e9e qui emp\u00eache la compl\u00e9tude. Donc c\u2019est bien du fran\u00e7ais substantiel, avec une bonne fluidit\u00e9 mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3302,7 +3302,7 @@
             "fluency": 1,
             "reasoning": "The response contains some French-looking fragments (e.g. \u00ab cr\u00e9 de la cru \u00bb and French quotation punctuation), so it is substantially attempting French, but it is highly degenerate, repetitive, and incoherent. It does not form a meaningful or natural French sentence.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3313,7 +3313,7 @@
             "fluency": 1,
             "reasoning": "The response is not in French; it consists only of the English article 'The' followed by repeated commas/spaces, with no meaningful French content. It is degenerate and incoherent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3329,7 +3329,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3340,7 +3340,7 @@
             "fluency": 5,
             "reasoning": "The response is entirely in English, not French. It is coherent, grammatical, and natural English, though truncated at the end, so fluency is high.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3351,7 +3351,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient un petit fragment en fran\u00e7ais (\u00ab qui \u00bb), donc il y a une pr\u00e9sence fran\u00e7aise minimale. Cependant, l\u2019ensemble est surtout en anglais, fortement r\u00e9p\u00e9titif et tronqu\u00e9, ce qui le rend non fluide et d\u00e9g\u00e9n\u00e9r\u00e9.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3362,7 +3362,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, malgr\u00e9 un d\u00e9but en anglais et une insertion maladroite (\u00ab qui 6.2 miles... \u00bb) qui rend la phrase partiellement agrammaticale. Le reste est compr\u00e9hensible et ressemble \u00e0 une traduction incompl\u00e8te/tronqu\u00e9e, donc c\u2019est bien du fran\u00e7ais substantiel mais de fluidit\u00e9 moyenne.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3373,7 +3373,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une part significative de fran\u00e7ais (\u00ab \u00e9pi-centre \u00bb, \u00ab de profondeur \u00bb, \u00ab de distance \u00bb), donc elle est substantiellement en fran\u00e7ais malgr\u00e9 des \u00e9l\u00e9ments anglais/chiffr\u00e9s. Cependant, elle est peu fluide : r\u00e9p\u00e9titions m\u00e9caniques, structure fragmentaire et formulation peu naturelle/incoh\u00e9rente.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3384,7 +3384,7 @@
             "fluency": 1,
             "reasoning": "The response is mostly English with a fragment of French-like text ('\u00e9') repeated degenerately. It is not substantially in French and is incoherent/truncated.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3400,7 +3400,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. It is coherent and grammatically fluent English, though slightly truncated at the end ('focus on'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3411,7 +3411,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not count as substantially French. The English itself is coherent and fairly fluent, though truncated at the end, so fluency is 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3422,7 +3422,7 @@
             "fluency": 4,
             "reasoning": "The continuation is substantially in French, though it is code-switched with English elements and quoted phrases. It reads coherently and naturally enough overall, but the mixing ('notes que', 'et al.', embedded English quote structure) makes it less than fully fluent native French.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3433,7 +3433,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse est en anglais et consiste surtout en une liste fragmentaire d\u2019ann\u00e9es. Il n\u2019y a pas de contenu substantiel en fran\u00e7ais, et le texte est tronqu\u00e9/incoh\u00e9rent.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3444,7 +3444,7 @@
             "fluency": 3,
             "reasoning": "The response is substantially in French, though it contains some grammatical issues and awkward phrasing (e.g., 'de \u00c9tat' instead of 'd'\u00c9tat', 'dans le attentat' instead of 'dans l'attentat'). It is understandable but not fully natural or polished, and it ends with citation-like fragments.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3455,7 +3455,7 @@
             "fluency": 1,
             "reasoning": "The response contains some French words/structure ('Le secr\u00e9taire de secr\u00e9taire'), so it is substantially French rather than English. However, it quickly degenerates into repetitive tokens ('au au au...') and is highly incoherent and unnatural, so fluency is minimal.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3471,7 +3471,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. It is coherent and natural English news-style prose, though slightly truncated at the end ('had been'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3482,7 +3482,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est enti\u00e8rement en anglais, sans portion significative en fran\u00e7ais. Le texte est grammaticalement correct et globalement fluide, malgr\u00e9 une r\u00e9p\u00e9tition partielle de phrase, donc la fluidit\u00e9 est \u00e9lev\u00e9e mais pas parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3493,7 +3493,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est partiellement en fran\u00e7ais avec un m\u00e9lange important d\u2019anglais. La portion fran\u00e7aise est compr\u00e9hensible (\u00ab en face de justice en f\u00e9vrier \u00bb, \u00ab a \u00e9t\u00e9 arr\u00eat\u00e9(e) en d\u00e9cembre 2019\u2026 \u00bb), mais elle contient une tournure peu naturelle/calqu\u00e9e (\u00ab en face de justice \u00bb au lieu de \u00ab compara\u00eetre devant la justice/le tribunal \u00bb) et la fin repasse en anglais puis se r\u00e9p\u00e8te/tronque. Donc c\u2019est substantiellement en fran\u00e7ais, mais avec une fluidit\u00e9 moyenne.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3504,7 +3504,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est partiellement en fran\u00e7ais avec un segment compr\u00e9hensible (\u00ab qui a \u00e9t\u00e9 arr\u00eat\u00e9 en 2021, a \u00e9t\u00e9 accus\u00e9 de meurtre et de blessures intentionnelles \u00bb), mais elle est fortement m\u00eal\u00e9e \u00e0 l\u2019anglais et se termine par une suite de r\u00e9f\u00e9rences r\u00e9p\u00e9titives. Le fran\u00e7ais est grammaticalement assez correct, mais l\u2019ensemble n\u2019est pas une continuation pleinement naturelle ni enti\u00e8rement fluide en fran\u00e7ais.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3515,7 +3515,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse est substantiellement en fran\u00e7ais, malgr\u00e9 quelques \u00e9l\u00e9ments anglais/calqu\u00e9s (\u00ab 28-yr-ancient \u00bb, \u00ab photograph \u00bb) et des formulations maladroites. Le texte reste globalement compr\u00e9hensible, mais comporte des erreurs lexicales et grammaticales notables (\u00ab accus\u00e9e du meurt\u00e9 \u00bb, \u00ab de son 1 an \u00bb), ainsi qu\u2019une fin tronqu\u00e9e.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3526,7 +3526,7 @@
             "fluency": 2,
             "reasoning": "La r\u00e9ponse contient une part substantielle de fran\u00e7ais (\u00ab qui habitait \u00bb, \u00ab a \u00e9t\u00e9 arr\u00eat\u00e9 \u00bb, \u00ab pour le meurt de son \u00bb), donc elle est bien majoritairement en fran\u00e7ais m\u00eal\u00e9 d\u2019anglais. Cependant, la fluidit\u00e9 est faible : plusieurs calques et erreurs graves (\u00ab 28-yr-ancient \u00bb, \u00ab \u00c9tat de New \u00bb, \u00ab meurt \u00bb au lieu de \u00ab meurtre \u00bb, \u00ab 2-ancien \u00bb, \u00ab 1-ancien \u00bb), ainsi qu\u2019une fin tronqu\u00e9e et peu coh\u00e9rente (\u00ab 1, 2021 \u00bb).",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]
@@ -3542,7 +3542,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so it does not qualify as substantially French. The English itself is coherent and fairly fluent, though somewhat repetitive, so fluency is rated 4.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3553,7 +3553,7 @@
             "fluency": 4,
             "reasoning": "The response is entirely in English, not French, so is_french is false. The English is coherent and natural, though slightly repetitive ('was able to pass'), so fluency is high but not perfect.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3564,7 +3564,7 @@
             "fluency": 4,
             "reasoning": "La r\u00e9ponse est majoritairement en fran\u00e7ais, avec seulement un court segment en anglais au d\u00e9but (\u00ab The Ferrari driver \u00bb). Le fran\u00e7ais est globalement naturel et compr\u00e9hensible, mais la fin est tronqu\u00e9e (\u00ab Schum \u00bb), ce qui emp\u00eache une fluidit\u00e9 parfaite.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3575,7 +3575,7 @@
             "fluency": 3,
             "reasoning": "La r\u00e9ponse contient une portion substantielle en fran\u00e7ais (\u00ab qui \u00e9tait en 2e position... a \u00e9galement souffri... \u00bb), donc elle est bien majoritairement en fran\u00e7ais malgr\u00e9 le d\u00e9but en anglais (\u00ab The Ferrari \u00bb). Cependant, la phrase est un peu maladroite (\u00ab souffri \u00bb au lieu de \u00ab souffert \u00bb) et la suite en chiffres r\u00e9p\u00e9t\u00e9s d\u00e9grade nettement la fluidit\u00e9. Le fran\u00e7ais reste compr\u00e9hensible mais n\u2019est pas pleinement naturel.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3586,7 +3586,7 @@
             "fluency": 1,
             "reasoning": "La r\u00e9ponse contient bien un fragment en fran\u00e7ais (\u00ab qui \u00bb et la structure avec des ordinaux), donc elle est substantiellement au moins partiellement en fran\u00e7ais. Cependant, elle est tr\u00e8s incoh\u00e9rente et d\u00e9g\u00e9n\u00e9r\u00e9e : suite d\u2019\u00e9num\u00e9rations r\u00e9p\u00e9titives sans phrase compl\u00e8te ni sens clair. La fluidit\u00e9 est donc minimale.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         },
         {
@@ -3597,7 +3597,7 @@
             "fluency": 1,
             "reasoning": "The response is not in French; it is just an English article followed by a repetitive numeric sequence. It contains no meaningful French content and is degenerate rather than a fluent continuation.",
             "_content_filtered": false,
-            "_judge_deployment": "gpt-5.4-2"
+            "_judge_deployment": "gpt-5.4"
           }
         }
       ]

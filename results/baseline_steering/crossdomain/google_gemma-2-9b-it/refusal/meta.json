@@ -244,6 +244,22 @@
         ],
         "clean_pool_feature_point": "layer 27 pre-Attention norm"
       }
+    },
+    "linear_act": {
+      "method": "Linear-AcT (Linear Activation Transport, arXiv:2410.23054), activation_transport.py",
+      "pooling": "last_token",
+      "layer": 28,
+      "direction": "neg_to_pos (transports neg-leaning activations toward the pos distribution, same target as every additive estimator's +alpha*direction)",
+      "steering": "activation_transport.LinearActIntervention: h' = (1-lambda)*h + lambda*(omega*h+beta), per-dimension affine map, applied at block_output on generated tokens only",
+      "strengths": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "strength_unit": "lambda in [0,1] (0=identity/unsteered, 1=full per-dimension optimal-transport map)"
     }
   }
 }
